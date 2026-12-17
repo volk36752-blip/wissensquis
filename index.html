@@ -108,13 +108,13 @@ div.a{cursor:default}.a.dim{opacity:.45}.a small{margin-left:auto;font-weight:80
     <h1>Wissensquiz</h1>
   </div>
   <div id="app"></div>
-  <p class="ver">Version 6</p>
+  <p class="ver">Version 7</p>
 </div>
-<script src="qrcode.js?v=6"></script>
-<script src="mqtt.min.js?v=6"></script>
+<script src="qrcode.js?v=7"></script>
+<script src="mqtt.min.js?v=7"></script>
 <script>
 {
-const VER=6;
+const VER=7;
 const CATS={
 G:['Geografie','#1fbf75'],H:['Geschichte','#c9832b'],N:['Naturwissenschaft','#2bb3d9'],L:['Sprache & Literatur','#8a5cf0'],
 K:['Kunst & Musik','#ff5d9e'],S:['Sport','#ff8a1f'],F:['Film & Fernsehen','#e94a3f'],T:['Technik','#4a6cf7'],
@@ -723,7 +723,75 @@ E|2|Aus welchem Land stammt der Sekt-Klassiker Champagner?|Frankreich|Italien|Sp
 E|2|Aus welcher Pflanze wird Zucker in Europa hauptsächlich gewonnen?|Zuckerrübe|Zuckerrohr|Mais|Kartoffel
 E|2|Aus welchem Land stammt der Tee-Klassiker Darjeeling?|Indien|China|Sri Lanka|Japan
 E|3|Welches Land ist der größte Kakaoproduzent der Welt?|Elfenbeinküste|Ghana|Brasilien|Ecuador
-E|2|Was ist Espresso?|Stark konzentrierter Kaffee|Schwarzer Tee|Ein Likör|Eine Milchspeise`;
+E|2|Was ist Espresso?|Stark konzentrierter Kaffee|Schwarzer Tee|Ein Likör|Eine Milchspeise
+N|3|Welcher Physiker formulierte die Unschärferelation?|Werner Heisenberg|Max Planck|Erwin Schrödinger|Niels Bohr
+N|3|Wie heißt die SI-Einheit der magnetischen Flussdichte?|Tesla|Weber|Henry|Gauß
+N|3|Welches ist das häufigste Element im Universum?|Wasserstoff|Helium|Sauerstoff|Kohlenstoff
+N|3|Welches Organ bildet die Gallenflüssigkeit?|Leber|Gallenblase|Bauchspeicheldrüse|Milz
+N|3|Welcher Planet hat die meisten bekannten Monde (Stand 2025)?|Saturn|Jupiter|Uranus|Neptun
+N|3|Welches Element hat das chemische Symbol W?|Wolfram|Wasserstoff|Wismut|Vanadium
+K|3|Aus welchem Land stammte der Maler Diego Velázquez?|Spanien|Italien|Portugal|Mexiko
+K|3|Welche Künstlergruppe gründeten Kandinsky und Franz Marc 1911?|Der Blaue Reiter|Die Brücke|Bauhaus|De Stijl
+K|3|Wer komponierte die „Matthäus-Passion“?|Johann Sebastian Bach|Georg Friedrich Händel|Georg Philipp Telemann|Joseph Haydn
+K|3|Wer komponierte das Oratorium „Messiah“ (Der Messias)?|Georg Friedrich Händel|Johann Sebastian Bach|Joseph Haydn|Wolfgang Amadeus Mozart
+K|3|Wer komponierte den „Boléro“?|Maurice Ravel|Claude Debussy|Erik Satie|Camille Saint-Saëns
+S|3|Wie lang ist ein Halbmarathon?|21,0975 km|20 km|25 km|21,5 km
+S|3|Wie nennen Fans den Pokal der Champions League?|Henkelpott|Salatschüssel|Meisterschale|Goldener Schuh
+S|3|Wie viele Spieler pro Mannschaft sind beim Wasserball im Wasser (mit Torwart)?|7|6|8|5
+S|3|In welchem Jahr wurden die deutschen Fußballfrauen erstmals Weltmeisterinnen?|2003|1995|2007|2011
+S|3|Welches Wort steht im Tennis für null Punkte?|Love|Zero|Nil|Deuce
+S|3|Wie heißt die Sportart, bei der man auf Eis Steine auf ein Ziel gleiten lässt?|Curling|Eisstockschießen|Bobfahren|Biathlon
+F|3|Wer führte Regie bei „Pulp Fiction“?|Quentin Tarantino|Martin Scorsese|David Fincher|Guy Ritchie
+F|3|Welcher Film gewann als erster nicht-englischsprachiger Film den Oscar als bester Film?|Parasite|Roma|Das Leben der Anderen|Die fabelhafte Welt der Amélie
+F|3|Wer spielte Vito Corleone in „Der Pate“ (1972)?|Marlon Brando|Al Pacino|Robert De Niro|James Caan
+F|3|Wer führte Regie bei „Psycho“ (1960)?|Alfred Hitchcock|Stanley Kubrick|Orson Welles|Billy Wilder
+F|3|Welcher deutsche Regisseur drehte 1927 „Metropolis“?|Fritz Lang|Friedrich Wilhelm Murnau|Wim Wenders|Werner Herzog
+F|3|In welcher Stadt werden bei den Filmfestspielen Goldene Bären vergeben?|Berlin|München|Cannes|Venedig
+F|3|Welcher Filmklassiker von 1939 spielt im Amerikanischen Bürgerkrieg?|Vom Winde verweht|Casablanca|Ben Hur|Der Zauberer von Oz
+F|3|Wer spielte Rick in „Casablanca“?|Humphrey Bogart|Cary Grant|Clark Gable|James Stewart
+F|1|Welcher Film handelt vom Untergang eines Luxusschiffs im Jahr 1912?|Titanic|Poseidon|Der Sturm|Master and Commander
+F|1|Wie heißt der Zauberlehrling mit der blitzförmigen Narbe?|Harry Potter|Ron Weasley|Merlin|Gandalf
+T|3|In welchem Jahr wurde das World Wide Web öffentlich zugänglich?|1991|1985|1995|1999
+T|3|Wie schreibt man die Zahl 5 im Binärsystem?|101|110|111|100
+T|3|Welche Firma brachte 1981 den Personal Computer heraus, der zum Standard wurde?|IBM|Apple|Commodore|Atari
+T|3|Wer war 1978 der erste Deutsche im Weltall?|Sigmund Jähn|Ulf Merbold|Alexander Gerst|Thomas Reiter
+T|3|Wer entwickelte den Kern des Betriebssystems Linux?|Linus Torvalds|Richard Stallman|Bill Gates|Dennis Ritchie
+T|2|Was misst ein Barometer?|Luftdruck|Temperatur|Luftfeuchtigkeit|Windgeschwindigkeit
+A|3|Wie lautet der wissenschaftliche Name des heutigen Menschen?|Homo sapiens|Homo erectus|Homo habilis|Homo neanderthalensis
+A|3|Welches Tier hat das schwerste Gehirn?|Pottwal|Afrikanischer Elefant|Blauwal|Mensch
+A|3|Wie viele Magenabschnitte hat eine Kuh?|4|2|3|1
+A|3|Was war der Dodo?|Ein ausgestorbener Vogel|Ein Affe|Eine Echse|Ein Fisch
+A|3|Wie nennt man die Paarungszeit des Rothirschs?|Brunft|Ranz|Rausche|Balz
+A|3|Welches Tier baut Dämme und lebt in einer „Burg“?|Biber|Fischotter|Bisamratte|Dachs
+A|1|Welches Tier wird oft „König der Tiere“ genannt?|Löwe|Tiger|Elefant|Adler
+A|1|Womit atmen Fische?|Mit Kiemen|Mit Lungen|Mit der Haut|Mit Tracheen
+A|1|Welche Insekten leben in einem Staat mit Königin und machen Honig?|Bienen|Wespen|Ameisen|Hummeln
+E|3|Aus welcher Region Italiens stammt der Parmigiano Reggiano?|Emilia-Romagna|Toskana|Sizilien|Piemont
+E|3|Was ist „Umami“?|Eine der fünf Grundgeschmacksrichtungen|Ein japanischer Tee|Eine Sushiart|Ein Gewürz
+E|3|Aus welchem Obst wird Calvados gebrannt?|Äpfeln|Birnen|Pflaumen|Kirschen
+E|3|Aus welchem Getreide wird Polenta gemacht?|Mais|Weizen|Gerste|Hirse
+E|3|Aus welchem Land stammen Pierogi (gefüllte Teigtaschen)?|Polen|Russland|Ungarn|Tschechien
+E|3|Welches Gemüse gibt Borschtsch seine rote Farbe?|Rote Bete|Rotkohl|Tomaten|Paprika
+E|3|Welche Nudelsorte heißt übersetzt „kleine Zungen“?|Linguine|Tagliatelle|Fusilli|Penne
+E|3|Mit welcher Pflanze wird Absinth traditionell aromatisiert?|Wermut|Rosmarin|Lavendel|Thymian
+E|1|Aus welchem Land stammt Sushi?|Japan|China|Korea|Thailand
+E|1|Woraus wird Butter hergestellt?|Sahne|Pflanzenöl|Quark|Joghurt
+E|1|Aus welchem Land stammen Tacos?|Mexiko|Spanien|Brasilien|Argentinien
+P|3|In welcher Stadt sitzt der Europäische Gerichtshof?|Luxemburg|Straßburg|Den Haag|Brüssel
+P|3|In welcher Stadt sitzt der Internationale Strafgerichtshof?|Den Haag|Genf|Straßburg|New York
+P|3|Wie hoch ist der normale Mehrwertsteuersatz in Deutschland?|19 %|16 %|7 %|21 %
+P|3|Welcher Philosoph formulierte den kategorischen Imperativ?|Immanuel Kant|Georg Wilhelm Friedrich Hegel|Arthur Schopenhauer|Friedrich Nietzsche
+P|3|Welcher griechische Philosoph war Lehrer Alexanders des Großen?|Aristoteles|Platon|Sokrates|Diogenes
+P|1|Was ist die Hauptstadt Deutschlands?|Berlin|Bonn|Hamburg|Frankfurt am Main
+P|1|Mit welcher Währung bezahlt man in Deutschland?|Euro|D-Mark|Franken|Dollar
+L|1|Wie nennt man ein Wort für eine Tätigkeit, zum Beispiel „laufen“?|Verb|Nomen|Adjektiv|Artikel
+L|1|Wie nennt man ein Theaterstück mit traurigem Ausgang?|Tragödie|Komödie|Operette|Farce
+L|1|Wie nennt man ein lustiges Theaterstück mit gutem Ende?|Komödie|Tragödie|Ballade|Oper
+L|1|Wer schrieb die Ballade „Der Erlkönig“?|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Rainer Maria Rilke
+L|1|Wie heißt der Detektiv aus der Baker Street 221b?|Sherlock Holmes|Hercule Poirot|Miss Marple|Kommissar Maigret
+L|1|In welchem Märchen trifft ein Mädchen mit roter Kappe einen Wolf?|Rotkäppchen|Schneewittchen|Hänsel und Gretel|Aschenputtel
+L|3|Wer schrieb „Der Zauberberg“?|Thomas Mann|Hermann Hesse|Robert Musil|Alfred Döblin
+L|3|Wer schrieb „Berlin Alexanderplatz“?|Alfred Döblin|Kurt Tucholsky|Erich Kästner|Hans Fallada`;
 const Q=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');return{id:i,c:p[0],d:+p[1],q:p[2],a:p.slice(3)}});
 const ICON={G:'<circle cx="22" cy="22" r="18" fill="C"/><path d="M8 18c6 2 8-4 14-2s4 8 10 6 6-6 6-6M10 30c5-3 9 1 13-1s6-4 11-1" stroke="#fff" stroke-width="3" fill="none"/>',
 H:'<path d="M6 38h32v-4H6zM9 34V16h4v18zm11 0V16h4v18zm11 0V16h4v18zM4 14 22 4l18 10z" fill="C"/>',
@@ -758,6 +826,7 @@ function setup(){
   ${S.names.length<8?'<button class="sec" id="add">+ Spieler hinzufügen</button>':''}
   <span class="lbl">Fragen pro Spieler</span>
   <div class="row">${[3,5,10,15].map(n=>`<button class="chip" data-per="${n}" aria-pressed="${S.per==n}">${n}</button>`).join('')}</div>
+  ${diffRow(S.df,'df')}
   <span class="lbl">Spielweise</span>
   <div class="row">
    <button class="chip" id="otime" aria-pressed="${S.timer}">20 Sekunden Zeitlimit</button>
@@ -791,6 +860,7 @@ function setup(){
     const add=document.getElementById('add');if(add)add.onclick=()=>{S.names.push('Spieler '+(S.names.length+1));save();render();const l=app.querySelectorAll('.pl input');l[l.length-1].select()};
     bindCats(S);
     app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;render()});
+    app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{S.df=b.dataset.df;render()});
     document.getElementById('otime').onclick=()=>{S.timer=!S.timer;render()};
     document.getElementById('start').onclick=()=>{
       const names=S.names.map(n=>n.trim()).filter(Boolean);
@@ -801,7 +871,7 @@ function setup(){
   if(M==='qr')bindQrSetup();
   if(M==='host')document.getElementById('mk').onclick=()=>{
     const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];
-    S.h={code:c,ph:'lobby',qn:-1,tot:10,sec:20,md:'same',cats:[...S.cats],pl:{},ans:{},used:[],qid:null,o:null,pq:null,left:0,on:[]};
+    S.h={df:S.df||'all',code:c,ph:'lobby',qn:-1,tot:10,sec:20,md:'same',cats:[...S.cats],pl:{},ans:{},used:[],qid:null,o:null,pq:null,left:0,on:[]};
     S.ph='host';hostSeen();render();sync();
   };
   if(M==='join'){
@@ -813,6 +883,11 @@ function setup(){
     };
   }
 }
+const DIFFS=[['all','Gemischt'],['1','Leicht'],['2','Mittel'],['3','Schwer']];
+const dOK=(q,df)=>!df||df==='all'||q.d===+df;
+const diffChips=(cur,attr)=>DIFFS.map(([k,t])=>`<button class="chip" data-${attr}="${k}" aria-pressed="${(cur||'all')===k}">${t}</button>`).join('');
+const diffRow=(cur,attr)=>`<span class="lbl">Schwierigkeit</span><div class="row">${diffChips(cur,attr)}</div>`;
+function nextCat(o){if(!Array.isArray(o.cq)||!o.cq.length)o.cq=shuf(Object.keys(CATS));return o.cq.shift()}
 const catChips=sel=>Object.keys(CATS).map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${sel.includes(c)}">${CATS[c][0]}</button>`).join('');
 function bindCats(o){app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{const c=b.dataset.cat;o.cats=o.cats.includes(c)?o.cats.filter(x=>x!=c):[...o.cats,c];if(!o.cats.length)o.cats=[c];render()})}
 
@@ -821,36 +896,39 @@ const BASE=location.origin+location.pathname+'?v='+VER;
 const qrSvg=url=>{try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return ''}};
 const qrBox=(url,cap)=>`<div class="qr">${qrSvg(url)}<p>${cap}</p><code>${esc(url)}</code></div>`;
 function rng(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353)>>>0;return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function seeded(code,n,cats){
-  const r=rng(code+n+cats),p=Q.filter(q=>cats.includes(q.c.toLowerCase()));
-  for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+function seeded(code,n,cats,df){
+  const r=rng(code+n+cats),sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const by=sh(Object.keys(CATS).filter(c=>cats.includes(c.toLowerCase()))).map(c=>sh(Q.filter(q=>q.c===c&&dOK(q,df))));
+  const p=[];for(let k=0;p.length<n&&by.some(b=>b.length);k++){const b=by[k%by.length];if(b.length)p.push(b.shift())}
   return p.slice(0,n).map(q=>{const o=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{id:q.id,o}});
 }
 const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
-const CNT={a:10,b:15,c:20,d:30},CK=Object.keys(CATS),B32='23456789abcdefghjkmnpqrstuvwxyz';
-function mkFull(code,n,cats){const c=Object.keys(CNT).find(k=>CNT[k]===n)||'a';
+const NS=[10,15,20,30],DF=['all','1','2','3'],CK=Object.keys(CATS),B32='23456789abcdefghjkmnpqrstuvwxyz';
+function mkFull(code,n,cats,df){const c=String.fromCharCode(97+Math.max(0,NS.indexOf(n))*4+Math.max(0,DF.indexOf(df||'all')));
   if(cats.length===CK.length)return code+c;
   let m=0;CK.forEach((k,i)=>{if(cats.includes(k.toLowerCase()))m|=1<<i});
   const N=B32.length;return code+c+B32[Math.floor(m/N/N)%N]+B32[Math.floor(m/N)%N]+B32[m%N]}
-function parseFull(str){const f=String(str).toLowerCase().replace(/[^a-z0-9]/g,'');const m=f.match(/^([a-z]{4})([abcd])([2-9a-z]{3})?$/);if(!m)return null;
+function parseFull(str){const f=String(str).toLowerCase().replace(/[^a-z0-9]/g,'');const m=f.match(/^([a-z]{4})([a-p])([2-9a-z]{3})?$/);if(!m)return null;
   let cats=CK.join('').toLowerCase();
   if(m[3]){const v=[...m[3]].reduce((a,ch)=>a*B32.length+Math.max(0,B32.indexOf(ch)),0);cats=CK.filter((k,i)=>v>>i&1).join('').toLowerCase();if(!cats)return null}
-  return{full:f,code:m[1],n:CNT[m[2]],cats}}
+  const x=m[2].charCodeAt(0)-97;return{full:f,code:m[1],n:NS[x>>2],df:DF[x&3],cats}}
 const soloHash=o=>`s-${o.full}`;
 const fmt=f=>f.toUpperCase();
 function qrSetup(){
   return `<p>Jeder scannt den QR-Code mit der Handy-Kamera und bekommt <strong>dieselben Fragen</strong> in derselben Reihenfolge. Niemand braucht ein Konto. Ihr spielt gleichzeitig, am Ende tragt ihr hier eure Punkte ein.</p>
   <span class="lbl">Anzahl Fragen</span><div class="row">${[10,15,20,30].map(n=>`<button class="chip" data-qn="${n}" aria-pressed="${(S.qn||10)==n}">${n}</button>`).join('')}</div>
+  ${diffRow(S.df,'df')}
   <div class="bar"><span class="note" style="margin:0">Leicht 1, mittel 2, schwer 3 Punkte</span><button class="go" id="qg">QR-Code zeigen</button></div>`;
 }
 function bindQrSetup(){
   bindCats(S);
   app.querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{S.qn=+b.dataset.qn;render()});
-  document.getElementById('qg').onclick=()=>{const c=newCode(),n=S.qn||10,ct=S.cats.join('').toLowerCase();S.qh={code:c,n,cats:ct,full:mkFull(c,n,ct),res:[]};S.ph='qrhost';render()};
+  app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{S.df=b.dataset.df;render()});
+  document.getElementById('qg').onclick=()=>{const c=newCode(),n=S.qn||10,ct=S.cats.join('').toLowerCase(),df=S.df||'all';S.qh={code:c,n,cats:ct,df,full:mkFull(c,n,ct,df),res:[]};S.ph='qrhost';render()};
 }
 function qrHost(){
-  if(!S.qh.full)S.qh.full=mkFull(S.qh.code,S.qh.n,S.qh.cats);const o=S.qh,url=BASE+'#'+soloHash(o),r=[...o.res].sort((a,b)=>b.s-a.s);
-  app.innerHTML=`<div class="meta"><span>${o.n} Fragen</span><button class="pause" id="qx">Zurück</button></div>
+  if(!S.qh.full)S.qh.full=mkFull(S.qh.code,S.qh.n,S.qh.cats,S.qh.df);const o=S.qh,url=BASE+'#'+soloHash(o),r=[...o.res].sort((a,b)=>b.s-a.s);
+  app.innerHTML=`<div class="meta"><span>${o.n} Fragen · ${(DIFFS.find(x=>x[0]===(o.df||'all'))||DIFFS[0])[1]}</span><button class="pause" id="qx">Zurück</button></div>
   <div class="qrgrid"><div class="card"><div class="bigcode"><span>Spiel-Code</span><b>${fmt(o.full)}</b></div>${qrBox(url,'Scannen, oder die Seite öffnen und oben den Code eingeben')}</div>
   <div class="card"><h2 style="margin-bottom:10px">Ergebnisse</h2>
    <p class="note" style="margin-top:0">Wer fertig ist, sagt Name und Punkte. Spielt der Spielleiter mit, scannt er einfach auch.</p>
@@ -861,11 +939,11 @@ function qrHost(){
   document.getElementById('qx').onclick=()=>{S.ph='setup';render()};
   document.getElementById('ra').onclick=()=>{const n=document.getElementById('rn').value.trim().slice(0,20),s=parseInt(document.getElementById('rs').value,10);if(!n||isNaN(s))return;o.res.push({n,s});render();document.getElementById('rn').focus()};
   const rc=document.getElementById('rc');if(rc)rc.onclick=()=>{o.res=[];render()};
-  const rq=document.getElementById('rq');if(rq)rq.onclick=()=>{const c=newCode();S.qh={...o,code:c,full:mkFull(c,o.n,o.cats),res:[]};render()};
+  const rq=document.getElementById('rq');if(rq)rq.onclick=()=>{const c=newCode();S.qh={...o,code:c,full:mkFull(c,o.n,o.cats,o.df),res:[]};render()};
 }
 function solo(){
   const o=S.so,L='ABCD',COL=['#ff5d4a','#2bb3d9','#ffb020','#1fbf75'];
-  if(!o.list)o.list=seeded(o.full||o.code,o.n,o.cats);
+  if(!o.list)o.list=seeded(o.full||o.code,o.n,o.cats,o.df);
   const top=`<div class="meta"><span>Spiel ${fmt(o.full||o.code)}${o.name?' · '+esc(o.name):''}</span><span>${o.s} Punkte</span></div>`;
   if(!o.name){
     app.innerHTML=top+`<div class="card"><h2 style="margin-bottom:8px">Mitspielen</h2><p>Du bekommst ${o.list.length} Fragen, dieselben wie alle anderen in diesem Spiel.</p>
@@ -967,8 +1045,9 @@ function onRoom(){
 function hstart(){
   const h=S.h;h.qn++;h.ans={};
   if(h.qn>=h.tot){h.ph='end';clearInterval(htick);render();hpub();return}
-  const pickQ=()=>{let p=Q.filter(q=>h.cats.includes(q.c)&&!h.used.includes(q.id));
-    if(!p.length){h.used=[];p=Q.filter(q=>h.cats.includes(q.c))}
+  const pickQ=()=>{const ok=q=>dOK(q,h.df)&&!h.used.includes(q.id);let p=[];
+    for(let i=0;i<Object.keys(CATS).length&&!p.length;i++){const c=nextCat(h);p=Q.filter(q=>q.c===c&&ok(q))}
+    if(!p.length){h.used=[];p=Q.filter(q=>dOK(q,h.df))}
     const seen=new Set(ls.get('wq-seen',[]));const un=p.filter(q=>!seen.has(q.id));if(un.length)p=un;
     const q=p[Math.floor(Math.random()*p.length)];h.used.push(q.id);
     const sn=ls.get('wq-seen',[]);sn.push(q.id);ls.set('wq-seen',sn.length>=Q.length?[]:sn);return q};
@@ -1007,6 +1086,7 @@ function hostView(){
       <div class="row">${plist.length?plist.map(p=>`<span class="pill${h.on.includes(p.id)?'':' off'}">${esc(p.n)}</span>`).join(''):'<span class="note" style="margin:0">Noch niemand. Warte auf Mitspieler …</span>'}</div>
 </div></div>
       <span class="lbl">Fragen</span><div class="row"><button class="chip" data-md="same" aria-pressed="${h.md!=='diff'}">Alle bekommen dieselbe Frage</button><button class="chip" data-md="diff" aria-pressed="${h.md==='diff'}">Jeder bekommt eigene Fragen</button></div>
+      ${diffRow(h.df,'hdf')}
       <span class="lbl">Anzahl Runden</span><div class="row">${[5,10,15,20,30].map(n=>`<button class="chip" data-tot="${n}" aria-pressed="${h.tot==n}">${n}</button>`).join('')}</div>
       <span class="lbl">Zeit pro Frage</span><div class="row">${[10,20,30,45].map(n=>`<button class="chip" data-sec="${n}" aria-pressed="${h.sec==n}">${n} Sekunden</button>`).join('')}</div>
       <div class="bar"><button class="sec" id="hx">Abbrechen</button><button class="go" id="hs" ${plist.length?'':'disabled'}>Los geht’s</button></div>
@@ -1014,6 +1094,7 @@ function hostView(){
     bindCats(h);
     app.querySelectorAll('[data-tot]').forEach(b=>b.onclick=()=>{h.tot=+b.dataset.tot;render();hpub()});
     app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{h.sec=+b.dataset.sec;render()});
+    app.querySelectorAll('[data-hdf]').forEach(b=>b.onclick=()=>{h.df=b.dataset.hdf;render()});
     app.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{h.md=b.dataset.md;render();hpub()});
     document.getElementById('hs').onclick=hstart;
   } else if((h.ph==='q'||h.ph==='rev')&&h.md==='diff'){
@@ -1098,7 +1179,7 @@ function playerView(){
 }
 function pool(cs){
   const seen=new Set(ls.get('wq-seen',[]));
-  let p=Q.filter(q=>cs.includes(q.c)&&!S.used.includes(q.id));
+  let p=Q.filter(q=>cs.includes(q.c)&&dOK(q,S.df)&&!S.used.includes(q.id));
   const unseen=p.filter(q=>!seen.has(q.id));
   return unseen.length?unseen:p;
 }
@@ -1110,7 +1191,7 @@ function next(){
     if(S.offer.length>1){S.ph='pick';return render()}
     return ask(S.offer[0]||S.cats[0]);
   }
-  ask(null);
+  ask(nextCat(S));
 }
 function ask(c){
   let p=pool(c?[c]:S.cats);if(!p.length)p=pool(S.cats);
