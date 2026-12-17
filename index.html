@@ -91,6 +91,12 @@ div.a{cursor:default}.a.dim{opacity:.45}.a small{margin-left:auto;font-weight:80
 .qrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
 .bigscore{font-family:Fredoka,sans-serif;font-size:96px;font-weight:700;line-height:1;color:var(--acc)}
 .joinbar{margin-bottom:14px;padding:14px 16px}.joinbar .pl{margin:8px 0 0}.joinbar input.code{font-size:22px;letter-spacing:4px}
+.wait{text-align:center}.spin{width:56px;height:56px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--acc);margin:6px auto 16px;animation:sp 1s linear infinite}
+.spin.sm{width:28px;height:28px;border-width:4px;margin:8px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.okc{font-style:normal;color:var(--ok);font-weight:800}.noc{font-style:normal;color:var(--bad);font-weight:800}
+.rk small{color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -103,7 +109,7 @@ div.a{cursor:default}.a.dim{opacity:.45}.a small{margin-left:auto;font-weight:80
   <div id="app"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {
 const CATS={
@@ -684,13 +690,15 @@ function setup(){
   <div class="pl"><input id="jc" maxlength="4" autocapitalize="characters" autocomplete="off" class="code" placeholder="ABCD" value="${esc(S.jc||'')}"></div>
   ${net}
   <div class="bar"><span class="note" id="jerr"></span><button class="go" id="jg" ${RS!=='ok'?'disabled':''}>Beitreten</button></div>`;
-  app.innerHTML=`<div class="card joinbar"><label for="jx"><strong>Spiel-Code bekommen?</strong></label><div class="pl"><input id="jx" class="code" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button class="go" id="jxg">Mitspielen</button></div><span class="note" id="jxe" style="margin:0"></span></div><div class="tabs" role="tablist">${modes.map(([k,t])=>`<button role="tab" aria-selected="${M===k}" data-mode="${k}">${t}</button>`).join('')}</div><div class="card">${body}</div>`;
+  if(M==='join'&&S.jc){app.innerHTML=`<div class="card"><h2 style="margin-bottom:6px">Spiel ${esc(S.jc)} beitreten</h2>${body}<button class="sec" id="jother" style="margin-top:12px">Anderer Code</button></div>`;}
+  else app.innerHTML=`<div class="card joinbar"><label for="jx"><strong>Spiel-Code bekommen?</strong></label><div class="pl"><input id="jx" class="code" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button class="go" id="jxg">Mitspielen</button></div><span class="note" id="jxe" style="margin:0"></span></div><div class="tabs" role="tablist">${modes.map(([k,t])=>`<button role="tab" aria-selected="${M===k}" data-mode="${k}">${t}</button>`).join('')}</div><div class="card">${body}</div>`;
   app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;render()});
-  const jx=document.getElementById('jx');jx.oninput=()=>{jx.value=jx.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+  const jo=document.getElementById('jother');if(jo)jo.onclick=()=>{S.jc='';render()};
+  const jx=document.getElementById('jx');if(jx){jx.oninput=()=>{jx.value=jx.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
   document.getElementById('jxg').onclick=()=>{const v=jx.value.trim();
     if(/^[A-Z]{4}$/.test(v)){S.mode='join';S.jc=v;render();return}
     if(joinSolo(v)){render();return}
-    document.getElementById('jxe').textContent='Diesen Code kenne ich nicht. Bitte genau so eingeben, wie er auf dem großen Bildschirm steht.'};
+    document.getElementById('jxe').textContent='Diesen Code kenne ich nicht. Bitte genau so eingeben, wie er auf dem großen Bildschirm steht.'}};
   if(M==='local'){
     app.querySelectorAll('.pl input').forEach((e,i)=>e.oninput=()=>{S.names[i]=e.value;save()});
     app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.del,1);save();render()});
@@ -708,14 +716,14 @@ function setup(){
   if(M==='qr')bindQrSetup();
   if(M==='host')document.getElementById('mk').onclick=()=>{
     const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];
-    S.h={code:c,ph:'lobby',qn:-1,tot:10,sec:20,cats:[...S.cats],pl:{},ans:{},used:[],qid:null,o:null,left:0,on:[]};
+    S.h={code:c,ph:'lobby',qn:-1,tot:10,sec:20,md:'same',cats:[...S.cats],pl:{},ans:{},used:[],qid:null,o:null,pq:null,left:0,on:[]};
     S.ph='host';hostSeen();render();sync();
   };
   if(M==='join'){
     const jc=document.getElementById('jc');jc.oninput=()=>{jc.value=jc.value.toUpperCase().replace(/[^A-Z]/g,'')};
     document.getElementById('jg').onclick=()=>{
       const n=document.getElementById('jn').value.trim().slice(0,20),c=jc.value.trim();
-      if(!n||c.length!==4){document.getElementById('jerr').textContent='Bitte Name und 4-stelligen Code eingeben.';return}
+      if(!n||c.length!==4){document.getElementById('jerr').textContent=n?'Bitte den 4-stelligen Code eingeben.':'Bitte gib deinen Namen ein.';return}
       ls.set('wq-me',n);S.j={code:c,n,pid:PID,a:null};S.ph='player';render();sync();
     };
   }
@@ -806,53 +814,54 @@ function readHash(){
 }
 
 
-/* ---------- Direktverbindung über PeerJS (Stern: Host in der Mitte) ---------- */
+/* ---------- Verbindung über öffentliche MQTT-Server (zwei gleichzeitig, zur Sicherheit) ---------- */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 function makeRoom(){
-  let me={},peer=null,mode=null,code=null,hostConn=null,timer=null;const conns=new Map(),others=new Map(),subs=[];
-  const pid=c=>'wissensquiz-'+String(c).toLowerCase();
-  const fire=()=>{const l=[{peer:'me',isMe:true,presence:me,updatedAt:Date.now()},...[...others].map(([id,o])=>({peer:id,isMe:false,presence:o.p,updatedAt:o.t}))];subs.forEach(f=>{try{f({peers:l})}catch(e){}})};
-  const ok=d=>d&&typeof d==='object'&&!Array.isArray(d);
-  const send=()=>{if(mode==='h')conns.forEach(c=>{if(c.open)try{c.send(me)}catch(e){}});else if(mode==='p'&&hostConn&&hostConn.open)try{hostConn.send(me)}catch(e){}};
-  function down(){clearInterval(timer);timer=null;try{peer&&peer.destroy()}catch(e){}peer=null;hostConn=null;conns.clear();others.clear();mode=null;code=null;fire()}
-  function hostUp(){
-    peer=new Peer(pid(code));const my=peer;
-    my.on('connection',c=>{c.on('open',()=>{conns.set(c.peer,c);try{c.send(me)}catch(e){}});
-      c.on('data',d=>{if(ok(d)){others.set(c.peer,{p:d,t:Date.now()});fire()}});
-      const gone=()=>{conns.delete(c.peer);others.delete(c.peer);fire()};c.on('close',gone);c.on('error',gone)});
-    my.on('error',e=>{if(peer!==my)return;if(e&&e.type==='unavailable-id'){try{my.destroy()}catch(x){}peer=null;setTimeout(()=>{if(mode==='h'&&!peer)hostUp()},3000)}});
-    my.on('disconnected',()=>{if(peer===my)try{my.reconnect()}catch(e){}});
-  }
-  function playerConnect(){
-    if(!peer||peer.destroyed){peer=new Peer();peer.on('error',()=>{});peer.on('open',playerConnect);return}
-    if(peer.disconnected){try{peer.reconnect()}catch(e){}return}
-    if(!peer.open)return;
-    if(hostConn&&hostConn.open)return;
-    try{hostConn&&hostConn.close()}catch(e){}
-    const c=peer.connect(pid(code),{reliable:true});hostConn=c;
-    c.on('open',()=>{try{c.send(me)}catch(e){}});
-    c.on('data',d=>{if(ok(d)){others.set('host',{p:d,t:Date.now()});fire()}});
-    c.on('close',()=>{if(hostConn===c){hostConn=null;others.delete('host');fire()}});
+  let me={},mode=null,code=null,clients=[],beat=null,st='';const others=new Map(),subs=[],stSubs=[];
+  const base=c=>'wissensquiz/v2/'+String(c).toLowerCase();
+  const fire=()=>{const now=Date.now();const l=[{peer:'me',isMe:true,presence:me,updatedAt:now},...[...others].filter(([,o])=>now-o.t<45000).map(([id,o])=>({peer:id,isMe:false,presence:o.p,updatedAt:o.t}))];subs.forEach(f=>{try{f({peers:l})}catch(e){}})};
+  const setSt=()=>{const n=clients.filter(c=>c.connected).length;const s=!mode?'':n?'Verbunden':'Verbinde …';if(s!==st){st=s;fire()}};
+  const myTopic=()=>mode==='h'?base(code)+'/h':base(code)+'/p/'+me.pid;
+  const send=()=>{if(!mode)return;const m=JSON.stringify({...me,ts:Date.now()});clients.forEach(c=>{if(c.connected)c.publish(myTopic(),m,{retain:true,qos:0})})};
+  function down(){clearInterval(beat);beat=null;
+    clients.forEach(c=>{try{if(c.connected)c.publish(myTopic(),'',{retain:true,qos:0});c.end(false)}catch(e){}});
+    clients=[];others.clear();mode=null;code=null;setSt();fire()}
+  function up(){
+    const sub=mode==='h'?base(code)+'/p/+':base(code)+'/h';
+    clients=BROKERS.map(u=>{let c;try{c=mqtt.connect(u,{clientId:'wq'+Math.random().toString(36).slice(2,12),clean:true,reconnectPeriod:2000,connectTimeout:8000,keepalive:20,
+        will:{topic:myTopic(),payload:'',retain:true,qos:0}})}catch(e){return null}
+      c.on('connect',()=>{c.subscribe(sub);const m=JSON.stringify({...me,ts:Date.now()});c.publish(myTopic(),m,{retain:true,qos:0});setSt()});
+      c.on('close',setSt);c.on('offline',setSt);c.on('error',()=>{});
+      c.on('message',(t,buf)=>{const txt=buf.toString();if(!txt){if(others.delete(t))fire();return}
+        let d;try{d=JSON.parse(txt)}catch(e){return}
+        if(!d||typeof d!=='object'||Array.isArray(d))return;
+        const ts=+d.ts||0;if(Math.abs(Date.now()-ts)>120000)return;
+        const o=others.get(t);if(o&&o.ts>ts)return;
+        others.set(t,{p:d,t:Date.now(),ts});fire()});
+      return c}).filter(Boolean);
+    beat=setInterval(()=>{send();fire()},8000);setSt();
   }
   return{
     presence(patch){
       me={...me};for(const k in patch){if(patch[k]===null)delete me[k];else me[k]=patch[k]}
-      const role=me.g==='wq'?me.role:null,cd=me.code||null;
-      if(role!==mode||cd!==code){down();me={...me};
-        if(role==='h'||role==='p'){mode=role;code=cd;
-          if(role==='h')hostUp();else{playerConnect();timer=setInterval(playerConnect,3000)}}}
-      send();fire();return Promise.resolve()},
+      const role=me.g==='wq'&&(me.role==='h'||me.role==='p')?me.role:null,cd=me.code||null;
+      if(role!==mode||cd!==code){down();if(role&&cd){mode=role;code=cd;up()}}
+      else send();
+      fire();return Promise.resolve()},
     onPeers(fn){subs.push(fn);setTimeout(()=>fn({peers:[{peer:'me',isMe:true,presence:me,updatedAt:Date.now()}]}),0);return()=>{}},
+    status(){return st},
   };
 }
 
 /* ---------- Mehrere Handys ---------- */
 let R=null,RS='wait',PE=[],htick=null,lastKey='';
 const PID=(()=>{let p=ls.get('wq-pid','');if(!/^[a-z0-9]{8}$/.test(p)){p=Math.random().toString(36).slice(2,10).padEnd(8,'0');ls.set('wq-pid',p)}return p})();
-const KEYS=['g','role','code','pid','n','a','ph','qn','qid','o','left','tot','pl','done'];
+const KEYS=['g','role','code','pid','n','a','ph','qn','qid','o','left','tot','pl','done','md','pq','ts'];
 function pub(o){if(!R)return;const p={};KEYS.forEach(k=>p[k]=k in o?o[k]:null);R.presence(p).catch(()=>{})}
-function hpub(){const h=S.h;pub({g:'wq',role:'h',code:h.code,ph:h.ph,qn:h.qn,qid:h.qid,o:h.o,left:h.left,tot:h.tot,pl:Object.entries(h.pl).map(([id,p])=>[id,p.n,p.s,p.lp||0]),done:Object.keys(h.ans)})}
+function hpub(){const h=S.h;pub({g:'wq',role:'h',code:h.code,ph:h.ph,qn:h.qn,qid:h.qid,o:h.o,md:h.md||'same',pq:h.pq||null,left:h.left,tot:h.tot,pl:Object.entries(h.pl).map(([id,p])=>[id,p.n,p.s,p.lp||0]),done:Object.keys(h.ans)})}
 function sync(){if(S.ph==='host')hpub();else if(S.ph==='player')pub({g:'wq',role:'p',code:S.j.code,pid:S.j.pid,n:S.j.n,a:S.j.a});else pub({})}
 const mine=p=>p.presence&&p.presence.g==='wq';
+const stat=()=>R&&typeof R.status==='function'?R.status():'';
 function hostSeen(){
   const h=S.h;if(!h)return false;let ch=false;const on=[];
   for(const p of PE){const v=p.presence;
@@ -860,10 +869,11 @@ function hostSeen(){
     const n=String(v.n||'Spieler').slice(0,20);on.push(v.pid);
     if(!h.pl[v.pid]){h.pl[v.pid]={n,s:0,r:0,lp:0};ch=true}else if(h.pl[v.pid].n!==n){h.pl[v.pid].n=n;ch=true}
     const a=v.a;
-    if(h.ph==='q'&&a&&a.qn===h.qn&&Number.isInteger(a.k)&&a.k>=0&&a.k<4&&!h.ans[v.pid]){h.ans[v.pid]={k:a.k,t:Date.now()};ch=true}
+    if(h.ph==='q'&&a&&a.qn===h.qn&&Number.isInteger(a.k)&&a.k>=0&&a.k<4&&!h.ans[v.pid]&&(h.md!=='diff'||(h.pq&&h.pq[v.pid]))){h.ans[v.pid]={k:a.k,t:Date.now()};ch=true}
   }
   if(on.join()!==h.on.join()){h.on=on;ch=true}
-  if(h.ph==='q'&&h.on.length&&h.on.every(id=>h.ans[id])){reveal();return true}
+  const need=h.md==='diff'&&h.pq?h.on.filter(id=>h.pq[id]):h.on;
+  if(h.ph==='q'&&need.length&&need.every(id=>h.ans[id])){reveal();return true}
   return ch;
 }
 function onRoom(){
@@ -873,12 +883,14 @@ function onRoom(){
 function hstart(){
   const h=S.h;h.qn++;h.ans={};
   if(h.qn>=h.tot){h.ph='end';clearInterval(htick);render();hpub();return}
-  let p=Q.filter(q=>h.cats.includes(q.c)&&!h.used.includes(q.id));
-  if(!p.length){h.used=[];p=Q.filter(q=>h.cats.includes(q.c))}
-  const seen=new Set(ls.get('wq-seen',[]));const un=p.filter(q=>!seen.has(q.id));if(un.length)p=un;
-  const q=p[Math.floor(Math.random()*p.length)];h.used.push(q.id);
-  const sn=ls.get('wq-seen',[]);sn.push(q.id);ls.set('wq-seen',sn.length>=Q.length?[]:sn);
-  h.qid=q.id;h.o=shuf([0,1,2,3]);h.left=h.sec;h.ph='q';
+  const pickQ=()=>{let p=Q.filter(q=>h.cats.includes(q.c)&&!h.used.includes(q.id));
+    if(!p.length){h.used=[];p=Q.filter(q=>h.cats.includes(q.c))}
+    const seen=new Set(ls.get('wq-seen',[]));const un=p.filter(q=>!seen.has(q.id));if(un.length)p=un;
+    const q=p[Math.floor(Math.random()*p.length)];h.used.push(q.id);
+    const sn=ls.get('wq-seen',[]);sn.push(q.id);ls.set('wq-seen',sn.length>=Q.length?[]:sn);return q};
+  if(h.md==='diff'){h.pq={};const ids=h.on.length?h.on:Object.keys(h.pl);ids.forEach(id=>{const q=pickQ();h.pq[id]=[q.id,shuf([0,1,2,3])]});h.qid=null;h.o=null}
+  else{const q=pickQ();h.qid=q.id;h.o=shuf([0,1,2,3]);h.pq=null}
+  h.left=h.sec;h.ph='q';
   Object.values(h.pl).forEach(p=>p.lp=0);
   runTick();render();hpub();
 }
@@ -890,9 +902,10 @@ function runTick(){
     if(h.left<=0)reveal();else hpub()},1000);
 }
 function reveal(){
-  const h=S.h;clearInterval(htick);const q=Q[h.qid];
+  const h=S.h;clearInterval(htick);
   const right=Object.entries(h.ans).filter(([,a])=>a.k===0).sort((x,y)=>x[1].t-y[1].t);
-  right.forEach(([id],i)=>{const p=h.pl[id];if(!p)return;p.lp=q.d+(i===0&&right.length>0?1:0);p.s+=p.lp;p.r++});
+  if(h.md==='diff')right.forEach(([id])=>{const p=h.pl[id],e=h.pq&&h.pq[id];if(!p||!e)return;p.lp=Q[e[0]].d;p.s+=p.lp;p.r++});
+  else{const q=Q[h.qid];right.forEach(([id],i)=>{const p=h.pl[id];if(!p)return;p.lp=q.d+(i===0?1:0);p.s+=p.lp;p.r++})}
   h.ph='rev';h.left=0;render();hpub();
 }
 const ranked=pl=>Object.entries(pl).map(([id,p])=>({id,...p})).sort((a,b)=>b.s-a.s);
@@ -906,17 +919,31 @@ function hostView(){
     app.innerHTML=`<div class="card lobby">
       <div class="bigcode"><span>Spiel-Code</span><b>${h.code}</b></div>
       <div class="qrgrid"><div>${qrBox(BASE+'#j-'+h.code.toLowerCase(),'Scannen, Namen eingeben, fertig. Oder auf dem Handy „Live: Mitspielen“ tippen und den Code eingeben.')}</div><div>
-      <span class="lbl">Dabei (${plist.length})</span>
+      <span class="lbl">Dabei (${plist.length}) <span class="note" style="font-weight:700">${stat()}</span></span>
       <div class="row">${plist.length?plist.map(p=>`<span class="pill${h.on.includes(p.id)?'':' off'}">${esc(p.n)}</span>`).join(''):'<span class="note" style="margin:0">Noch niemand. Warte auf Mitspieler …</span>'}</div>
       <span class="lbl">Kategorien</span><div class="row">${catChips(h.cats)}</div></div></div>
-      <span class="lbl">Fragen insgesamt</span><div class="row">${[5,10,15,20,30].map(n=>`<button class="chip" data-tot="${n}" aria-pressed="${h.tot==n}">${n}</button>`).join('')}</div>
+      <span class="lbl">Fragen</span><div class="row"><button class="chip" data-md="same" aria-pressed="${h.md!=='diff'}">Alle bekommen dieselbe Frage</button><button class="chip" data-md="diff" aria-pressed="${h.md==='diff'}">Jeder bekommt eigene Fragen</button></div>
+      <span class="lbl">Anzahl Runden</span><div class="row">${[5,10,15,20,30].map(n=>`<button class="chip" data-tot="${n}" aria-pressed="${h.tot==n}">${n}</button>`).join('')}</div>
       <span class="lbl">Zeit pro Frage</span><div class="row">${[10,20,30,45].map(n=>`<button class="chip" data-sec="${n}" aria-pressed="${h.sec==n}">${n} Sekunden</button>`).join('')}</div>
       <div class="bar"><button class="sec" id="hx">Abbrechen</button><button class="go" id="hs" ${plist.length?'':'disabled'}>Los geht’s</button></div>
     </div>`;
     bindCats(h);
     app.querySelectorAll('[data-tot]').forEach(b=>b.onclick=()=>{h.tot=+b.dataset.tot;render();hpub()});
     app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{h.sec=+b.dataset.sec;render()});
+    app.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{h.md=b.dataset.md;render();hpub()});
     document.getElementById('hs').onclick=hstart;
+  } else if((h.ph==='q'||h.ph==='rev')&&h.md==='diff'){
+    const rev=h.ph==='rev';
+    app.innerHTML=`<div class="meta"><span>Runde ${h.qn+1} von ${h.tot}</span>${codeBox}${leave}</div>${board}
+    <div class="card">
+      ${rev?'':`<div class="time"><div id="tb" style="width:${h.left/h.sec*100}%"></div></div>`}
+      <h3 class="q">${rev?'Auflösung':'Jeder beantwortet gerade seine eigene Frage'}${rev?'':` · <span id="hl" class="secs">${h.left}</span> s`}</h3>
+      <ul class="rk">${plist.filter(p=>h.pq&&h.pq[p.id]).map(p=>{const q=Q[h.pq[p.id][0]],a=h.ans[p.id];
+        return `<li><span><strong>${esc(p.n)}</strong>${rev?`<br><small>${esc(q.q)} → ${esc(q.a[0])}</small>`:''}</span><span>${rev?(a&&a.k===0?'<em class="okc">richtig +'+p.lp+'</em>':'<em class="noc">'+(a?'falsch':'keine Antwort')+'</em>'):(a?'✓ fertig':'denkt nach …')}</span></li>`}).join('')}</ul>
+      <div class="bar">${rev?`<span></span><button class="go" id="hn">${h.qn+1>=h.tot?'Zur Siegerehrung':'Nächste Runde'}</button>`
+        :`<span class="note" style="margin:0">${Object.keys(h.ans).length} von ${plist.filter(p=>h.pq&&h.pq[p.id]).length} fertig</span><button class="sec" id="hr">Auflösen</button>`}</div>
+    </div>`;
+    if(rev)document.getElementById('hn').onclick=hstart;else document.getElementById('hr').onclick=reveal;
   } else if(h.ph==='q'||h.ph==='rev'){
     const q=Q[h.qid],rev=h.ph==='rev';
     const cnt=[0,0,0,0];Object.values(h.ans).forEach(a=>cnt[a.k]++);
@@ -951,20 +978,23 @@ function playerView(){
   const j=S.j,L='ABCD',COL=['#ff5d4a','#2bb3d9','#ffb020','#1fbf75'];
   const hp=PE.filter(p=>mine(p)&&p.presence.role==='h'&&p.presence.code===j.code).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
   const v=hp?hp.presence:null;
-  const key=JSON.stringify([RS,v&&{...v,left:0},j.a]);if(key===lastKey&&app.dataset.v==='p'){const e=document.getElementById('pls');if(e&&v)e.textContent=+v.left||0;return}lastKey=key;app.dataset.v='p';
+  const key=JSON.stringify([RS,v&&{...v,left:0},j.a,stat()]);if(key===lastKey&&app.dataset.v==='p'){const e=document.getElementById('pls');if(e&&v)e.textContent=+v.left||0;return}lastKey=key;app.dataset.v='p';
   const top=`<div class="meta"><span>${esc(j.n)} · Spiel ${j.code}</span><button class="pause" id="px">Verlassen</button></div>`;
   let body='';
   const pl=Array.isArray(v&&v.pl)?v.pl.filter(x=>Array.isArray(x)).map(x=>({id:String(x[0]),n:String(x[1]),s:+x[2]||0,lp:+x[3]||0})).sort((a,b)=>b.s-a.s):[];
   const me=pl.find(p=>p.id===j.pid),rank=me?pl.indexOf(me)+1:0;
-  const qid=v&&Number.isInteger(v.qid)&&Q[v.qid]?v.qid:null,o=v&&Array.isArray(v.o)&&v.o.length===4?v.o.map(Number):[0,1,2,3];
+  const mineQ=v&&v.md==='diff'&&v.pq&&typeof v.pq==='object'&&Array.isArray(v.pq[j.pid])?v.pq[j.pid]:null;
+  const rq=mineQ?mineQ[0]:v&&v.qid,ro=mineQ?mineQ[1]:v&&v.o;
+  const qid=Number.isInteger(rq)&&Q[rq]?rq:null,o=Array.isArray(ro)&&ro.length===4?ro.map(Number):[0,1,2,3];
   if(RS!=='ok')body=`<div class="card"><h2>Keine Verbindung</h2><p>Dieses Handy kann sich gerade nicht verbinden. Prüfe die Internetverbindung und lade die Seite neu.</p></div>`;
-  else if(!v)body=`<div class="card"><h2>Suche Spiel ${j.code} …</h2><p>Wenn das länger dauert, prüfe den Code auf dem großen Bildschirm.</p></div>`;
-  else if(v.ph==='lobby')body=`<div class="card"><h2>Du bist dabei!</h2><p>Warte, bis das Spiel auf dem großen Bildschirm startet.</p><div class="row">${pl.map(p=>`<span class="pill">${esc(p.n)}</span>`).join('')}</div></div>`;
+  else if(!v)body=`<div class="card wait"><div class="spin"></div><h2>Verbinde mit Spiel ${j.code} …</h2><p>${stat()||'Einen Moment bitte.'}</p><p class="note">Dauert es länger als eine halbe Minute, prüfe den Code auf dem großen Bildschirm.</p></div>`;
+  else if(v.ph==='lobby')body=`<div class="card wait"><div class="spin"></div><h2>Du bist dabei, ${esc(j.n)}!</h2><p>Gleich geht’s los. Das Spiel startet, sobald der Spielleiter auf „Los geht’s“ tippt.</p><span class="lbl">Schon dabei (${pl.length})</span><div class="row" style="justify-content:center">${pl.map(p=>`<span class="pill">${esc(p.n)}</span>`).join('')}</div></div>`;
+  else if(v.ph==='q'&&qid===null)body=`<div class="card wait"><div class="spin"></div><h2>Diese Runde läuft schon</h2><p>Ab der nächsten Runde bist du dabei.</p></div>`;
   else if(v.ph==='q'&&qid!==null){
     const q=Q[qid],done=j.a&&j.a.qn===v.qn;
     body=`<div class="meta"><span>Frage ${(+v.qn||0)+1} von ${+v.tot||0}</span><span><span id="pls" class="secs">${+v.left||0}</span> s</span></div><div class="card">
       <div class="tag">${CATS[q.c][0]} · ${DL[q.d-1]}</div><h3 class="q">${esc(q.q)}</h3>
-      ${done?`<p class="res">Antwort ${L[o.indexOf(j.a.k)]} abgegeben.</p><p class="note">Warte auf die anderen …</p>`
+      ${done?`<p class="res">Antwort ${L[o.indexOf(j.a.k)]} abgegeben.</p><div class="spin sm"></div><p class="note">Warte auf die anderen …</p>`
       :`<div class="ans">${o.map((k,i)=>`<button class="a big" data-k="${k}"><i style="background:${COL[i]};color:#fff">${L[i]}</i><span>${esc(q.a[k])}</span></button>`).join('')}</div>`}</div>`;
   } else if(v.ph==='rev'&&qid!==null){
     const q=Q[qid],my=j.a&&j.a.qn===v.qn?j.a.k:null,ok=my===0;
@@ -1061,7 +1091,7 @@ function render(){
 }
 window.claude?.hot?.snapshot?.(()=>S);
 const start=d=>{S=d&&d.ph?d:fresh();if(S.ph==='qrhost'&&!S.qh)S.ph='setup';if(S.ph==='solo'&&!S.so)S.ph='setup';readHash();addEventListener('hashchange',()=>{if(readHash())render()});if(S.ph==='host'&&!S.h)S.ph='setup';if(S.ph==='player'&&!S.j)S.ph='setup';if(S.ph==='host'&&S.h.ph==='q')runTick();render();
-  if(typeof Peer==='undefined'){RS='no';if(S.ph!=='q')render();return}
+  if(typeof mqtt==='undefined'){RS='no';if(S.ph!=='q')render();return}
   R=makeRoom();RS='ok';R.onPeers(ch=>{PE=ch.peers;onRoom()});sync();if(S.ph!=='q')render();
 };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
