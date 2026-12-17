@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b3fd6">
+<title>Wissensquiz</title>
+<meta name="claude:search" content="Ein Allgemeinwissen-Quiz für mehrere Spieler, die sich an einem Gerät abwechseln oder jeder mit dem eigenen Handy über QR-Code oder Spiel-Code mitspielen. Man gibt Namen ein, wählt Kategorien und Rundenzahl, beantwortet Multiple-Choice-Fragen auf Deutsch und sammelt Punkte bis zur Siegerehrung. Kräftiges Blau mit weißen Karten und roten Akzenten, ähnlich einer Fernseh-Quizshow oder einem Partyspiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2b3fd6,#141c66);--bg2:light-dark(#2236c0,#0f1550);--card:light-dark(#ffffff,#1e2775);--ink:light-dark(#121a4a,#f2f4ff);--mut:light-dark(#5a6290,#aab2e6);--on:#fff;--acc:#ff5d4a;--gold:#ffd23f;--ok:#1fbf75;--bad:#ff5d4a;--line:light-dark(#e3e6f6,#2e388f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:16px max(16px,4vw) 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:clamp(32px,6vw,52px)}
+.logo{width:56px;height:56px;flex:none}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 0 var(--bg2)}
+.lbl{font-weight:800;margin:18px 0 8px;display:block}
+.lbl:first-child{margin-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pl{display:flex;gap:8px;margin-bottom:8px}
+.pl input{flex:1;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.x{width:48px;background:var(--line);color:var(--ink);font-size:22px}
+.chip{padding:8px 14px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:700}
+.chip[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:#fff}
+.sec{background:var(--line);color:var(--ink);font-weight:700;padding:0 16px}
+.go{background:var(--acc);color:#fff;font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;padding:12px 28px;min-height:56px;box-shadow:0 5px 0 #c63a2a}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #c63a2a}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+.score{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.sp{flex:none;background:var(--bg2);border-radius:14px;padding:8px 14px;display:flex;gap:10px;align-items:baseline;border:2px solid transparent}
+.sp b{font-family:Fredoka,sans-serif;font-size:22px;color:var(--gold)}
+.sp.on{border-color:var(--gold);background:#fff2;}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-weight:700;opacity:.9}
+.who{font-size:clamp(28px,5vw,44px);margin-bottom:16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.cat{background:var(--card);color:var(--ink);padding:18px;text-align:left;display:flex;gap:14px;align-items:center;box-shadow:0 6px 0 var(--bg2);min-height:84px}
+.cat svg{width:44px;height:44px;flex:none}
+.cat span{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.tag{display:inline-flex;gap:8px;align-items:center;font-weight:800;color:var(--mut);font-size:14px;margin-bottom:10px}
+.dots{color:var(--acc);letter-spacing:2px}
+.q{font-size:clamp(22px,3.6vw,32px);font-weight:600;margin-bottom:20px}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.a{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:700;font-size:17px;min-height:58px}
+.a i{font-style:normal;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--line);font-family:Fredoka,sans-serif}
+.a:hover:not(:disabled){border-color:var(--bg)}
+.a.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.a.ok i,.a.no i{background:#fff3}
+.a.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.a.gone{visibility:hidden}
+.a:disabled{cursor:default}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.joker{background:var(--gold);color:#3a2c00;font-weight:800;padding:0 16px}
+.joker:disabled{opacity:.4}
+.res{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600}
+.res.ok{color:var(--ok)}.res.no{color:var(--bad)}
+.time{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.time div{height:100%;background:var(--acc);transition:width 1s linear}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:10px 0 24px}
+.pod div{flex:1;max-width:180px;text-align:center}
+.pod .blk{border-radius:14px 14px 0 0;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:34px;font-weight:700;color:#fff}
+.pod .nm{font-weight:800;margin-bottom:6px;overflow-wrap:anywhere}
+.rk{list-style:none;padding:0;margin:0}
+.rk li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+.pause{background:transparent;color:#fff;border:2px solid #fff6;padding:0 14px;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{flex:1 1 160px;background:var(--bg2);color:#fff;font-weight:800;padding:8px 12px;border:2px solid transparent}
+.tabs button[aria-selected=true]{background:#fff;color:#2b3fd6}
+.warn{background:#fff1ee;color:#8a2416;border-radius:12px;padding:12px 14px;font-weight:700}
+.go:disabled{opacity:.45;cursor:default}
+input.code{font-family:Fredoka,sans-serif;font-size:28px;letter-spacing:6px;text-transform:uppercase}
+.bigcode{display:flex;flex-direction:column;align-items:center;background:var(--bg);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}
+.bigcode b{font-family:Fredoka,sans-serif;font-size:clamp(56px,12vw,96px);letter-spacing:10px;line-height:1}
+.codebox{display:flex;gap:8px;align-items:baseline}.codebox b{font-family:Fredoka,sans-serif;font-size:24px;letter-spacing:3px;color:var(--gold)}
+.pill{background:var(--line);border-radius:999px;padding:6px 14px;font-weight:800}
+.pill.off,.sp.off{opacity:.45}
+.sp em{font-style:normal;color:var(--ok);font-weight:800}
+div.a{cursor:default}.a.dim{opacity:.45}.a small{margin-left:auto;font-weight:800}
+.a.big{min-height:72px;font-size:18px}
+.secs{color:var(--acc)}
+.qr{text-align:center}.qr svg{width:min(100%,320px);height:auto;background:#fff;border-radius:12px;display:block;margin:0 auto}
+.qr p{font-weight:800;margin:10px 0 4px}.qr code{font-size:13px;color:var(--mut);display:block}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.bigscore{font-family:Fredoka,sans-serif;font-size:96px;font-weight:700;line-height:1;color:var(--acc)}
+.joinbar{margin-bottom:14px;padding:14px 16px}.joinbar .pl{margin:8px 0 0}.joinbar input.code{font-size:22px;letter-spacing:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#ffd23f"/><path d="M28 50a22 22 0 0 0 22-22" stroke="#e0b21f" stroke-width="4" fill="none"/><text x="28" y="39" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="32" fill="#2b3fd6">?</text></svg>
+    <h1>Wissensquiz</h1>
+  </div>
+  <div id="app"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const CATS={
+G:['Geografie','#1fbf75'],H:['Geschichte','#c9832b'],N:['Naturwissenschaft','#2bb3d9'],L:['Sprache & Literatur','#8a5cf0'],
+K:['Kunst & Musik','#ff5d9e'],S:['Sport','#ff8a1f'],F:['Film & Fernsehen','#e94a3f'],T:['Technik','#4a6cf7'],
+A:['Tiere & Natur','#5aa832'],E:['Essen & Trinken','#e0a800'],P:['Gesellschaft & Alltag','#0e9e9e']};
+const RAW=`G|1|Was ist die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth
+G|2|Welcher Fluss hat die längste Strecke innerhalb Deutschlands?|Rhein|Donau|Elbe|Weser
+G|1|Wie heißt der höchste Berg der Erde?|Mount Everest|K2|Kangchendzönga|Mont Blanc
+G|1|Wie heißt der höchste Berg Deutschlands?|Zugspitze|Watzmann|Feldberg|Brocken
+G|1|Wie viele Bundesländer hat Deutschland?|16|14|15|18
+G|1|Welcher ist der größte Ozean der Erde?|Pazifik|Atlantik|Indischer Ozean|Arktischer Ozean
+G|2|Was ist die Hauptstadt von Kanada?|Ottawa|Toronto|Vancouver|Montreal
+G|1|Welches Land hat die größte Fläche?|Russland|Kanada|China|USA
+G|1|Auf welchem Kontinent liegt die Sahara?|Afrika|Asien|Australien|Südamerika
+G|2|Welche Stadt ist Bundesstadt (Regierungssitz) der Schweiz?|Bern|Zürich|Genf|Basel
+G|2|Welches Land hat die meisten Einwohner (Stand 2024)?|Indien|China|USA|Indonesien
+G|2|Durch welche Stadt fließt die Moldau?|Prag|Wien|Budapest|Bratislava
+G|2|Welche ist die größte Insel der Welt?|Grönland|Neuguinea|Borneo|Madagaskar
+G|3|Welcher ist der größte See, der ganz in Deutschland liegt?|Müritz|Chiemsee|Starnberger See|Ammersee
+G|2|Was ist die Hauptstadt von Brasilien?|Brasília|Rio de Janeiro|São Paulo|Salvador
+G|2|In welchem Land liegt die Inkastadt Machu Picchu?|Peru|Bolivien|Chile|Mexiko
+G|2|Welche Meerenge trennt Europa von Afrika?|Straße von Gibraltar|Bosporus|Ärmelkanal|Straße von Messina
+G|1|Was ist die Hauptstadt von Japan?|Tokio|Osaka|Kyoto|Seoul
+G|1|Welches ist das kleinste Land der Welt?|Vatikanstadt|Monaco|San Marino|Liechtenstein
+G|3|Welcher ist der längste Fluss Europas?|Wolga|Donau|Rhein|Dnepr
+G|3|Was ist die Hauptstadt von Neuseeland?|Wellington|Auckland|Christchurch|Queenstown
+G|3|Wo liegt der tiefste Punkt der Landoberfläche der Erde?|Am Toten Meer|Im Death Valley|Am Kaspischen Meer|In der Sahara
+G|2|Welche Großstadt liegt auf zwei Kontinenten?|Istanbul|Kairo|Athen|Moskau
+G|1|In welchem Bundesland liegt Dresden?|Sachsen|Thüringen|Brandenburg|Sachsen-Anhalt
+H|1|In welchem Jahr fiel die Berliner Mauer?|1989|1987|1990|1991
+H|1|Wer war der erste Bundeskanzler der Bundesrepublik?|Konrad Adenauer|Willy Brandt|Ludwig Erhard|Helmut Schmidt
+H|1|In welchem Jahr begann der Erste Weltkrieg?|1914|1912|1916|1918
+H|1|Welcher Seefahrer erreichte 1492 Amerika?|Christoph Kolumbus|Vasco da Gama|Ferdinand Magellan|Amerigo Vespucci
+H|2|In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?|1949|1945|1948|1955
+H|1|Wer veröffentlichte 1517 die 95 Thesen?|Martin Luther|Johannes Calvin|Huldrych Zwingli|Thomas Müntzer
+H|1|In welchem Jahr landeten erstmals Menschen auf dem Mond?|1969|1965|1972|1961
+H|2|Wer war der erste römische Kaiser?|Augustus|Julius Caesar|Nero|Caligula
+H|1|Welche Stadt wurde 79 n. Chr. vom Vesuv verschüttet?|Pompeji|Rom|Neapel|Karthago
+H|1|Wer war die erste Bundeskanzlerin Deutschlands?|Angela Merkel|Ursula von der Leyen|Annegret Kramp-Karrenbauer|Hannelore Kraft
+H|2|In welchem Jahr sank die Titanic?|1912|1905|1920|1898
+H|1|Welche Revolution begann 1789?|Französische Revolution|Russische Revolution|Amerikanische Revolution|Industrielle Revolution
+H|1|An welchem Tag wurde Deutschland wiedervereinigt?|3. Oktober 1990|9. November 1989|1. Januar 1991|17. Juni 1990
+H|2|Wessen Grab wurde 1922 im Tal der Könige fast unberührt entdeckt?|Tutanchamun|Ramses II.|Cheops|Echnaton
+H|1|Wer war der erste Präsident der USA?|George Washington|Thomas Jefferson|Abraham Lincoln|John Adams
+H|3|Wo wurde Karl der Große im Jahr 800 zum Kaiser gekrönt?|Rom|Aachen|Paris|Konstantinopel
+H|2|Welches Reich gründete Dschingis Khan?|Mongolisches Reich|Osmanisches Reich|Perserreich|Römisches Reich
+H|1|In welchem Jahr endete der Zweite Weltkrieg in Europa?|1945|1944|1946|1943
+H|1|Wer entwickelte um 1450 den Buchdruck mit beweglichen Lettern?|Johannes Gutenberg|Albrecht Dürer|Martin Luther|Leonardo da Vinci
+H|2|Welche Stadt war von 1949 bis 1990 Hauptstadt der Bundesrepublik?|Bonn|Frankfurt am Main|Köln|München
+H|3|Wie hieß das Schiff, mit dem die Pilgerväter 1620 nach Amerika kamen?|Mayflower|Santa Maria|Endeavour|Bounty
+H|2|Welcher Krieg dauerte von 1618 bis 1648?|Dreißigjähriger Krieg|Hundertjähriger Krieg|Siebenjähriger Krieg|Deutsch-Französischer Krieg
+H|2|In welcher Schlacht wurde Napoleon 1815 endgültig besiegt?|Waterloo|Leipzig|Austerlitz|Jena
+H|2|Wie lautet der Vorname der Kaiserin „Sisi“ von Österreich?|Elisabeth|Maria Theresia|Marie Antoinette|Sophie
+N|1|Welches chemische Symbol hat Gold?|Au|Ag|Go|Gd
+N|1|Wie viele Planeten hat unser Sonnensystem?|8|9|7|10
+N|1|Bei wie viel Grad Celsius kocht Wasser auf Meereshöhe?|100 °C|90 °C|80 °C|120 °C
+N|1|Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars|Erde
+N|2|Was misst man in Ampere?|Stromstärke|Spannung|Widerstand|Leistung
+N|1|Wer stellte die Relativitätstheorie auf?|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck
+N|2|Welches Gas kommt in der Luft am häufigsten vor?|Stickstoff|Sauerstoff|Kohlendioxid|Argon
+N|2|Wie viele Knochen hat ein erwachsener Mensch etwa?|206|186|226|306
+N|1|Welcher ist der größte Planet unseres Sonnensystems?|Jupiter|Saturn|Neptun|Uranus
+N|1|Wie lautet die chemische Formel von Wasser?|H₂O|CO₂|O₂|H₂O₂
+N|2|Wie schnell ist Licht im Vakuum ungefähr?|300.000 km pro Sekunde|30.000 km pro Sekunde|3 Millionen km pro Sekunde|150.000 km pro Sekunde
+N|2|Welches ist das größte Organ des Menschen?|Haut|Leber|Lunge|Gehirn
+N|1|Welches Element hat die Ordnungszahl 1?|Wasserstoff|Helium|Sauerstoff|Lithium
+N|2|Wer entdeckte das Penicillin?|Alexander Fleming|Louis Pasteur|Robert Koch|Marie Curie
+N|2|Welche Blutgruppe gilt als Universalspender?|0 negativ|AB positiv|A negativ|B positiv
+N|1|Wie heißt der Vorgang, mit dem Pflanzen aus Sonnenlicht Zucker herstellen?|Fotosynthese|Osmose|Gärung|Verdunstung
+N|1|Welches Metall ist bei Raumtemperatur flüssig?|Quecksilber|Blei|Zinn|Aluminium
+N|2|Wie viele Chromosomen hat eine normale menschliche Körperzelle?|46|23|44|48
+N|2|In welcher Einheit misst man Kraft?|Newton|Joule|Watt|Pascal
+N|1|Welcher Planet wird „der Rote Planet“ genannt?|Mars|Venus|Jupiter|Merkur
+N|2|Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?|Rund 8 Minuten|Rund 8 Sekunden|Rund 1 Stunde|Rund 1 Tag
+N|1|Was ist der härteste natürliche Stoff?|Diamant|Quarz|Granit|Eisen
+N|2|Wer formulierte die drei Grundgesetze der Bewegung?|Isaac Newton|Galileo Galilei|Johannes Kepler|Albert Einstein
+N|1|Für welches Element steht das Symbol Fe?|Eisen|Fluor|Phosphor|Zinn
+N|2|Welchen pH-Wert hat reines Wasser bei 25 °C?|7|0|14|5
+N|2|Welche Zellbestandteile nennt man die „Kraftwerke der Zelle“?|Mitochondrien|Ribosomen|Zellkern|Vakuolen
+L|1|Wer schrieb „Faust“?|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Thomas Mann
+L|2|Wer schrieb das Drama „Die Räuber“?|Friedrich Schiller|Johann Wolfgang von Goethe|Gotthold Ephraim Lessing|Heinrich von Kleist
+L|1|Wie viele Buchstaben hat das Alphabet ohne Umlaute und ß?|26|24|28|30
+L|1|Wer schrieb „Romeo und Julia“?|William Shakespeare|Charles Dickens|Oscar Wilde|Christopher Marlowe
+L|1|Wer schrieb die „Harry Potter“-Bücher?|J. K. Rowling|J. R. R. Tolkien|Roald Dahl|Cornelia Funke
+L|2|Wer schrieb „Die Verwandlung“?|Franz Kafka|Hermann Hesse|Thomas Mann|Stefan Zweig
+L|2|Wer erfand die Detektivfigur Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Charles Dickens
+L|2|Wer schrieb den Roman „Buddenbrooks“?|Thomas Mann|Heinrich Mann|Günter Grass|Theodor Fontane
+L|2|Was ist ein Antonym?|Ein Wort mit gegenteiliger Bedeutung|Ein Wort mit gleicher Bedeutung|Ein Wort mit gleichem Klang|Ein Fremdwort
+L|1|Wer sammelte die „Kinder- und Hausmärchen“?|Die Brüder Grimm|Hans Christian Andersen|Wilhelm Hauff|Charles Perrault
+L|2|In welcher Sprache wurde „Don Quijote“ geschrieben?|Spanisch|Italienisch|Portugiesisch|Französisch
+L|2|Wer schrieb „Der kleine Prinz“?|Antoine de Saint-Exupéry|Jules Verne|Victor Hugo|Albert Camus
+L|2|Welche Sprache hat weltweit die meisten Muttersprachler?|Chinesisch (Mandarin)|Englisch|Spanisch|Hindi
+L|3|Wie lautet ein korrekter Plural von „Atlas“?|Atlanten|Atlasen|Atli|Atlässe
+L|2|Wer schrieb den Roman „1984“?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells
+L|2|Wer schrieb „Emil und die Detektive“?|Erich Kästner|Michael Ende|Otfried Preußler|Astrid Lindgren
+L|2|Wer schrieb „Momo“?|Michael Ende|Cornelia Funke|Erich Kästner|James Krüss
+L|1|Wer schrieb „Pippi Langstrumpf“?|Astrid Lindgren|Selma Lagerlöf|Enid Blyton|Michael Ende
+L|2|Wie nennt man ein Wort, das vorwärts und rückwärts gleich lautet, wie „Rentner“?|Palindrom|Anagramm|Akronym|Homonym
+L|2|Wem wird die „Odyssee“ zugeschrieben?|Homer|Sophokles|Vergil|Platon
+L|3|Wer schrieb das Gedicht über die Loreley mit „Ich weiß nicht, was soll es bedeuten“?|Heinrich Heine|Johann Wolfgang von Goethe|Joseph von Eichendorff|Novalis
+L|2|Was bedeutet „carpe diem“?|Nutze den Tag|Ich kam, sah und siegte|Im Wein liegt die Wahrheit|Der Würfel ist gefallen
+L|2|Wer schrieb „Krieg und Frieden“?|Leo Tolstoi|Fjodor Dostojewski|Anton Tschechow|Alexander Puschkin
+L|3|Wer schrieb die Novelle „Der Schimmelreiter“?|Theodor Storm|Theodor Fontane|Gottfried Keller|Wilhelm Raabe
+K|1|Wer malte die „Mona Lisa“?|Leonardo da Vinci|Michelangelo|Raffael|Sandro Botticelli
+K|1|Wer komponierte die 9. Sinfonie mit der „Ode an die Freude“?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Johannes Brahms
+K|1|Wie viele Saiten hat eine normale Gitarre?|6|4|5|8
+K|1|In welcher Stadt wurde Mozart geboren?|Salzburg|Wien|Innsbruck|Prag
+K|1|Wer malte „Die Sternennacht“?|Vincent van Gogh|Claude Monet|Paul Gauguin|Edvard Munch
+K|2|Wer malte „Der Schrei“?|Edvard Munch|Vincent van Gogh|Gustav Klimt|Wassily Kandinsky
+K|1|Welche Band sang „Yesterday“?|The Beatles|The Rolling Stones|Queen|ABBA
+K|2|Wer bemalte die Decke der Sixtinischen Kapelle?|Michelangelo|Raffael|Leonardo da Vinci|Caravaggio
+K|1|Aus welchem Land kommt die Band ABBA?|Schweden|Norwegen|Dänemark|Finnland
+K|2|Wie viele Tasten hat ein übliches Klavier?|88|76|96|64
+K|1|Wer komponierte die Oper „Die Zauberflöte“?|Wolfgang Amadeus Mozart|Joseph Haydn|Richard Wagner|Giuseppe Verdi
+K|2|Mit welchem Kunststil ist Pablo Picasso besonders verbunden?|Kubismus|Impressionismus|Barock|Romantik
+K|1|Wer veröffentlichte 1982 das Album „Thriller“?|Michael Jackson|Prince|Stevie Wonder|Lionel Richie
+K|2|Wer komponierte „Die vier Jahreszeiten“?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Joseph Haydn
+K|2|Wer schuf die Skulptur „Der Denker“?|Auguste Rodin|Michelangelo|Donatello|Henry Moore
+K|1|Welches Instrument spielt man mit einem Bogen?|Geige|Trompete|Klavier|Querflöte
+K|1|Wie hieß der Sänger der Band Queen?|Freddie Mercury|Mick Jagger|David Bowie|Elton John
+K|1|In welcher Stadt steht das Opernhaus mit den segelförmigen Dächern?|Sydney|Melbourne|Auckland|Kapstadt
+K|2|Wer komponierte den „Ring des Nibelungen“?|Richard Wagner|Richard Strauss|Giuseppe Verdi|Gustav Mahler
+K|2|Wer malte „Das Mädchen mit dem Perlenohrring“?|Jan Vermeer|Rembrandt|Peter Paul Rubens|Frans Hals
+K|1|Wer wurde „King of Rock ’n’ Roll“ genannt?|Elvis Presley|Chuck Berry|Little Richard|Buddy Holly
+K|1|Aus wie vielen Linien besteht ein Notensystem?|5|4|6|7
+K|3|In welcher Stadt war Johann Sebastian Bach lange Thomaskantor?|Leipzig|Dresden|Weimar|Eisenach
+K|2|Für welches Land gewann Lena 2010 den Eurovision Song Contest?|Deutschland|Österreich|Schweden|Norwegen
+S|1|Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld?|11|10|12|9
+S|1|Wie oft wurde die deutsche Männer-Nationalmannschaft Fußball-Weltmeister?|4|3|5|2
+S|1|Wo fanden die Olympischen Sommerspiele 2024 statt?|Paris|Los Angeles|Tokio|London
+S|1|Wie viele Ringe hat das olympische Symbol?|5|4|6|7
+S|2|Wie lang ist ein Marathon?|42,195 km|40 km|42 km|45,5 km
+S|1|Welcher Sport wird beim Turnier in Wimbledon gespielt?|Tennis|Golf|Cricket|Badminton
+S|2|Wie viele Punkte bringt ein Touchdown im American Football?|6|7|3|5
+S|1|Welcher deutsche Formel-1-Fahrer wurde siebenmal Weltmeister?|Michael Schumacher|Sebastian Vettel|Nico Rosberg|Ralf Schumacher
+S|1|Wie viele Spieler eines Basketballteams stehen auf dem Feld?|5|6|7|4
+S|1|In welcher Sportart gibt es ein „Hole-in-One“?|Golf|Tennis|Billard|Bowling
+S|1|Wie viele Felder hat ein Schachbrett?|64|48|81|100
+S|2|Aus welchem Land stammt die Kampfsportart Judo?|Japan|China|Korea|Thailand
+S|1|Wer wurde 2022 Fußball-Weltmeister?|Argentinien|Frankreich|Kroatien|Brasilien
+S|3|In welcher Höhe hängt ein Basketballkorb?|3,05 m|2,80 m|3,50 m|2,95 m
+S|2|Wie viele Spieler einer Volleyballmannschaft stehen auf dem Feld?|6|5|7|8
+S|1|Aus welchem Land kommt der Sprinter Usain Bolt?|Jamaika|USA|Kenia|Trinidad und Tobago
+S|1|Wie viele Minuten dauert ein Fußballspiel ohne Nachspielzeit?|90|80|100|120
+S|2|Was ist die höchste Punktzahl mit drei Darts?|180|150|170|200
+S|1|Wie nennt man drei Tore eines Spielers in einem Spiel?|Hattrick|Doppelpack|Triple-Double|Grand Slam
+S|2|In welcher Sportart wird der Stanley Cup vergeben?|Eishockey|Baseball|Basketball|American Football
+S|2|Welche Stadt richtete 1972 die Olympischen Sommerspiele aus?|München|Berlin|Montreal|Moskau
+S|2|Wie viele Grand-Slam-Turniere gibt es im Tennis pro Jahr?|4|3|5|6
+S|3|Wer hält den Rekord für die meisten Tore in der Fußball-Bundesliga?|Gerd Müller|Robert Lewandowski|Klaus Fischer|Jupp Heynckes
+S|2|Wie viele Spieler einer Handballmannschaft stehen auf dem Feld (mit Torwart)?|7|6|8|11
+F|1|Wer spielte Jack in „Titanic“?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp
+F|1|Wie heißt der Schulleiter von Hogwarts in „Harry Potter“?|Albus Dumbledore|Severus Snape|Gandalf|Merlin
+F|2|Wie heißt Nemos Vater in „Findet Nemo“?|Marlin|Dorie|Gill|Bruce
+F|2|Welcher Film gewann 1998 elf Oscars?|Titanic|Der Soldat James Ryan|Good Will Hunting|L.A. Confidential
+F|1|Welcher Hobbit trägt in „Der Herr der Ringe“ den Ring nach Mordor?|Frodo|Bilbo|Sam|Pippin
+F|1|Wer spielte den „Terminator“?|Arnold Schwarzenegger|Sylvester Stallone|Bruce Willis|Jean-Claude Van Damme
+F|1|In welcher Stadt spielt die Serie „Friends“?|New York|Los Angeles|Chicago|Boston
+F|1|Wie heißt die Königin mit Eiskräften in „Die Eiskönigin“?|Elsa|Anna|Arielle|Rapunzel
+F|2|Wer führte Regie bei „Der weiße Hai“ und „Jurassic Park“?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott
+F|1|Wie heißt die gelbe Zeichentrickfamilie aus Springfield?|Die Simpsons|Die Flintstones|Family Guy|Die Griffins
+F|1|Wer spielte die Hauptrolle in „Forrest Gump“?|Tom Hanks|Kevin Costner|Robin Williams|Tom Cruise
+F|3|Seit welchem Jahr läuft die Krimireihe „Tatort“?|1970|1965|1980|1975
+F|1|Welche Codenummer hat James Bond?|007|001|069|700
+F|1|Wer spielte Captain Jack Sparrow?|Johnny Depp|Orlando Bloom|Keanu Reeves|Hugh Jackman
+F|2|Wie heißt Simbas böser Onkel in „Der König der Löwen“?|Scar|Mufasa|Timon|Rafiki
+F|1|Welche Sesamstraße-Figur liebt Kekse über alles?|Krümelmonster|Ernie|Grobi|Elmo
+F|2|Wie heißt der Erfinder der Zeitmaschine in „Zurück in die Zukunft“?|Doc Brown|Marty McFly|Biff Tannen|Doc Holliday
+F|2|In welcher Serie wird ein Chemielehrer namens Walter White zum Drogenkoch?|Breaking Bad|The Wire|Dexter|Mad Men
+F|3|Welcher deutsche Film gewann 2007 den Oscar als bester fremdsprachiger Film?|Das Leben der Anderen|Good Bye, Lenin!|Der Untergang|Lola rennt
+F|1|Wie heißt der Kater, der ständig die Maus Jerry jagt?|Tom|Garfield|Felix|Sylvester
+F|2|Welche Superheldin stammt von der Amazoneninsel Themyscira?|Wonder Woman|Catwoman|Black Widow|Supergirl
+F|2|Welche Pille schluckt Neo in „Matrix“?|Die rote|Die blaue|Die grüne|Die gelbe
+F|1|Wie heißt der Schneemann in „Die Eiskönigin“?|Olaf|Sven|Kristoff|Hans
+F|1|Zu welcher Filmreihe gehört Darth Vader?|Star Wars|Star Trek|Alien|Dune
+T|1|Wofür steht „WWW“?|World Wide Web|World Wireless Web|Wide World Window|Web World Wide
+T|1|Wer gründete Microsoft zusammen mit Paul Allen?|Bill Gates|Steve Jobs|Steve Wozniak|Larry Page
+T|2|Wer erhielt 1876 das Patent auf das Telefon?|Alexander Graham Bell|Thomas Edison|Philipp Reis|Nikola Tesla
+T|2|Wer baute 1941 mit der Z3 den ersten funktionsfähigen programmierbaren Computer?|Konrad Zuse|Wernher von Braun|Werner von Siemens|Carl Benz
+T|2|Wer meldete 1886 das erste Automobil mit Verbrennungsmotor zum Patent an?|Carl Benz|Gottlieb Daimler|Rudolf Diesel|Henry Ford
+T|1|Wie viele Bit hat ein Byte?|8|4|10|16
+T|1|Welche Firma stellt das iPhone her?|Apple|Samsung|Google|Nokia
+T|2|Wofür steht „USB“?|Universal Serial Bus|Universal System Board|Unified Serial Bridge|Ultra Speed Bus
+T|1|Wer machte die Glühbirne massentauglich?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Michael Faraday
+T|1|Welche Brüder gelten als Pioniere des ersten Motorflugs 1903?|Die Brüder Wright|Die Brüder Lumière|Die Brüder Grimm|Die Brüder Montgolfier
+T|2|Wie hieß der erste künstliche Erdsatellit von 1957?|Sputnik 1|Explorer 1|Wostok 1|Apollo 1
+T|1|Wofür steht die Abkürzung „KI“?|Künstliche Intelligenz|Kreative Informatik|Kontrollierte Interaktion|Kompakte Informationen
+T|2|Wer verbesserte im 18. Jahrhundert die Dampfmaschine entscheidend?|James Watt|George Stephenson|Thomas Newcomen|Isambard Brunel
+T|2|Wofür steht „GPS“?|Global Positioning System|General Position Service|Global Path Sensor|Geo Positioning Satellite
+T|1|Welcher Erfinder des Dynamits stiftete einen berühmten Preis?|Alfred Nobel|Werner von Siemens|Joseph Pulitzer|Robert Bosch
+T|2|In welchem Jahr kam das erste iPhone auf den Markt?|2007|2005|2009|2010
+T|3|Welche Programmiersprache ist nach einer Komikertruppe benannt?|Python|Java|Ruby|Perl
+T|1|Was entdeckte Wilhelm Conrad Röntgen 1895?|X-Strahlen|Radioaktivität|Das Elektron|Funkwellen
+T|2|Wofür steht „PDF“?|Portable Document Format|Printable Data File|Public Document Form|Personal Data Format
+T|3|Wer entwickelte 1989 am CERN das World Wide Web?|Tim Berners-Lee|Vint Cerf|Bill Gates|Linus Torvalds
+T|1|Welches Unternehmen entwickelt das Betriebssystem Android?|Google|Apple|Microsoft|Samsung
+T|1|Wer erfand den Dieselmotor?|Rudolf Diesel|Nikolaus Otto|Gottlieb Daimler|Robert Bosch
+A|1|Welches ist das größte Säugetier der Welt?|Blauwal|Afrikanischer Elefant|Pottwal|Giraffe
+A|1|Welches ist das schnellste Landtier?|Gepard|Löwe|Gazelle|Pferd
+A|1|Wie viele Beine hat eine Spinne?|8|6|10|12
+A|2|Wie viele Herzen hat ein Oktopus?|3|1|2|8
+A|2|Welcher Vogel kann auch rückwärts fliegen?|Kolibri|Spatz|Adler|Schwalbe
+A|1|Was frisst ein Großer Panda hauptsächlich?|Bambus|Eukalyptus|Fisch|Beeren
+A|2|Wie nennt man ein männliches Reh?|Rehbock|Hirsch|Keiler|Hengst
+A|1|Wie nennt man ein junges Pferd?|Fohlen|Kalb|Lamm|Ferkel
+A|1|Welches Tier ist das Wappentier Deutschlands?|Adler|Löwe|Bär|Hirsch
+A|1|Welcher ist der größte lebende Vogel?|Strauß|Emu|Kondor|Albatros
+A|2|Wie lange ist ein Elefant ungefähr trächtig?|Rund 22 Monate|Rund 9 Monate|Rund 12 Monate|Rund 36 Monate
+A|1|Zu welcher Tierklasse gehören Wale?|Säugetiere|Fische|Reptilien|Amphibien
+A|1|Welcher Baum trägt Eicheln?|Eiche|Buche|Ahorn|Kastanie
+A|2|Welcher ist der größte Fisch der Welt?|Walhai|Weißer Hai|Hammerhai|Mondfisch
+A|1|Wie nennt man Tiere, die nur Pflanzen fressen?|Pflanzenfresser|Fleischfresser|Allesfresser|Aasfresser
+A|2|Wie viele Flügel hat eine Honigbiene?|4|2|6|8
+A|1|Welches dieser Tiere hält Winterschlaf?|Igel|Fuchs|Reh|Wildschwein
+A|2|Auf welcher Erdhalbkugel leben Pinguine in freier Natur fast ausschließlich?|Südhalbkugel|Nordhalbkugel|Nur am Äquator|Auf beiden gleich
+A|1|Wie heißt die Zwischenstufe zwischen Raupe und Schmetterling?|Puppe|Larve|Nymphe|Made
+A|3|Was ist ein Axolotl?|Ein Schwanzlurch|Ein Fisch|Eine Echse|Ein Insekt
+A|1|Welches Säugetier kann aktiv fliegen?|Fledermaus|Flughörnchen|Gleitbeutler|Pinguin
+A|2|Wie alt können Riesenschildkröten werden?|Über 100 Jahre|Etwa 20 Jahre|Etwa 40 Jahre|Etwa 60 Jahre
+E|1|Aus welchem Land stammt die Pizza?|Italien|Griechenland|Spanien|Frankreich
+E|1|Was ist die Hauptzutat von Guacamole?|Avocado|Gurke|Erbsen|Paprika
+E|2|Aus welcher Pflanze wird Tequila hergestellt?|Agave|Kaktus|Zuckerrohr|Mais
+E|2|Welches ist nach Gewicht das teuerste Gewürz der Welt?|Safran|Vanille|Zimt|Kardamom
+E|2|Welche Zutat gehört zu jedem Sushi?|Gesäuerter Reis|Roher Fisch|Seetang|Wasabi
+E|1|Woraus wird Tofu hergestellt?|Sojabohnen|Reis|Kichererbsen|Weizen
+E|1|Welche Stadt ist besonders für Weißwürste bekannt?|München|Hamburg|Köln|Nürnberg
+E|2|Aus welchem Getreide wird schottischer Malt Whisky gebrannt?|Gerste|Weizen|Mais|Roggen
+E|1|Aus welchem Land kommt der Käse Gouda?|Niederlande|Belgien|Schweiz|Frankreich
+E|2|Was ist Kimchi?|Fermentiertes Gemüse aus Korea|Eine japanische Nudelsuppe|Eine chinesische Teigtasche|Ein thailändisches Curry
+E|1|Welche Nuss steckt in Nutella?|Haselnuss|Walnuss|Mandel|Erdnuss
+E|2|Wie heißt die kalte spanische Gemüsesuppe?|Gazpacho|Paella|Tortilla|Churros
+E|1|Woraus wird Wein hergestellt?|Weintrauben|Äpfeln|Gerste|Reis
+E|1|Welches Vitamin steckt reichlich in Zitrusfrüchten?|Vitamin C|Vitamin D|Vitamin B12|Vitamin K
+E|1|Was ist die Hauptzutat von Hummus?|Kichererbsen|Linsen|Bohnen|Erbsen
+E|1|Aus welchem Land stammt die Paella?|Spanien|Italien|Portugal|Mexiko
+E|1|Aus welchem Gemüse wird Ketchup hauptsächlich gemacht?|Tomaten|Paprika|Kürbis|Rote Bete
+E|2|Was ist Pumpernickel?|Ein Roggenvollkornbrot|Ein Käse|Eine Wurst|Ein Kuchen
+E|2|Welches Land produziert am meisten Kaffee?|Brasilien|Kolumbien|Äthiopien|Vietnam
+E|2|Welcher Teil der Kakaopflanze wird zu Schokolade verarbeitet?|Die Bohnen|Die Blätter|Die Wurzeln|Die Rinde
+E|1|Aus welchem Bundesland stammen die Spätzle ursprünglich?|Baden-Württemberg|Bayern|Hessen|Sachsen
+E|2|Woraus wird Sauerkraut gemacht?|Weißkohl|Rotkohl|Wirsing|Chinakohl
+P|2|Wie viele Mitgliedstaaten hat die Europäische Union seit 2020?|27|28|25|30
+P|3|Wo hat das Europäische Parlament seinen offiziellen Sitz?|Straßburg|Brüssel|Luxemburg|Frankfurt am Main
+P|1|Wie heißt das Parlament Deutschlands?|Bundestag|Bundesrat|Landtag|Reichstag
+P|1|Für wie viele Jahre wird der Bundestag gewählt?|4|5|6|3
+P|2|Wer wählt den deutschen Bundespräsidenten?|Die Bundesversammlung|Das Volk direkt|Der Bundesrat|Die Bundesregierung
+P|1|Welche Währung hat die Schweiz?|Schweizer Franken|Euro|Schweizer Mark|Krone
+P|2|In welchem Jahr wurde der Euro als Bargeld eingeführt?|2002|1999|2000|2001
+P|2|In welcher Stadt haben die Vereinten Nationen ihren Hauptsitz?|New York|Genf|Wien|Paris
+P|2|Wie viele Sterne hat die Europaflagge?|12|15|27|10
+P|2|Womit beginnt Artikel 1 des Grundgesetzes?|Die Würde des Menschen ist unantastbar.|Alle Menschen sind vor dem Gesetz gleich.|Jeder hat das Recht auf Leben.|Die Freiheit der Person ist unverletzlich.
+P|1|Ab welchem Alter darf man bei der Bundestagswahl wählen?|18|16|21|17
+P|2|In welcher Stadt sitzt das Bundesverfassungsgericht?|Karlsruhe|Berlin|Leipzig|Kassel
+P|1|Wie viele Menschen leben ungefähr auf der Erde?|Rund 8 Milliarden|Rund 6 Milliarden|Rund 10 Milliarden|Rund 12 Milliarden
+P|2|Welche Amtssprache hat Brasilien?|Portugiesisch|Spanisch|Brasilianisch|Englisch
+P|1|Welches Land hat ein Ahornblatt auf der Flagge?|Kanada|Schweden|Österreich|Neuseeland
+P|2|Wie viele Stunden hat eine Woche?|168|144|172|184
+P|1|Wie viele Tage hat ein Schaltjahr?|366|365|364|367
+P|2|Welche Zahl ist die römische Zahl XL?|40|60|90|110
+P|2|Wie viele Minuten hat ein Tag?|1440|1240|1640|2400
+P|1|Welche Farben hat die deutsche Flagge von oben nach unten?|Schwarz, Rot, Gold|Rot, Schwarz, Gold|Gold, Rot, Schwarz|Schwarz, Gold, Rot
+G|1|Was ist die Hauptstadt von Frankreich?|Paris|Lyon|Marseille|Nizza
+G|1|Was ist die Hauptstadt von Italien?|Rom|Mailand|Neapel|Florenz
+G|1|Was ist die Hauptstadt von Spanien?|Madrid|Barcelona|Sevilla|Valencia
+G|1|Was ist die Hauptstadt von Österreich?|Wien|Salzburg|Graz|Innsbruck
+G|2|Was ist die Hauptstadt der Türkei?|Ankara|Istanbul|Izmir|Antalya
+G|2|Was ist die Hauptstadt von Norwegen?|Oslo|Bergen|Stockholm|Helsinki
+G|2|Was ist die Hauptstadt von Ägypten?|Kairo|Alexandria|Luxor|Gizeh
+G|3|Was ist die Hauptstadt von Marokko?|Rabat|Casablanca|Marrakesch|Fès
+G|2|Was ist die Hauptstadt von Argentinien?|Buenos Aires|Santiago de Chile|Montevideo|Córdoba
+G|3|Was ist die Hauptstadt von Kasachstan?|Astana|Almaty|Taschkent|Bischkek
+G|1|An welchem Fluss liegt Köln?|Rhein|Main|Mosel|Elbe
+G|1|An welchem Fluss liegt Hamburg?|Elbe|Weser|Oder|Rhein
+G|2|An welchem Fluss liegt Frankfurt am Main?|Main|Rhein|Neckar|Lahn
+G|1|Welches ist die bevölkerungsreichste Stadt Deutschlands?|Berlin|Hamburg|München|Köln
+G|1|Welches Land hat die Form eines Stiefels?|Italien|Griechenland|Portugal|Chile
+G|2|Welches Gebirge trennt Europa und Asien in Russland?|Ural|Kaukasus|Altai|Karpaten
+G|2|In welchem Land liegt der Kilimandscharo?|Tansania|Kenia|Uganda|Äthiopien
+G|2|Welcher Fluss fließt durch Paris?|Seine|Loire|Rhône|Garonne
+G|1|Auf welcher Insel liegt die Stadt Palma?|Mallorca|Ibiza|Teneriffa|Sizilien
+G|2|Welches Land hat die meisten Inseln, darunter Bali und Java?|Indonesien|Philippinen|Japan|Malaysia
+G|2|Wie heißt die größte Wüste Asiens?|Gobi|Kalahari|Atacama|Sahara
+G|3|Welcher Staat der USA ist flächenmäßig der größte?|Alaska|Texas|Kalifornien|Montana
+G|1|In welchem Land steht der Eiffelturm?|Frankreich|Belgien|Italien|Schweiz
+G|2|Welches Bundesland ist das flächengrößte Deutschlands?|Bayern|Niedersachsen|Baden-Württemberg|Nordrhein-Westfalen
+G|2|Welche deutsche Insel ist die größte?|Rügen|Usedom|Fehmarn|Sylt
+G|3|Welches Land grenzt an Deutschland?|Tschechien|Ungarn|Slowenien|Italien
+G|3|An wie viele Länder grenzt Deutschland?|9|7|8|10
+G|2|Welcher Ozean liegt zwischen Europa und Amerika?|Atlantik|Pazifik|Indischer Ozean|Südpolarmeer
+H|2|Wer war Bundeskanzler zur Zeit der Wiedervereinigung?|Helmut Kohl|Helmut Schmidt|Gerhard Schröder|Willy Brandt
+H|2|Welcher Bundeskanzler kniete 1970 in Warschau nieder?|Willy Brandt|Konrad Adenauer|Helmut Kohl|Kurt Georg Kiesinger
+H|1|Welches Volk baute die Pyramiden von Gizeh?|Die alten Ägypter|Die Römer|Die Griechen|Die Maya
+H|2|Wie hieß die Kriegerin, die Frankreich im Hundertjährigen Krieg anführte?|Jeanne d’Arc|Marie Curie|Katharina die Große|Kleopatra
+H|2|Welcher Kaiser ließ angeblich Rom 64 n. Chr. brennen?|Nero|Augustus|Trajan|Hadrian
+H|1|Wie hieß die letzte Königin des alten Ägypten aus der Ptolemäer-Dynastie?|Kleopatra|Nofretete|Hatschepsut|Isis
+H|2|In welchem Jahr begann der Zweite Weltkrieg?|1939|1938|1941|1933
+H|2|Welche Mauer ließ China gegen Angreifer aus dem Norden bauen?|Chinesische Mauer|Hadrianswall|Limes|Berliner Mauer
+H|3|Wie hieß der römische Grenzwall in Germanien?|Limes|Hadrianswall|Via Appia|Forum
+H|2|Welcher US-Präsident schaffte die Sklaverei ab?|Abraham Lincoln|George Washington|Thomas Jefferson|Theodore Roosevelt
+H|1|Wer war Napoleon Bonaparte?|Französischer Kaiser|Spanischer König|Römischer Kaiser|Englischer Admiral
+H|2|In welcher Stadt wurde 1963 John F. Kennedy erschossen?|Dallas|New York|Washington|Chicago
+H|3|Welche Stadt war Hauptstadt des Byzantinischen Reiches?|Konstantinopel|Rom|Athen|Alexandria
+H|2|Wie hießen die skandinavischen Seefahrer des frühen Mittelalters?|Wikinger|Kelten|Hunnen|Vandalen
+H|2|Wer war der erste Mensch im Weltall (1961)?|Juri Gagarin|Neil Armstrong|Buzz Aldrin|John Glenn
+H|1|Wer betrat 1969 als erster Mensch den Mond?|Neil Armstrong|Buzz Aldrin|Juri Gagarin|Michael Collins
+H|3|In welchem Jahr wurde die Europäische Wirtschaftsgemeinschaft (EWG) gegründet?|1957|1949|1965|1972
+H|2|Wie hieß der griechische Philosoph, der den Schierlingsbecher trinken musste?|Sokrates|Platon|Aristoteles|Pythagoras
+H|2|Welcher Herrscher ließ Schloss Neuschwanstein bauen?|Ludwig II.|Friedrich der Große|Wilhelm II.|Maximilian I.
+H|2|Wie nannte man Friedrich II. von Preußen?|Der Große|Der Eiserne|Der Weise|Der Kühne
+H|3|In welchem Jahr wurde das Deutsche Kaiserreich gegründet?|1871|1848|1815|1890
+H|1|Welches Ereignis wird am 9. November 1989 erinnert?|Der Fall der Berliner Mauer|Die Gründung der EU|Das Ende des Krieges|Die erste Mondlandung
+H|2|Welche Pest-Epidemie wütete im 14. Jahrhundert in Europa?|Der Schwarze Tod|Die Spanische Grippe|Die Cholera|Die Pocken
+H|3|Wie hieß der erste Bundespräsident der Bundesrepublik?|Theodor Heuss|Heinrich Lübke|Richard von Weizsäcker|Walter Scheel
+N|1|Wie viele Tage braucht die Erde ungefähr für eine Runde um die Sonne?|365|30|180|500
+N|1|Wie heißt unser Nachbarplanet, der am hellsten am Himmel leuchtet?|Venus|Mars|Saturn|Merkur
+N|2|Welcher Planet hat die auffälligsten Ringe?|Saturn|Jupiter|Uranus|Neptun
+N|1|Was ist der Mond der Erde?|Ein natürlicher Satellit|Ein Stern|Ein Planet|Ein Komet
+N|2|Woraus besteht die Sonne hauptsächlich?|Wasserstoff und Helium|Eisen und Nickel|Sauerstoff und Stickstoff|Kohlenstoff
+N|2|Welches Organ reinigt das Blut und bildet Urin?|Niere|Leber|Milz|Bauchspeicheldrüse
+N|1|Wie viele Zähne hat ein erwachsener Mensch normalerweise (mit Weisheitszähnen)?|32|28|30|36
+N|2|Welches Organ produziert Insulin?|Bauchspeicheldrüse|Leber|Magen|Niere
+N|1|Bei wie viel Grad Celsius gefriert Wasser?|0 °C|-10 °C|4 °C|10 °C
+N|2|Was ist das chemische Symbol für Silber?|Ag|Si|Au|Sr
+N|2|Was ist das chemische Symbol für Natrium?|Na|N|So|Nt
+N|2|Welches Gas atmen Pflanzen bei der Fotosynthese ein?|Kohlendioxid|Sauerstoff|Stickstoff|Helium
+N|3|Wie heißt die kleinste Einheit eines chemischen Elements?|Atom|Molekül|Zelle|Ion
+N|2|Wie heißt die Wissenschaft von den Lebewesen?|Biologie|Geologie|Astronomie|Physik
+N|2|Welcher Wissenschaftler erhielt als erste Person zwei Nobelpreise?|Marie Curie|Albert Einstein|Linus Pauling|Niels Bohr
+N|2|Wie heißt die Einheit der elektrischen Spannung?|Volt|Ampere|Ohm|Watt
+N|3|Wie nennt man den Übergang von fest direkt zu gasförmig?|Sublimation|Kondensation|Verdampfung|Schmelzen
+N|2|Wer stellte die Evolutionstheorie durch natürliche Auslese auf?|Charles Darwin|Gregor Mendel|Isaac Newton|Louis Pasteur
+N|1|Welche Farbe entsteht, wenn man Blau und Gelb mischt?|Grün|Lila|Orange|Braun
+N|2|Wie viele Farben werden üblicherweise im Regenbogen gezählt?|7|5|6|8
+N|3|Wie nennt man das Erbgut-Molekül in unseren Zellen abgekürzt?|DNA|ATP|PCR|BMI
+N|2|Wie heißt die Galaxie, in der wir leben?|Milchstraße|Andromeda|Sombrero|Orion
+N|2|Welcher ist der kleinste Planet unseres Sonnensystems?|Merkur|Mars|Venus|Pluto
+N|3|Wie viel Prozent der Erdoberfläche sind ungefähr von Wasser bedeckt?|71 %|50 %|60 %|85 %
+N|2|Wie heißt der größte Knochen im menschlichen Körper?|Oberschenkelknochen|Schienbein|Oberarmknochen|Wirbelsäule
+L|1|Wer schrieb die Märchen „Die kleine Meerjungfrau“ und „Des Kaisers neue Kleider“?|Hans Christian Andersen|Die Brüder Grimm|Wilhelm Hauff|Ludwig Bechstein
+L|2|Wer schrieb „Der Hobbit“ und „Der Herr der Ringe“?|J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett
+L|2|Wer schrieb „Die unendliche Geschichte“?|Michael Ende|Cornelia Funke|Walter Moers|Otfried Preußler
+L|2|Wer schrieb „Der Räuber Hotzenplotz“?|Otfried Preußler|Michael Ende|Erich Kästner|Paul Maar
+L|2|Wer schrieb „Das Sams“?|Paul Maar|Otfried Preußler|Kirsten Boie|Ursula Wölfel
+L|2|Wer schrieb „Max und Moritz“?|Wilhelm Busch|Heinrich Hoffmann|Erich Kästner|Joachim Ringelnatz
+L|2|Wer schrieb den „Struwwelpeter“?|Heinrich Hoffmann|Wilhelm Busch|Ludwig Bechstein|Theodor Storm
+L|1|Welche Figur lebt in der Villa Kunterbunt?|Pippi Langstrumpf|Heidi|Momo|Ronja
+L|2|Wer schrieb „Heidi“?|Johanna Spyri|Astrid Lindgren|Selma Lagerlöf|Erich Kästner
+L|2|Wer schrieb „Die Schatzinsel“?|Robert Louis Stevenson|Mark Twain|Jules Verne|Daniel Defoe
+L|2|Wer schrieb „Robinson Crusoe“?|Daniel Defoe|Jonathan Swift|Robert Louis Stevenson|Herman Melville
+L|2|Wer schrieb „In 80 Tagen um die Welt“?|Jules Verne|H. G. Wells|Alexandre Dumas|Mark Twain
+L|3|Wer schrieb „Die drei Musketiere“?|Alexandre Dumas|Victor Hugo|Jules Verne|Honoré de Balzac
+L|2|Wer schrieb „Tom Sawyer“?|Mark Twain|Charles Dickens|Jack London|Herman Melville
+L|2|Wer erfand die Figuren Winnetou und Old Shatterhand?|Karl May|Friedrich Gerstäcker|James Fenimore Cooper|Jack London
+L|2|Wer schrieb „Nathan der Weise“?|Gotthold Ephraim Lessing|Friedrich Schiller|Johann Wolfgang von Goethe|Heinrich von Kleist
+L|3|Wer schrieb „Effi Briest“?|Theodor Fontane|Thomas Mann|Gottfried Keller|Theodor Storm
+L|3|Wer schrieb „Der Steppenwolf“?|Hermann Hesse|Thomas Mann|Franz Kafka|Robert Musil
+L|2|Wer schrieb „Das Parfum“?|Patrick Süskind|Daniel Kehlmann|Günter Grass|Bernhard Schlink
+L|2|Was ist ein Synonym?|Ein Wort mit gleicher oder ähnlicher Bedeutung|Ein Wort mit gegenteiliger Bedeutung|Ein Reimwort|Eine Abkürzung
+L|1|Welcher Artikel gehört zu „Mädchen“?|das|die|der|den
+L|2|Wie nennt man ein Wort aus den Anfangsbuchstaben anderer Wörter, wie „NATO“?|Akronym|Palindrom|Anagramm|Synonym
+L|2|Wie viele Zeilen hat ein klassisches Sonett?|14|12|10|16
+L|3|Wie heißt die Liebesgeschichte von Goethe in Briefform von 1774?|Die Leiden des jungen Werthers|Wilhelm Meister|Kabale und Liebe|Egmont
+L|2|Was bedeutet „Veni, vidi, vici“?|Ich kam, sah und siegte|Nutze den Tag|Teile und herrsche|Der Würfel ist gefallen
+L|1|Wer ist der Freund von Winnie Puuh, ein kleines Schweinchen?|Ferkel|I-Aah|Tigger|Kaninchen
+K|2|Wer malte die „Seerosen“-Bilder?|Claude Monet|Édouard Manet|Paul Cézanne|Pierre-Auguste Renoir
+K|2|Wer malte „Guernica“?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco de Goya
+K|2|Wer malte Bilder mit schmelzenden Uhren?|Salvador Dalí|René Magritte|Pablo Picasso|Max Ernst
+K|2|Wer malte „Der Kuss“ mit viel Gold?|Gustav Klimt|Egon Schiele|Edvard Munch|Franz Marc
+K|3|Welcher deutsche Maler malte „Der Wanderer über dem Nebelmeer“?|Caspar David Friedrich|Albrecht Dürer|Franz Marc|Max Liebermann
+K|2|Welcher Künstler wurde mit Pop-Art-Bildern von Suppendosen berühmt?|Andy Warhol|Roy Lichtenstein|Keith Haring|Jackson Pollock
+K|2|Wer schnitt sich angeblich ein Ohr ab?|Vincent van Gogh|Paul Gauguin|Pablo Picasso|Henri Matisse
+K|1|Aus welchem Land kommt die Band Rammstein?|Deutschland|Österreich|Schweiz|Niederlande
+K|2|Welche Sängerin hatte den Hit „Atemlos durch die Nacht“?|Helene Fischer|Andrea Berg|Sarah Connor|Vanessa Mai
+K|2|Welches Instrument spielte Jimi Hendrix?|E-Gitarre|Schlagzeug|Klavier|Bass
+K|1|Wie viele Musiker hat ein Quartett?|4|3|5|6
+K|2|Welche Stimmlage ist die höchste Frauenstimme?|Sopran|Alt|Tenor|Bariton
+K|3|Wie viele Sinfonien komponierte Beethoven?|9|7|12|5
+K|2|Wie lautet der Vorname der Sängerin Swift?|Taylor|Ariana|Billie|Katy
+K|2|Aus welchem Land stammt der Tango?|Argentinien|Spanien|Brasilien|Kuba
+K|2|Welche Band sang „Bohemian Rhapsody“?|Queen|The Beatles|Pink Floyd|Led Zeppelin
+K|1|Welches Instrument hat schwarze und weiße Tasten?|Klavier|Geige|Harfe|Trompete
+K|2|Wer sang „Purple Rain“?|Prince|Michael Jackson|David Bowie|Whitney Houston
+K|3|Welcher Komponist schrieb „Für Elise“?|Ludwig van Beethoven|Frédéric Chopin|Franz Schubert|Robert Schumann
+K|2|Welches Museum in Paris zeigt die „Mona Lisa“?|Louvre|Musée d’Orsay|Centre Pompidou|Prado
+K|3|In welcher Stadt steht das Guggenheim-Museum mit der Titanfassade von Frank Gehry?|Bilbao|Barcelona|New York|Madrid
+K|2|Welcher Komponist schrieb den „Hochzeitsmarsch“ aus dem „Sommernachtstraum“?|Felix Mendelssohn Bartholdy|Richard Wagner|Franz Liszt|Johannes Brahms
+S|2|Wie viele Spieler hat eine Mannschaft beim Eishockey auf dem Eis (mit Torwart)?|6|5|7|11
+S|2|Welches Land gewann die erste Fußball-WM 1930?|Uruguay|Brasilien|Italien|Argentinien
+S|1|Welche Farbe hat der Ball beim Tennis meistens?|Gelb|Weiß|Orange|Grün
+S|2|Wie heißt das berühmte Radrennen durch Frankreich?|Tour de France|Giro d’Italia|Vuelta|Paris–Roubaix
+S|2|Welche Farbe hat das Trikot des Führenden der Tour de France?|Gelb|Grün|Rot|Weiß
+S|2|Wie viele Löcher hat ein normaler Golfplatz?|18|9|12|24
+S|1|In welcher Sportart gibt es einen Elfmeter?|Fußball|Basketball|Tennis|Golf
+S|2|Wie viele Sätze muss man im Herren-Einzel bei Grand-Slam-Turnieren gewinnen?|3|2|4|5
+S|3|Wie lang ist ein olympisches Schwimmbecken?|50 m|25 m|100 m|60 m
+S|2|Welcher deutsche Fußballverein hat die meisten Meistertitel?|FC Bayern München|Borussia Dortmund|1. FC Nürnberg|Hamburger SV
+S|2|Welche Tennisspielerin gewann 1988 den „Golden Slam“?|Steffi Graf|Martina Navratilova|Monica Seles|Serena Williams
+S|1|Wie heißt die Sportart mit Schläger und Federball?|Badminton|Squash|Tischtennis|Hockey
+S|3|Welche Stadt richtete die ersten Olympischen Spiele der Neuzeit 1896 aus?|Athen|Paris|London|Olympia
+S|2|Wie oft finden die Olympischen Sommerspiele normalerweise statt?|Alle 4 Jahre|Jedes Jahr|Alle 2 Jahre|Alle 5 Jahre
+S|2|In welcher Sportart ist Dirk Nowitzki berühmt geworden?|Basketball|Handball|Tennis|Volleyball
+S|2|Wie nennt man im Fußball einen Treffer ins eigene Tor?|Eigentor|Abseits|Konter|Freistoß
+S|3|Wie viele Kegel stehen beim Bowling?|10|9|12|8
+S|2|Welche Kampfsportart kommt aus Korea?|Taekwondo|Judo|Karate|Kung-Fu
+S|1|Welches Tier wird beim Reitsport geritten?|Pferd|Kamel|Esel|Elefant
+S|2|Wie heißt die höchste Spielklasse im deutschen Männerfußball?|Bundesliga|Premier League|Serie A|Oberliga
+S|3|Welcher Rennfahrer gewann sieben Formel-1-Titel wie Michael Schumacher?|Lewis Hamilton|Max Verstappen|Fernando Alonso|Ayrton Senna
+S|2|Wie viele Spieler hat ein Rugby-Union-Team auf dem Feld?|15|11|13|12
+F|1|Wie heißt der Hund von Micky Maus?|Pluto|Goofy|Snoopy|Rex
+F|1|Welche Farbe haben die Schlümpfe?|Blau|Grün|Rot|Gelb
+F|1|Wie heißt die Biene in der Zeichentrickserie mit Willi?|Maja|Bella|Lisa|Mia
+F|2|Wer spielte Harry Potter in den Filmen?|Daniel Radcliffe|Rupert Grint|Tom Felton|Elijah Wood
+F|1|Wie heißt der grüne Oger in einem berühmten Animationsfilm?|Shrek|Hulk|Grinch|Yoda
+F|2|Wie heißt das Raumschiff in „Raumschiff Enterprise“?|Enterprise|Millennium Falcon|Galactica|Serenity
+F|2|Welcher Superheld ist eigentlich Bruce Wayne?|Batman|Superman|Spider-Man|Iron Man
+F|2|Welcher Superheld ist eigentlich Peter Parker?|Spider-Man|Batman|Ant-Man|Captain America
+F|1|Wie heißt der Spielzeug-Cowboy in „Toy Story“?|Woody|Buzz|Rex|Jessie
+F|2|In welchem Film sagt eine Figur „Ich bin dein Vater“?|Star Wars: Das Imperium schlägt zurück|Der Pate|Der König der Löwen|Matrix
+F|2|Wie heißt der Hai-Film von 1975?|Der weiße Hai|Deep Blue Sea|Meg|Open Water
+F|2|Welche Stadt ist Schauplatz von „Der Pate“?|New York|Chicago|Las Vegas|Boston
+F|1|Wie heißt der Elefant mit den großen Ohren von Disney?|Dumbo|Benjamin Blümchen|Babar|Elmar
+F|1|Wie heißt der sprechende Elefant aus dem deutschen Kinderfernsehen, der „Törööö“ ruft?|Benjamin Blümchen|Dumbo|Babar|Bibi
+F|2|Welche Hexe fliegt auf dem Besen Kartoffelbrei?|Bibi Blocksberg|Die kleine Hexe|Hermine|Lilli
+F|2|Welche Serie spielt in Westeros?|Game of Thrones|The Witcher|Vikings|Der Herr der Ringe: Die Ringe der Macht
+F|2|Welche Serie handelt von Kindern in Hawkins und dem „Upside Down“?|Stranger Things|Dark|Wednesday|The OA
+F|3|Welche deutsche Netflix-Serie spielt in der Kleinstadt Winden?|Dark|Babylon Berlin|How to Sell Drugs Online (Fast)|Biohackers
+F|2|Wer spielte Hermine Granger in „Harry Potter“?|Emma Watson|Emma Stone|Keira Knightley|Natalie Portman
+F|2|Wie heißt der Gegenspieler von Harry Potter?|Lord Voldemort|Saruman|Sauron|Darth Sidious
+F|2|In welchem Animationsfilm geht es um eine Ratte, die kocht?|Ratatouille|Cars|Oben|Coco
+F|1|Wie heißt der Clown-Fisch-Film von Pixar?|Findet Nemo|Arielle|Shark Tale|Vaiana
+F|2|Wer spielte Iron Man in den Marvel-Filmen?|Robert Downey Jr.|Chris Evans|Chris Hemsworth|Mark Ruffalo
+F|3|Wie heißt der Hammer von Thor?|Mjölnir|Excalibur|Gungnir|Stormbreaker
+T|1|Wofür steht „WLAN“ ungefähr?|Drahtloses lokales Netzwerk|Weltweites Langstreckennetz|Wählbare Leitungsanlage|Web-Lizenz-Anbieter
+T|2|Wer gründete Apple zusammen mit Steve Wozniak?|Steve Jobs|Bill Gates|Jeff Bezos|Mark Zuckerberg
+T|2|Wer gründete Facebook?|Mark Zuckerberg|Elon Musk|Larry Page|Jack Dorsey
+T|2|Wer gründete Amazon?|Jeff Bezos|Elon Musk|Bill Gates|Larry Ellison
+T|2|In welchem Jahr wurde Google gegründet?|1998|1994|2001|2004
+T|1|Wie heißt das Gerät, das Bilder vom Inneren des Körpers mit Röntgenstrahlen macht?|Röntgengerät|Mikroskop|Teleskop|Thermometer
+T|1|Mit welchem Gerät beobachtet man Sterne?|Teleskop|Mikroskop|Periskop|Stethoskop
+T|2|Wofür steht „HTML“?|Hypertext Markup Language|High Tech Modern Language|Home Tool Markup Language|Hyperlink Text Machine Language
+T|3|Welcher Computerpionier gilt als Begründer der Informatik mit der „Turingmaschine“?|Alan Turing|John von Neumann|Charles Babbage|Ada Lovelace
+T|3|Wer gilt als erste Programmiererin der Geschichte?|Ada Lovelace|Grace Hopper|Margaret Hamilton|Hedy Lamarr
+T|2|Was ist die Hauptaufgabe eines Prozessors (CPU)?|Befehle berechnen und ausführen|Daten dauerhaft speichern|Bilder anzeigen|Strom liefern
+T|1|Was braucht ein Elektroauto zum Fahren?|Strom|Diesel|Benzin|Gas
+T|2|Welche Firma baut den VW Golf?|Volkswagen|BMW|Opel|Audi
+T|2|In welcher Stadt hat BMW seinen Hauptsitz?|München|Stuttgart|Wolfsburg|Ingolstadt
+T|2|In welcher Stadt hat Mercedes-Benz seinen Hauptsitz?|Stuttgart|München|Köln|Frankfurt
+T|3|Wie heißt die schnellste Zugart der Deutschen Bahn?|ICE|IC|RE|S-Bahn
+T|2|Was misst ein Tachometer im Auto?|Geschwindigkeit|Temperatur|Ölstand|Reifendruck
+T|2|Welche Firma stellt die Spielkonsole PlayStation her?|Sony|Nintendo|Microsoft|Sega
+T|2|Welche Firma stellt die Switch-Konsole her?|Nintendo|Sony|Microsoft|Valve
+T|3|Wie viele Byte sind ein Kilobyte nach SI-Standard?|1000|1024|100|512
+T|2|Welches Unternehmen baut die Xbox?|Microsoft|Sony|Nintendo|Apple
+T|1|Wie heißt die Suchmaschine mit dem bunten Logo aus Mountain View?|Google|Bing|Yahoo|Ecosia
+A|1|Wie viele Beine hat ein Insekt?|6|8|4|10
+A|1|Welches Tier gibt Milch und macht „Muh“?|Kuh|Ziege|Schaf|Pferd
+A|1|Welches ist das größte Landtier?|Afrikanischer Elefant|Nashorn|Giraffe|Flusspferd
+A|2|Welches Tier schläft oft kopfüber hängend?|Fledermaus|Faultier|Eule|Koala
+A|2|Was frisst ein Koala hauptsächlich?|Eukalyptusblätter|Bambus|Gras|Insekten
+A|1|In welchem Land leben Kängurus in freier Natur?|Australien|Afrika|Südamerika|Indien
+A|2|Wie nennt man ein Wildschwein-Männchen?|Keiler|Bache|Frischling|Eber
+A|2|Wie nennt man junge Wildschweine?|Frischlinge|Ferkel|Kitze|Welpen
+A|2|Welches Tier ist das schnellste im Sturzflug?|Wanderfalke|Steinadler|Mauersegler|Gepard
+A|2|Wie viele Arme hat ein Seestern meist?|5|4|6|8
+A|2|Welcher Vogel kann den Kopf fast ganz nach hinten drehen?|Eule|Papagei|Taube|Specht
+A|3|Wie nennt man Tiere, die ihre Körpertemperatur der Umgebung anpassen?|Wechselwarm|Gleichwarm|Winterschläfer|Warmblüter
+A|2|Welches Tier trägt sein Haus auf dem Rücken?|Schnecke|Igel|Käfer|Frosch
+A|1|Wie heißt das Junge vom Hund?|Welpe|Kitz|Fohlen|Kalb
+A|2|Welches Tier ändert seine Hautfarbe zur Tarnung besonders bekannt?|Chamäleon|Gecko|Leguan|Salamander
+A|2|Welcher Baum verliert im Winter seine Nadeln?|Lärche|Fichte|Tanne|Kiefer
+A|2|Welches Tier ist ein Beuteltier?|Känguru|Biber|Waschbär|Otter
+A|3|Welches Tier verursacht weltweit die meisten Todesfälle bei Menschen?|Mücke|Schlange|Hai|Skorpion
+A|1|Welches Tier ist bekannt für seine schwarz-weißen Streifen?|Zebra|Panda|Tiger|Dachs
+A|2|Wie heißt ein Frosch-Kind?|Kaulquappe|Larve|Raupe|Puppe
+A|2|Welche Blume dreht ihren Kopf als junge Pflanze der Sonne nach?|Sonnenblume|Rose|Tulpe|Lilie
+A|2|Wo speichert ein Kamel Energie-Reserven?|Im Höcker als Fett|Im Höcker als Wasser|Im Magen als Wasser|In den Beinen
+A|3|Welches Säugetier legt Eier?|Schnabeltier|Igel|Maulwurf|Gürteltier
+E|1|Aus welchem Land kommt der Döner Kebab in seiner Grundform?|Türkei|Griechenland|Libanon|Iran
+E|1|Was wird aus Milch gemacht?|Käse|Tofu|Marmelade|Senf
+E|2|Aus welchem Land kommt das Croissant in seiner heutigen Form?|Frankreich|Italien|Belgien|Schweiz
+E|2|Welches Gericht ist ein japanisches Nudelsuppen-Gericht?|Ramen|Paella|Gulasch|Risotto
+E|1|Welche Frucht ist außen grün und innen rot mit schwarzen Kernen?|Wassermelone|Kiwi|Mango|Papaya
+E|2|Aus welchem Land stammt Gulasch?|Ungarn|Österreich|Tschechien|Polen
+E|2|Woraus wird Popcorn gemacht?|Mais|Reis|Weizen|Hafer
+E|1|Was ist die Hauptzutat von Pommes frites?|Kartoffeln|Süßkartoffeln|Möhren|Mais
+E|2|Welches Getränk wird aus Hopfen und Malz gebraut?|Bier|Wein|Whisky|Sekt
+E|1|In welcher Stadt findet das Oktoberfest statt?|München|Stuttgart|Nürnberg|Augsburg
+E|2|Woraus wird Marzipan hauptsächlich gemacht?|Mandeln und Zucker|Haselnüssen und Honig|Erdnüssen|Kokos
+E|2|Für welchen Lebkuchen ist Nürnberg berühmt?|Elisenlebkuchen|Aachener Printen|Dominosteine|Spekulatius
+E|2|Was ist Mozzarella?|Ein italienischer Käse|Eine Wurst|Eine Nudelsorte|Ein Brot
+E|2|Welche Nudelform ist wie eine kleine Schleife geformt?|Farfalle|Penne|Fusilli|Rigatoni
+E|2|Welches Obst ist eine Zitrusfrucht?|Orange|Apfel|Banane|Kirsche
+E|3|Aus welchem Land stammt der Käse Roquefort?|Frankreich|Italien|Spanien|Schweiz
+E|2|Welches Gewürz macht Curry gelb?|Kurkuma|Paprika|Zimt|Pfeffer
+E|2|Wie heißt der italienische Nachtisch mit Löffelbiskuits und Mascarpone?|Tiramisu|Panna cotta|Cannoli|Zabaione
+E|2|Welches Land ist bekannt für Ahornsirup?|Kanada|Norwegen|Schweden|Neuseeland
+E|3|Woraus wird Sake gemacht?|Reis|Gerste|Kartoffeln|Pflaumen
+E|1|Welche Farbe hat eine reife Banane?|Gelb|Rot|Blau|Lila
+E|2|Welche Stadt ist für ihre Sachertorte berühmt?|Wien|Salzburg|Graz|München
+P|1|Wie viele Tage hat eine Woche?|7|5|6|8
+P|1|Wie viele Monate haben 31 Tage?|7|6|5|8
+P|2|Welcher Monat hat in einem normalen Jahr 28 Tage?|Februar|April|Juni|November
+P|1|An welchem Datum ist Heiligabend?|24. Dezember|25. Dezember|6. Dezember|31. Dezember
+P|2|Wie viele Sekunden hat eine Stunde?|3600|600|1200|6000
+P|1|Welche Farbe hat bei der Ampel die Bedeutung „Stopp“?|Rot|Gelb|Grün|Blau
+P|2|Welche Notrufnummer gilt für Feuerwehr und Rettungsdienst in Deutschland?|112|110|911|119
+P|2|Welche Notrufnummer hat die Polizei in Deutschland?|110|112|117|911
+P|2|Wie viele Bundestagsabgeordnete gibt es seit der Wahlrechtsreform (Wahl 2025)?|630|598|709|736
+P|2|Wie heißt das Staatsoberhaupt Deutschlands?|Bundespräsident|Bundeskanzler|Bundestagspräsident|König
+P|2|In welcher Stadt sitzt die Europäische Zentralbank?|Frankfurt am Main|Brüssel|Paris|Luxemburg
+P|3|Was bedeutet die Abkürzung „UNESCO“ ungefähr?|Organisation der UN für Bildung, Wissenschaft und Kultur|Weltgesundheitsorganisation|Kinderhilfswerk der UN|Welthandelsorganisation
+P|2|Welche Organisation kümmert sich als UN-Behörde um die Gesundheit?|WHO|WTO|NATO|OPEC
+P|2|Wie viele Länder gibt es ungefähr auf der Welt (UN-Mitglieder)?|193|150|220|250
+P|1|Welche Währung hat Großbritannien?|Pfund|Euro|Dollar|Krone
+P|2|Welche Währung hat Japan?|Yen|Yuan|Won|Rupie
+P|1|Wie viele Zentimeter hat ein Meter?|100|10|1000|50
+P|2|Wie viele Gramm hat ein Kilogramm?|1000|100|10000|500
+P|2|Welche Zahl ist römisch geschrieben „MM“?|2000|1000|200|2002
+P|2|Wie viele Ecken hat ein Würfel?|8|6|12|4
+P|2|Was ist die Quadratwurzel aus 144?|12|14|11|16
+P|1|Wie viel ist 7 mal 8?|56|54|48|64
+P|3|Wie viele Nullen hat eine Milliarde?|9|6|12|8
+P|2|Wie viele Seiten hat ein Sechseck?|6|5|7|8
+P|2|In welcher Stadt steht das Brandenburger Tor?|Berlin|Potsdam|Brandenburg an der Havel|Leipzig`;
+const Q=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');return{id:i,c:p[0],d:+p[1],q:p[2],a:p.slice(3)}});
+const ICON={G:'<circle cx="22" cy="22" r="18" fill="C"/><path d="M8 18c6 2 8-4 14-2s4 8 10 6 6-6 6-6M10 30c5-3 9 1 13-1s6-4 11-1" stroke="#fff" stroke-width="3" fill="none"/>',
+H:'<path d="M6 38h32v-4H6zM9 34V16h4v18zm11 0V16h4v18zm11 0V16h4v18zM4 14 22 4l18 10z" fill="C"/>',
+N:'<path d="M17 4h10v4h-2v10l11 18a3 3 0 0 1-3 4H11a3 3 0 0 1-3-4l11-18V8h-2z" fill="C"/><circle cx="19" cy="32" r="3" fill="#fff"/><circle cx="27" cy="28" r="2" fill="#fff"/>',
+L:'<path d="M4 8c7-2 13-1 18 3v28c-5-4-11-5-18-3zm36 0c-7-2-13-1-18 3v28c5-4 11-5 18-3z" fill="C"/>',
+K:'<path d="M30 6v22a6 6 0 1 1-4-5.7V10l-12 3v19a6 6 0 1 1-4-5.7V9z" fill="C"/>',
+S:'<circle cx="22" cy="22" r="18" fill="C"/><path d="m22 12 7 5-3 8h-8l-3-8zM22 4v8M38 17l-9 0M6 17h9M14 37l4-12M30 37l-4-12" stroke="#fff" stroke-width="2.5" fill="none"/>',
+F:'<rect x="4" y="12" width="36" height="26" rx="3" fill="C"/><path d="M4 12 38 4l1 5-35 8z" fill="C"/><path d="m18 20 10 5-10 5z" fill="#fff"/>',
+T:'<rect x="8" y="8" width="28" height="28" rx="4" fill="C"/><rect x="15" y="15" width="14" height="14" rx="2" fill="#fff"/><path d="M14 2v6m8-6v6m8-6v6m-16 28v6m8-6v6m8-6v6M2 14h6m-6 8h6m-6 8h6m28-16h6m-6 8h6m-6 8h6" stroke="C" stroke-width="3"/>',
+A:'<path d="M22 40C6 30 6 12 22 4c16 8 16 26 0 36z" fill="C"/><path d="M22 10v28M22 20l-7-5m7 12 8-6" stroke="#fff" stroke-width="2.5" fill="none"/>',
+E:'<path d="M6 20h32a16 16 0 0 1-32 0z" fill="C"/><path d="M14 6c0 4 4 4 4 8m4-8c0 4 4 4 4 8m4-8c0 4 4 4 4 8" stroke="C" stroke-width="3" fill="none"/>',
+P:'<circle cx="14" cy="12" r="6" fill="C"/><circle cx="30" cy="12" r="6" fill="C"/><path d="M2 36c0-9 6-14 12-14s12 5 12 14zm16 0c0-9 6-14 12-14s12 5 12 14z" fill="C"/>'};
+const icon=c=>`<svg viewBox="0 0 44 44" aria-hidden="true">${ICON[c].replaceAll('"C"','"'+CATS[c][1]+'"')}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const app=document.getElementById('app');
+let S;let tick=null;
+const fresh=()=>({ph:'setup',mode:'host',h:null,j:null,names:ls.get('wq-names',['Spieler 1','Spieler 2']),cats:Object.keys(CATS),per:5,pick:true,timer:false,pl:[],t:0,used:[],q:null,offer:[]});
+const save=()=>ls.set('wq-names',S.names);
+const pts=d=>d;
+const DL=['leicht','mittel','schwer'];
+
+function setup(){
+  const M=S.mode||'local';
+  const modes=[['local','An einem Gerät'],['host','Live mit Handys'],['qr','Jeder im eigenen Tempo'],['join','Live: Mitspielen']];
+  const net=RS==='no'?'<p class="warn">Gerade ist keine Verbindung möglich. Prüfe die Internetverbindung und lade die Seite neu.</p>':RS==='wait'?'<p class="note">Verbinde …</p>':'';
+  let body='';
+  if(M==='local')body=`
+  <span class="lbl">Wer spielt mit?</span>
+  <div id="pls">${S.names.map((n,i)=>`<div class="pl"><input id="p${i}" value="${esc(n)}" maxlength="20" aria-label="Name von Spieler ${i+1}">${S.names.length>1?`<button class="x" data-del="${i}" aria-label="Spieler entfernen">×</button>`:''}</div>`).join('')}</div>
+  ${S.names.length<8?'<button class="sec" id="add">+ Spieler hinzufügen</button>':''}
+  <span class="lbl">Kategorien</span>
+  <div class="row">${catChips(S.cats)}</div>
+  <span class="lbl">Fragen pro Spieler</span>
+  <div class="row">${[3,5,10,15].map(n=>`<button class="chip" data-per="${n}" aria-pressed="${S.per==n}">${n}</button>`).join('')}</div>
+  <span class="lbl">Spielweise</span>
+  <div class="row">
+   <button class="chip" id="opick" aria-pressed="${S.pick}">Spieler wählt Kategorie</button>
+   <button class="chip" id="otime" aria-pressed="${S.timer}">20 Sekunden Zeitlimit</button>
+  </div>
+  <div class="bar"><span class="note">${Q.length} Fragen · leicht 1, mittel 2, schwer 3 Punkte · ein 50:50-Joker pro Spieler</span><button class="go" id="start">Spiel starten</button></div>`;
+  if(M==='qr')body=qrSetup();
+  if(M==='host')body=`
+  <p class="note" style="margin-top:0">Live-Modus: Alle Geräte brauchen Internet, am besten im selben WLAN. Niemand braucht ein Konto.</p>
+  <p>Dieses Gerät wird der große Bildschirm, den alle sehen, zum Beispiel ein iPad oder Mac. Jeder Mitspieler öffnet diese Seite auf dem eigenen Handy, tippt auf „Mitspielen“ und gibt den Code ein. Alle beantworten dieselbe Frage gleichzeitig.</p>
+  ${net}
+  <div class="bar"><span class="note">Wer richtig liegt, bekommt 1 bis 3 Punkte, der Schnellste 1 Bonuspunkt.</span><button class="go" id="mk" ${RS!=='ok'?'disabled':''}>Spiel erstellen</button></div>`;
+  if(M==='join')body=`
+  <label class="lbl" for="jn">Dein Name</label>
+  <div class="pl"><input id="jn" maxlength="20" value="${esc(ls.get('wq-me',''))}" autocomplete="nickname"></div>
+  <label class="lbl" for="jc">Spiel-Code vom großen Bildschirm</label>
+  <div class="pl"><input id="jc" maxlength="4" autocapitalize="characters" autocomplete="off" class="code" placeholder="ABCD" value="${esc(S.jc||'')}"></div>
+  ${net}
+  <div class="bar"><span class="note" id="jerr"></span><button class="go" id="jg" ${RS!=='ok'?'disabled':''}>Beitreten</button></div>`;
+  app.innerHTML=`<div class="card joinbar"><label for="jx"><strong>Spiel-Code bekommen?</strong></label><div class="pl"><input id="jx" class="code" maxlength="9" autocomplete="off" autocapitalize="characters" placeholder="CODE"><button class="go" id="jxg">Mitspielen</button></div><span class="note" id="jxe" style="margin:0"></span></div><div class="tabs" role="tablist">${modes.map(([k,t])=>`<button role="tab" aria-selected="${M===k}" data-mode="${k}">${t}</button>`).join('')}</div><div class="card">${body}</div>`;
+  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;render()});
+  const jx=document.getElementById('jx');jx.oninput=()=>{jx.value=jx.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+  document.getElementById('jxg').onclick=()=>{const v=jx.value.trim();
+    if(/^[A-Z]{4}$/.test(v)){S.mode='join';S.jc=v;render();return}
+    if(joinSolo(v)){render();return}
+    document.getElementById('jxe').textContent='Diesen Code kenne ich nicht. Bitte genau so eingeben, wie er auf dem großen Bildschirm steht.'};
+  if(M==='local'){
+    app.querySelectorAll('.pl input').forEach((e,i)=>e.oninput=()=>{S.names[i]=e.value;save()});
+    app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.del,1);save();render()});
+    const add=document.getElementById('add');if(add)add.onclick=()=>{S.names.push('Spieler '+(S.names.length+1));save();render();const l=app.querySelectorAll('.pl input');l[l.length-1].select()};
+    bindCats(S);
+    app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;render()});
+    document.getElementById('opick').onclick=()=>{S.pick=!S.pick;render()};
+    document.getElementById('otime').onclick=()=>{S.timer=!S.timer;render()};
+    document.getElementById('start').onclick=()=>{
+      const names=S.names.map(n=>n.trim()).filter(Boolean);
+      if(!names.length)return;
+      S.pl=names.map(n=>({n,s:0,j:false,r:0}));S.t=0;S.used=[];next();
+    };
+  }
+  if(M==='qr')bindQrSetup();
+  if(M==='host')document.getElementById('mk').onclick=()=>{
+    const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];
+    S.h={code:c,ph:'lobby',qn:-1,tot:10,sec:20,cats:[...S.cats],pl:{},ans:{},used:[],qid:null,o:null,left:0,on:[]};
+    S.ph='host';hostSeen();render();sync();
+  };
+  if(M==='join'){
+    const jc=document.getElementById('jc');jc.oninput=()=>{jc.value=jc.value.toUpperCase().replace(/[^A-Z]/g,'')};
+    document.getElementById('jg').onclick=()=>{
+      const n=document.getElementById('jn').value.trim().slice(0,20),c=jc.value.trim();
+      if(!n||c.length!==4){document.getElementById('jerr').textContent='Bitte Name und 4-stelligen Code eingeben.';return}
+      ls.set('wq-me',n);S.j={code:c,n,pid:PID,a:null};S.ph='player';render();sync();
+    };
+  }
+}
+const catChips=sel=>Object.keys(CATS).map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${sel.includes(c)}">${CATS[c][0]}</button>`).join('');
+function bindCats(o){app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{const c=b.dataset.cat;o.cats=o.cats.includes(c)?o.cats.filter(x=>x!=c):[...o.cats,c];if(!o.cats.length)o.cats=[c];render()})}
+
+/* ---------- QR-Modus: gleiche Fragen für alle, ohne Konto ---------- */
+const BASE=location.origin+location.pathname;
+const qrSvg=url=>{try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){return ''}};
+const qrBox=(url,cap)=>`<div class="qr">${qrSvg(url)}<p>${cap}</p><code>${esc(url)}</code></div>`;
+function rng(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353)>>>0;return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function seeded(code,n,cats){
+  const r=rng(code+n+cats),p=Q.filter(q=>cats.includes(q.c.toLowerCase()));
+  for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  return p.slice(0,n).map(q=>{const o=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{id:q.id,o}});
+}
+const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
+const CNT={a:10,b:15,c:20,d:30},CK=Object.keys(CATS),B32='23456789abcdefghjkmnpqrstuvwxyz';
+function mkFull(code,n,cats){const c=Object.keys(CNT).find(k=>CNT[k]===n)||'a';
+  if(cats.length===CK.length)return code+c;
+  let m=0;CK.forEach((k,i)=>{if(cats.includes(k.toLowerCase()))m|=1<<i});
+  const N=B32.length;return code+c+B32[Math.floor(m/N/N)%N]+B32[Math.floor(m/N)%N]+B32[m%N]}
+function parseFull(str){const f=String(str).toLowerCase().replace(/[^a-z0-9]/g,'');const m=f.match(/^([a-z]{4})([abcd])([2-9a-z]{3})?$/);if(!m)return null;
+  let cats=CK.join('').toLowerCase();
+  if(m[3]){const v=[...m[3]].reduce((a,ch)=>a*B32.length+Math.max(0,B32.indexOf(ch)),0);cats=CK.filter((k,i)=>v>>i&1).join('').toLowerCase();if(!cats)return null}
+  return{full:f,code:m[1],n:CNT[m[2]],cats}}
+const soloHash=o=>`s-${o.full}`;
+const fmt=f=>f.toUpperCase();
+function qrSetup(){
+  return `<p>Jeder scannt den QR-Code mit der Handy-Kamera und bekommt <strong>dieselben Fragen</strong> in derselben Reihenfolge. Niemand braucht ein Konto. Ihr spielt gleichzeitig, am Ende tragt ihr hier eure Punkte ein.</p>
+  <span class="lbl">Kategorien</span><div class="row">${catChips(S.cats)}</div>
+  <span class="lbl">Anzahl Fragen</span><div class="row">${[10,15,20,30].map(n=>`<button class="chip" data-qn="${n}" aria-pressed="${(S.qn||10)==n}">${n}</button>`).join('')}</div>
+  <div class="bar"><span class="note" style="margin:0">Leicht 1, mittel 2, schwer 3 Punkte</span><button class="go" id="qg">QR-Code zeigen</button></div>`;
+}
+function bindQrSetup(){
+  bindCats(S);
+  app.querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{S.qn=+b.dataset.qn;render()});
+  document.getElementById('qg').onclick=()=>{const c=newCode(),n=S.qn||10,ct=S.cats.join('').toLowerCase();S.qh={code:c,n,cats:ct,full:mkFull(c,n,ct),res:[]};S.ph='qrhost';render()};
+}
+function qrHost(){
+  if(!S.qh.full)S.qh.full=mkFull(S.qh.code,S.qh.n,S.qh.cats);const o=S.qh,url=BASE+'#'+soloHash(o),r=[...o.res].sort((a,b)=>b.s-a.s);
+  app.innerHTML=`<div class="meta"><span>${o.n} Fragen</span><button class="pause" id="qx">Zurück</button></div>
+  <div class="qrgrid"><div class="card"><div class="bigcode"><span>Spiel-Code</span><b>${fmt(o.full)}</b></div>${qrBox(url,'Scannen, oder die Seite öffnen und oben den Code eingeben')}</div>
+  <div class="card"><h2 style="margin-bottom:10px">Ergebnisse</h2>
+   <p class="note" style="margin-top:0">Wer fertig ist, sagt Name und Punkte. Spielt der Spielleiter mit, scannt er einfach auch.</p>
+   <div class="pl"><input id="rn" placeholder="Name" maxlength="20"><input id="rs" type="number" inputmode="numeric" placeholder="Punkte" style="max-width:110px"><button class="sec" id="ra">Eintragen</button></div>
+   ${r.length?podium(r.map(x=>({n:x.n,s:x.s,r:x.r??'–'})),o.n):'<p class="note">Noch keine Ergebnisse.</p>'}
+   ${r.length?'<div class="bar"><button class="sec" id="rc">Ergebnisse löschen</button><button class="go" id="rq">Neues Spiel</button></div>':''}
+  </div></div>`;
+  document.getElementById('qx').onclick=()=>{S.ph='setup';render()};
+  document.getElementById('ra').onclick=()=>{const n=document.getElementById('rn').value.trim().slice(0,20),s=parseInt(document.getElementById('rs').value,10);if(!n||isNaN(s))return;o.res.push({n,s});render();document.getElementById('rn').focus()};
+  const rc=document.getElementById('rc');if(rc)rc.onclick=()=>{o.res=[];render()};
+  const rq=document.getElementById('rq');if(rq)rq.onclick=()=>{const c=newCode();S.qh={...o,code:c,full:mkFull(c,o.n,o.cats),res:[]};render()};
+}
+function solo(){
+  const o=S.so,L='ABCD',COL=['#ff5d4a','#2bb3d9','#ffb020','#1fbf75'];
+  if(!o.list)o.list=seeded(o.full||o.code,o.n,o.cats);
+  const top=`<div class="meta"><span>Spiel ${fmt(o.full||o.code)}${o.name?' · '+esc(o.name):''}</span><span>${o.s} Punkte</span></div>`;
+  if(!o.name){
+    app.innerHTML=top+`<div class="card"><h2 style="margin-bottom:8px">Mitspielen</h2><p>Du bekommst ${o.list.length} Fragen, dieselben wie alle anderen in diesem Spiel.</p>
+    <label class="lbl" for="sn">Dein Name</label><div class="pl"><input id="sn" maxlength="20" value="${esc(ls.get('wq-me',''))}"></div>
+    <div class="bar"><span></span><button class="go" id="sg">Los geht’s</button></div></div>`;
+    document.getElementById('sg').onclick=()=>{const n=document.getElementById('sn').value.trim().slice(0,20);if(!n)return;ls.set('wq-me',n);o.name=n;render()};
+    return;
+  }
+  if(o.i>=o.list.length){
+    app.innerHTML=top+`<div class="card" style="text-align:center"><p class="note" style="margin-top:0">Fertig, ${esc(o.name)}!</p>
+    <div class="bigscore">${o.s}</div><p class="res">Punkte · ${o.r} von ${o.list.length} richtig</p>
+    <p>Sag dem Spielleiter deine Punkte, damit er sie einträgt.</p></div>`;return;
+  }
+  const it=o.list[o.i],q=Q[it.id],done=o.pick!==null&&o.pick!==undefined;
+  app.innerHTML=top+`<div class="meta"><span>Frage ${o.i+1} von ${o.list.length}</span></div><div class="card">
+   <div class="tag">${CATS[q.c][0]} · ${DL[q.d-1]} <span class="dots">${'●'.repeat(q.d)}</span></div><h3 class="q">${esc(q.q)}</h3>
+   <div class="ans">${it.o.map((k,i)=>{let cl='a big';if(done){if(k===0)cl+=' ok';else if(k===o.pick)cl+=' no'}return `<button class="${cl}" data-k="${k}" ${done?'disabled':''}><i style="${done?'':'background:'+COL[i]+';color:#fff'}">${L[i]}</i><span>${esc(q.a[k])}</span></button>`}).join('')}</div>
+   ${done?`<div class="bar"><span class="res ${o.pick===0?'ok':'no'}">${o.pick===0?'Richtig! +'+q.d:'Leider falsch.'}</span><button class="go" id="sx">${o.i+1>=o.list.length?'Ergebnis':'Weiter'}</button></div>`:''}</div>`;
+  if(done)document.getElementById('sx').onclick=()=>{o.i++;o.pick=null;render();try{scrollTo(0,0)}catch(e){}};
+  else app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{o.pick=+b.dataset.k;if(o.pick===0){o.s+=q.d;o.r++}render()});
+}
+function joinSolo(str){const g=parseFull(str);if(!g)return false;
+  if(!(S.so&&S.so.full===g.full&&S.ph==='solo'))S.so={...g,i:0,s:0,r:0,pick:null,name:''};
+  S.ph='solo';return true}
+function readHash(){
+  const h=location.hash.slice(1);let m;
+  if(m=h.match(/^s-([a-z0-9]{5,8})$/)){return joinSolo(m[1])}
+  if(m=h.match(/^j-([a-z]{4})$/)){if(S.ph==='setup'){S.mode='join';S.jc=m[1].toUpperCase()}return true}
+  return false;
+}
+
+
+/* ---------- Direktverbindung über PeerJS (Stern: Host in der Mitte) ---------- */
+function makeRoom(){
+  let me={},peer=null,mode=null,code=null,hostConn=null,timer=null;const conns=new Map(),others=new Map(),subs=[];
+  const pid=c=>'wissensquiz-'+String(c).toLowerCase();
+  const fire=()=>{const l=[{peer:'me',isMe:true,presence:me,updatedAt:Date.now()},...[...others].map(([id,o])=>({peer:id,isMe:false,presence:o.p,updatedAt:o.t}))];subs.forEach(f=>{try{f({peers:l})}catch(e){}})};
+  const ok=d=>d&&typeof d==='object'&&!Array.isArray(d);
+  const send=()=>{if(mode==='h')conns.forEach(c=>{if(c.open)try{c.send(me)}catch(e){}});else if(mode==='p'&&hostConn&&hostConn.open)try{hostConn.send(me)}catch(e){}};
+  function down(){clearInterval(timer);timer=null;try{peer&&peer.destroy()}catch(e){}peer=null;hostConn=null;conns.clear();others.clear();mode=null;code=null;fire()}
+  function hostUp(){
+    peer=new Peer(pid(code));const my=peer;
+    my.on('connection',c=>{c.on('open',()=>{conns.set(c.peer,c);try{c.send(me)}catch(e){}});
+      c.on('data',d=>{if(ok(d)){others.set(c.peer,{p:d,t:Date.now()});fire()}});
+      const gone=()=>{conns.delete(c.peer);others.delete(c.peer);fire()};c.on('close',gone);c.on('error',gone)});
+    my.on('error',e=>{if(peer!==my)return;if(e&&e.type==='unavailable-id'){try{my.destroy()}catch(x){}peer=null;setTimeout(()=>{if(mode==='h'&&!peer)hostUp()},3000)}});
+    my.on('disconnected',()=>{if(peer===my)try{my.reconnect()}catch(e){}});
+  }
+  function playerConnect(){
+    if(!peer||peer.destroyed){peer=new Peer();peer.on('error',()=>{});peer.on('open',playerConnect);return}
+    if(peer.disconnected){try{peer.reconnect()}catch(e){}return}
+    if(!peer.open)return;
+    if(hostConn&&hostConn.open)return;
+    try{hostConn&&hostConn.close()}catch(e){}
+    const c=peer.connect(pid(code),{reliable:true});hostConn=c;
+    c.on('open',()=>{try{c.send(me)}catch(e){}});
+    c.on('data',d=>{if(ok(d)){others.set('host',{p:d,t:Date.now()});fire()}});
+    c.on('close',()=>{if(hostConn===c){hostConn=null;others.delete('host');fire()}});
+  }
+  return{
+    presence(patch){
+      me={...me};for(const k in patch){if(patch[k]===null)delete me[k];else me[k]=patch[k]}
+      const role=me.g==='wq'?me.role:null,cd=me.code||null;
+      if(role!==mode||cd!==code){down();me={...me};
+        if(role==='h'||role==='p'){mode=role;code=cd;
+          if(role==='h')hostUp();else{playerConnect();timer=setInterval(playerConnect,3000)}}}
+      send();fire();return Promise.resolve()},
+    onPeers(fn){subs.push(fn);setTimeout(()=>fn({peers:[{peer:'me',isMe:true,presence:me,updatedAt:Date.now()}]}),0);return()=>{}},
+  };
+}
+
+/* ---------- Mehrere Handys ---------- */
+let R=null,RS='wait',PE=[],htick=null,lastKey='';
+const PID=(()=>{let p=ls.get('wq-pid','');if(!/^[a-z0-9]{8}$/.test(p)){p=Math.random().toString(36).slice(2,10).padEnd(8,'0');ls.set('wq-pid',p)}return p})();
+const KEYS=['g','role','code','pid','n','a','ph','qn','qid','o','left','tot','pl','done'];
+function pub(o){if(!R)return;const p={};KEYS.forEach(k=>p[k]=k in o?o[k]:null);R.presence(p).catch(()=>{})}
+function hpub(){const h=S.h;pub({g:'wq',role:'h',code:h.code,ph:h.ph,qn:h.qn,qid:h.qid,o:h.o,left:h.left,tot:h.tot,pl:Object.entries(h.pl).map(([id,p])=>[id,p.n,p.s,p.lp||0]),done:Object.keys(h.ans)})}
+function sync(){if(S.ph==='host')hpub();else if(S.ph==='player')pub({g:'wq',role:'p',code:S.j.code,pid:S.j.pid,n:S.j.n,a:S.j.a});else pub({})}
+const mine=p=>p.presence&&p.presence.g==='wq';
+function hostSeen(){
+  const h=S.h;if(!h)return false;let ch=false;const on=[];
+  for(const p of PE){const v=p.presence;
+    if(!mine(p)||v.role!=='p'||v.code!==h.code||typeof v.pid!=='string'||!/^[a-z0-9]{8}$/.test(v.pid))continue;
+    const n=String(v.n||'Spieler').slice(0,20);on.push(v.pid);
+    if(!h.pl[v.pid]){h.pl[v.pid]={n,s:0,r:0,lp:0};ch=true}else if(h.pl[v.pid].n!==n){h.pl[v.pid].n=n;ch=true}
+    const a=v.a;
+    if(h.ph==='q'&&a&&a.qn===h.qn&&Number.isInteger(a.k)&&a.k>=0&&a.k<4&&!h.ans[v.pid]){h.ans[v.pid]={k:a.k,t:Date.now()};ch=true}
+  }
+  if(on.join()!==h.on.join()){h.on=on;ch=true}
+  if(h.ph==='q'&&h.on.length&&h.on.every(id=>h.ans[id])){reveal();return true}
+  return ch;
+}
+function onRoom(){
+  if(S.ph==='host'){if(hostSeen()){render();hpub()}}
+  else if(S.ph==='player')render();
+}
+function hstart(){
+  const h=S.h;h.qn++;h.ans={};
+  if(h.qn>=h.tot){h.ph='end';clearInterval(htick);render();hpub();return}
+  let p=Q.filter(q=>h.cats.includes(q.c)&&!h.used.includes(q.id));
+  if(!p.length){h.used=[];p=Q.filter(q=>h.cats.includes(q.c))}
+  const seen=new Set(ls.get('wq-seen',[]));const un=p.filter(q=>!seen.has(q.id));if(un.length)p=un;
+  const q=p[Math.floor(Math.random()*p.length)];h.used.push(q.id);
+  const sn=ls.get('wq-seen',[]);sn.push(q.id);ls.set('wq-seen',sn.length>=Q.length?[]:sn);
+  h.qid=q.id;h.o=shuf([0,1,2,3]);h.left=h.sec;h.ph='q';
+  Object.values(h.pl).forEach(p=>p.lp=0);
+  runTick();render();hpub();
+}
+function runTick(){
+  clearInterval(htick);
+  htick=setInterval(()=>{const h=S.h;if(!h||h.ph!=='q'||S.ph!=='host'){clearInterval(htick);return}
+    h.left--;const e=document.getElementById('hl');if(e)e.textContent=Math.max(0,h.left);
+    const b=document.getElementById('tb');if(b)b.style.width=Math.max(0,h.left/h.sec*100)+'%';
+    if(h.left<=0)reveal();else hpub()},1000);
+}
+function reveal(){
+  const h=S.h;clearInterval(htick);const q=Q[h.qid];
+  const right=Object.entries(h.ans).filter(([,a])=>a.k===0).sort((x,y)=>x[1].t-y[1].t);
+  right.forEach(([id],i)=>{const p=h.pl[id];if(!p)return;p.lp=q.d+(i===0&&right.length>0?1:0);p.s+=p.lp;p.r++});
+  h.ph='rev';h.left=0;render();hpub();
+}
+const ranked=pl=>Object.entries(pl).map(([id,p])=>({id,...p})).sort((a,b)=>b.s-a.s);
+function hostView(){
+  const h=S.h,L='ABCD',COL=['#ff5d4a','#2bb3d9','#ffb020','#1fbf75'];
+  const codeBox=`<div class="codebox"><span>Code</span><b>${h.code}</b></div>`;
+  const plist=ranked(h.pl);
+  const board=`<div class="score">${plist.map(p=>`<div class="sp${h.on.includes(p.id)?'':' off'}"><span>${esc(p.n)}</span><b>${p.s}</b>${h.ph==='q'&&h.ans[p.id]?'<em>✓</em>':''}${h.ph==='rev'&&p.lp?`<em>+${p.lp}</em>`:''}</div>`).join('')}</div>`;
+  const leave=`<button class="pause" id="hx">Spiel beenden</button>`;
+  if(h.ph==='lobby'){
+    app.innerHTML=`<div class="card lobby">
+      <div class="bigcode"><span>Spiel-Code</span><b>${h.code}</b></div>
+      <div class="qrgrid"><div>${qrBox(BASE+'#j-'+h.code.toLowerCase(),'Scannen, Namen eingeben, fertig. Oder auf dem Handy „Live: Mitspielen“ tippen und den Code eingeben.')}</div><div>
+      <span class="lbl">Dabei (${plist.length})</span>
+      <div class="row">${plist.length?plist.map(p=>`<span class="pill${h.on.includes(p.id)?'':' off'}">${esc(p.n)}</span>`).join(''):'<span class="note" style="margin:0">Noch niemand. Warte auf Mitspieler …</span>'}</div>
+      <span class="lbl">Kategorien</span><div class="row">${catChips(h.cats)}</div></div></div>
+      <span class="lbl">Fragen insgesamt</span><div class="row">${[5,10,15,20,30].map(n=>`<button class="chip" data-tot="${n}" aria-pressed="${h.tot==n}">${n}</button>`).join('')}</div>
+      <span class="lbl">Zeit pro Frage</span><div class="row">${[10,20,30,45].map(n=>`<button class="chip" data-sec="${n}" aria-pressed="${h.sec==n}">${n} Sekunden</button>`).join('')}</div>
+      <div class="bar"><button class="sec" id="hx">Abbrechen</button><button class="go" id="hs" ${plist.length?'':'disabled'}>Los geht’s</button></div>
+    </div>`;
+    bindCats(h);
+    app.querySelectorAll('[data-tot]').forEach(b=>b.onclick=()=>{h.tot=+b.dataset.tot;render();hpub()});
+    app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{h.sec=+b.dataset.sec;render()});
+    document.getElementById('hs').onclick=hstart;
+  } else if(h.ph==='q'||h.ph==='rev'){
+    const q=Q[h.qid],rev=h.ph==='rev';
+    const cnt=[0,0,0,0];Object.values(h.ans).forEach(a=>cnt[a.k]++);
+    app.innerHTML=`<div class="meta"><span>Frage ${h.qn+1} von ${h.tot}</span>${codeBox}${leave}</div>${board}
+    <div class="card">
+      ${rev?'':`<div class="time"><div id="tb" style="width:${h.left/h.sec*100}%"></div></div>`}
+      <div class="tag">${icon(q.c).replace('<svg','<svg style="width:24px;height:24px"')}${CATS[q.c][0]} · ${DL[q.d-1]} <span class="dots">${'●'.repeat(q.d)}</span>${rev?'':` · <span id="hl" class="secs">${h.left}</span> s`}</div>
+      <h3 class="q">${esc(q.q)}</h3>
+      <div class="ans">${h.o.map((k,i)=>`<div class="a${rev?(k===0?' ok':' dim'):''}"><i style="${rev?'':'background:'+COL[i]+';color:#fff'}">${L[i]}</i><span>${esc(q.a[k])}</span>${rev?`<small>${cnt[k]}</small>`:''}</div>`).join('')}</div>
+      <div class="bar">${rev
+        ?`<span class="res">${Object.values(h.pl).filter(p=>p.lp).length?'Richtig: '+ranked(h.pl).filter(p=>p.lp).map(p=>esc(p.n)).join(', '):'Niemand lag richtig.'}</span><button class="go" id="hn">${h.qn+1>=h.tot?'Zur Siegerehrung':'Nächste Frage'}</button>`
+        :`<span class="note" style="margin:0">${Object.keys(h.ans).length} von ${h.on.length} haben geantwortet</span><button class="sec" id="hr">Auflösen</button>`}</div>
+    </div>`;
+    if(rev)document.getElementById('hn').onclick=hstart;else document.getElementById('hr').onclick=reveal;
+  } else {
+    const r=plist;
+    app.innerHTML=board+`<div class="card">${podium(r)}
+      <div class="bar"><button class="sec" id="hx">Zurück zum Start</button><button class="go" id="ha">Nochmal mit allen</button></div></div>`;
+    document.getElementById('ha').onclick=()=>{Object.values(h.pl).forEach(p=>{p.s=0;p.r=0;p.lp=0});h.qn=-1;h.ph='lobby';render();hpub()};
+  }
+  const hx=document.getElementById('hx');
+  if(hx)hx.onclick=()=>{if(hx.dataset.sure||h.ph==='lobby'||h.ph==='end'){clearInterval(htick);S.h=null;S.ph='setup';render();sync()}else{hx.dataset.sure=1;hx.textContent='Wirklich beenden?'}};
+}
+function podium(r,tt){
+  const order=[r[1],r[0],r[2]].filter(Boolean),H={0:150,1:110,2:80},C=['#ffd23f','#c9d1e8','#e09a5a'];
+  const tot=tt||(S.ph==='host'?S.h.tot:S.per);
+  return `<h2 style="font-size:clamp(30px,5vw,44px);margin-bottom:6px">${!r.length?'Spiel vorbei':r.length>1&&r[0].s===r[1].s?'Unentschieden an der Spitze!':esc(r[0].n)+' gewinnt!'}</h2>
+   <div class="pod">${order.map(p=>{const i=r.indexOf(p);return `<div><div class="nm">${esc(p.n)}</div><div class="blk" style="height:${H[i]}px;background:${C[i]};color:${i?'#121a4a':'#3a2c00'}">${i+1}</div></div>`}).join('')}</div>
+   <ol class="rk">${r.map((p,i)=>`<li><span>${i+1}. ${esc(p.n)}</span><span>${p.s} Punkte${p.r==='–'?'':` · ${p.r} von ${tot} richtig`}</span></li>`).join('')}</ol>`;
+}
+function playerView(){
+  const j=S.j,L='ABCD',COL=['#ff5d4a','#2bb3d9','#ffb020','#1fbf75'];
+  const hp=PE.filter(p=>mine(p)&&p.presence.role==='h'&&p.presence.code===j.code).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
+  const v=hp?hp.presence:null;
+  const key=JSON.stringify([RS,v&&{...v,left:0},j.a]);if(key===lastKey&&app.dataset.v==='p'){const e=document.getElementById('pls');if(e&&v)e.textContent=+v.left||0;return}lastKey=key;app.dataset.v='p';
+  const top=`<div class="meta"><span>${esc(j.n)} · Spiel ${j.code}</span><button class="pause" id="px">Verlassen</button></div>`;
+  let body='';
+  const pl=Array.isArray(v&&v.pl)?v.pl.filter(x=>Array.isArray(x)).map(x=>({id:String(x[0]),n:String(x[1]),s:+x[2]||0,lp:+x[3]||0})).sort((a,b)=>b.s-a.s):[];
+  const me=pl.find(p=>p.id===j.pid),rank=me?pl.indexOf(me)+1:0;
+  const qid=v&&Number.isInteger(v.qid)&&Q[v.qid]?v.qid:null,o=v&&Array.isArray(v.o)&&v.o.length===4?v.o.map(Number):[0,1,2,3];
+  if(RS!=='ok')body=`<div class="card"><h2>Keine Verbindung</h2><p>Dieses Handy kann sich gerade nicht verbinden. Prüfe die Internetverbindung und lade die Seite neu.</p></div>`;
+  else if(!v)body=`<div class="card"><h2>Suche Spiel ${j.code} …</h2><p>Wenn das länger dauert, prüfe den Code auf dem großen Bildschirm.</p></div>`;
+  else if(v.ph==='lobby')body=`<div class="card"><h2>Du bist dabei!</h2><p>Warte, bis das Spiel auf dem großen Bildschirm startet.</p><div class="row">${pl.map(p=>`<span class="pill">${esc(p.n)}</span>`).join('')}</div></div>`;
+  else if(v.ph==='q'&&qid!==null){
+    const q=Q[qid],done=j.a&&j.a.qn===v.qn;
+    body=`<div class="meta"><span>Frage ${(+v.qn||0)+1} von ${+v.tot||0}</span><span><span id="pls" class="secs">${+v.left||0}</span> s</span></div><div class="card">
+      <div class="tag">${CATS[q.c][0]} · ${DL[q.d-1]}</div><h3 class="q">${esc(q.q)}</h3>
+      ${done?`<p class="res">Antwort ${L[o.indexOf(j.a.k)]} abgegeben.</p><p class="note">Warte auf die anderen …</p>`
+      :`<div class="ans">${o.map((k,i)=>`<button class="a big" data-k="${k}"><i style="background:${COL[i]};color:#fff">${L[i]}</i><span>${esc(q.a[k])}</span></button>`).join('')}</div>`}</div>`;
+  } else if(v.ph==='rev'&&qid!==null){
+    const q=Q[qid],my=j.a&&j.a.qn===v.qn?j.a.k:null,ok=my===0;
+    body=`<div class="card"><p class="res ${ok?'ok':'no'}" style="font-size:30px;margin:0 0 8px">${my===null?'Keine Antwort':ok?'Richtig! +'+(me?me.lp:0):'Leider falsch'}</p>
+      <p>Richtig war: <strong>${esc(q.a[0])}</strong></p><p class="note">Du bist auf Platz ${rank||'–'} mit ${me?me.s:0} Punkten. Warte auf die nächste Frage …</p></div>`;
+  } else if(v.ph==='end')body=`<div class="card"><h2>${rank===1?'Du hast gewonnen!':'Platz '+(rank||'–')}</h2><p>${me?me.s:0} Punkte</p><ol class="rk">${pl.map((p,i)=>`<li><span>${i+1}. ${esc(p.n)}</span><span>${p.s}</span></li>`).join('')}</ol></div>`;
+  else body=`<div class="card"><h2>Gleich geht’s weiter …</h2></div>`;
+  app.innerHTML=top+body;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{j.a={qn:v.qn,k:+b.dataset.k};sync();render()});
+  document.getElementById('px').onclick=()=>{S.j=null;S.ph='setup';render();sync()};
+}
+function pool(cs){
+  const seen=new Set(ls.get('wq-seen',[]));
+  let p=Q.filter(q=>cs.includes(q.c)&&!S.used.includes(q.id));
+  const unseen=p.filter(q=>!seen.has(q.id));
+  return unseen.length?unseen:p;
+}
+function next(){
+  if(S.t>=S.pl.length*S.per){S.ph='end';return render()}
+  if(S.pick){
+    const avail=S.cats.filter(c=>pool([c]).length);
+    S.offer=shuf(avail).slice(0,3);
+    if(S.offer.length>1){S.ph='pick';return render()}
+    return ask(S.offer[0]||S.cats[0]);
+  }
+  ask(null);
+}
+function ask(c){
+  let p=pool(c?[c]:S.cats);if(!p.length)p=pool(S.cats);
+  if(!p.length){S.used=[];p=pool(S.cats)}
+  const q=p[Math.floor(Math.random()*p.length)];
+  S.used.push(q.id);
+  const seen=ls.get('wq-seen',[]);seen.push(q.id);ls.set('wq-seen',seen.length>=Q.length?[]:seen);
+  S.q={id:q.id,o:shuf([0,1,2,3]),pick:null,hide:[],left:20};S.ph='q';render();
+}
+function scorebar(){
+  const cur=S.t%S.pl.length;
+  return `<div class="score">${S.pl.map((p,i)=>`<div class="sp${i==cur&&S.ph!='end'?' on':''}"><span>${esc(p.n)}</span><b>${p.s}</b></div>`).join('')}</div>`;
+}
+function head(){
+  const cur=S.pl[S.t%S.pl.length],round=Math.floor(S.t/S.pl.length)+1;
+  return scorebar()+`<div class="meta"><span>Runde ${round} von ${S.per}</span><button class="pause" id="quit">Spiel beenden</button></div><h2 class="who">${esc(cur.n)} ist dran</h2>`;
+}
+function pick(){
+  app.innerHTML=head()+`<div class="cats">${S.offer.map(c=>`<button class="cat" data-c="${c}">${icon(c)}<span>${CATS[c][0]}</span></button>`).join('')}</div><p class="note" style="color:#fffc">Wähle eine Kategorie.</p>`;
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>ask(b.dataset.c));
+}
+function question(){
+  const q=Q[S.q.id],cur=S.pl[S.t%S.pl.length],done=S.q.pick!==null,L='ABCD';
+  const right=S.q.pick===0;
+  app.innerHTML=head()+`<div class="card">
+  ${S.timer&&!done?`<div class="time"><div id="tb" style="width:${S.q.left/20*100}%"></div></div>`:''}
+  <div class="tag">${icon(q.c).replace('<svg','<svg style="width:24px;height:24px"')}${CATS[q.c][0]} · ${DL[q.d-1]} <span class="dots">${'●'.repeat(q.d)}</span></div>
+  <h3 class="q">${esc(q.q)}</h3>
+  <div class="ans">${S.q.o.map((k,i)=>{
+    let cl='a';
+    if(done){if(k===0)cl+=' ok';else if(k===S.q.pick)cl+=' no'}
+    else if(S.q.hide.includes(k))cl+=' gone';
+    return `<button class="${cl}" data-k="${k}" ${done?'disabled':''}><i>${L[i]}</i><span>${esc(q.a[k])}</span></button>`}).join('')}</div>
+  <div class="bar">${done
+    ?`<span class="res ${right?'ok':'no'}">${S.q.pick===-1?'Zeit abgelaufen!':right?'Richtig! +'+pts(q.d)+(q.d>1?' Punkte':' Punkt'):'Leider falsch.'}</span><button class="go" id="nx">${S.t+1>=S.pl.length*S.per?'Zur Siegerehrung':'Weiter: '+esc(S.pl[(S.t+1)%S.pl.length].n)}</button>`
+    :`<button class="joker" id="jk" ${cur.j?'disabled':''}>50:50-Joker${cur.j?' (verbraucht)':''}</button>`}</div>
+  </div>`;
+  if(!done){
+    app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    document.getElementById('jk').onclick=()=>{cur.j=true;S.q.hide=shuf([1,2,3]).slice(0,2);render()};
+    if(S.timer)startTimer();
+  }else document.getElementById('nx').onclick=()=>{S.t++;next()};
+}
+function startTimer(){
+  clearInterval(tick);
+  tick=setInterval(()=>{S.q.left--;const b=document.getElementById('tb');if(b)b.style.width=Math.max(0,S.q.left/20*100)+'%';if(S.q.left<=0)answer(-1)},1000);
+}
+function answer(k){
+  clearInterval(tick);
+  S.q.pick=k;const q=Q[S.q.id],cur=S.pl[S.t%S.pl.length];
+  if(k===0){cur.s+=pts(q.d);cur.r++}
+  render();
+}
+function end(){
+  const r=[...S.pl].sort((a,b)=>b.s-a.s);
+  app.innerHTML=scorebar()+`<div class="card">${podium(r)}
+   <div class="bar"><button class="sec" id="new">Neue Einstellungen</button><button class="go" id="again">Nochmal spielen</button></div>
+  </div>`;
+  document.getElementById('again').onclick=()=>{S.pl.forEach(p=>{p.s=0;p.j=false;p.r=0});S.t=0;S.used=[];next()};
+  document.getElementById('new').onclick=()=>{S.ph='setup';render()};
+}
+function render(){
+  clearInterval(tick);
+  if(S.ph!=='player')app.dataset.v='';
+  ({setup,pick,q:question,end,host:hostView,player:playerView,qrhost:qrHost,solo})[S.ph]();
+  const qb=document.getElementById('quit');
+  if(qb)qb.onclick=()=>{if(qb.dataset.sure){S.ph='end';render()}else{qb.dataset.sure=1;qb.textContent='Wirklich beenden?'}};
+}
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{S=d&&d.ph?d:fresh();if(S.ph==='qrhost'&&!S.qh)S.ph='setup';if(S.ph==='solo'&&!S.so)S.ph='setup';readHash();addEventListener('hashchange',()=>{if(readHash())render()});if(S.ph==='host'&&!S.h)S.ph='setup';if(S.ph==='player'&&!S.j)S.ph='setup';if(S.ph==='host'&&S.h.ph==='q')runTick();render();
+  if(typeof Peer==='undefined'){RS='no';if(S.ph!=='q')render();return}
+  R=makeRoom();RS='ok';R.onPeers(ch=>{PE=ch.peers;onRoom()});sync();if(S.ph!=='q')render();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
