@@ -108,13 +108,13 @@ div.a{cursor:default}.a.dim{opacity:.45}.a small{margin-left:auto;font-weight:80
     <h1>Wissensquiz</h1>
   </div>
   <div id="app"></div>
-  <p class="ver">Version 5</p>
+  <p class="ver">Version 6</p>
 </div>
-<script src="qrcode.js?v=5"></script>
-<script src="mqtt.min.js?v=5"></script>
+<script src="qrcode.js?v=6"></script>
+<script src="mqtt.min.js?v=6"></script>
 <script>
 {
-const VER=5;
+const VER=6;
 const CATS={
 G:['Geografie','#1fbf75'],H:['Geschichte','#c9832b'],N:['Naturwissenschaft','#2bb3d9'],L:['Sprache & Literatur','#8a5cf0'],
 K:['Kunst & Musik','#ff5d9e'],S:['Sport','#ff8a1f'],F:['Film & Fernsehen','#e94a3f'],T:['Technik','#4a6cf7'],
@@ -195,7 +195,6 @@ N|2|Welchen pH-Wert hat reines Wasser bei 25 °C?|7|0|14|5
 N|2|Welche Zellbestandteile nennt man die „Kraftwerke der Zelle“?|Mitochondrien|Ribosomen|Zellkern|Vakuolen
 L|1|Wer schrieb „Faust“?|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Thomas Mann
 L|2|Wer schrieb das Drama „Die Räuber“?|Friedrich Schiller|Johann Wolfgang von Goethe|Gotthold Ephraim Lessing|Heinrich von Kleist
-L|1|Wie viele Buchstaben hat das Alphabet ohne Umlaute und ß?|26|24|28|30
 L|1|Wer schrieb „Romeo und Julia“?|William Shakespeare|Charles Dickens|Oscar Wilde|Christopher Marlowe
 L|1|Wer schrieb die „Harry Potter“-Bücher?|J. K. Rowling|J. R. R. Tolkien|Roald Dahl|Cornelia Funke
 L|2|Wer schrieb „Die Verwandlung“?|Franz Kafka|Hermann Hesse|Thomas Mann|Stefan Zweig
@@ -232,7 +231,6 @@ K|2|Mit welchem Kunststil ist Pablo Picasso besonders verbunden?|Kubismus|Impres
 K|1|Wer veröffentlichte 1982 das Album „Thriller“?|Michael Jackson|Prince|Stevie Wonder|Lionel Richie
 K|2|Wer komponierte „Die vier Jahreszeiten“?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Joseph Haydn
 K|2|Wer schuf die Skulptur „Der Denker“?|Auguste Rodin|Michelangelo|Donatello|Henry Moore
-K|1|Welches Instrument spielt man mit einem Bogen?|Geige|Trompete|Klavier|Querflöte
 K|1|Wie hieß der Sänger der Band Queen?|Freddie Mercury|Mick Jagger|David Bowie|Elton John
 K|1|In welcher Stadt steht das Opernhaus mit den segelförmigen Dächern?|Sydney|Melbourne|Auckland|Kapstadt
 K|2|Wer komponierte den „Ring des Nibelungen“?|Richard Wagner|Richard Strauss|Giuseppe Verdi|Gustav Mahler
@@ -257,7 +255,6 @@ S|1|Wer wurde 2022 Fußball-Weltmeister?|Argentinien|Frankreich|Kroatien|Brasili
 S|3|In welcher Höhe hängt ein Basketballkorb?|3,05 m|2,80 m|3,50 m|2,95 m
 S|2|Wie viele Spieler einer Volleyballmannschaft stehen auf dem Feld?|6|5|7|8
 S|1|Aus welchem Land kommt der Sprinter Usain Bolt?|Jamaika|USA|Kenia|Trinidad und Tobago
-S|1|Wie viele Minuten dauert ein Fußballspiel ohne Nachspielzeit?|90|80|100|120
 S|2|Was ist die höchste Punktzahl mit drei Darts?|180|150|170|200
 S|1|Wie nennt man drei Tore eines Spielers in einem Spiel?|Hattrick|Doppelpack|Triple-Double|Grand Slam
 S|2|In welcher Sportart wird der Stanley Cup vergeben?|Eishockey|Baseball|Basketball|American Football
@@ -267,27 +264,19 @@ S|3|Wer hält den Rekord für die meisten Tore in der Fußball-Bundesliga?|Gerd 
 S|2|Wie viele Spieler einer Handballmannschaft stehen auf dem Feld (mit Torwart)?|7|6|8|11
 F|1|Wer spielte Jack in „Titanic“?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp
 F|1|Wie heißt der Schulleiter von Hogwarts in „Harry Potter“?|Albus Dumbledore|Severus Snape|Gandalf|Merlin
-F|2|Wie heißt Nemos Vater in „Findet Nemo“?|Marlin|Dorie|Gill|Bruce
 F|2|Welcher Film gewann 1998 elf Oscars?|Titanic|Der Soldat James Ryan|Good Will Hunting|L.A. Confidential
 F|1|Welcher Hobbit trägt in „Der Herr der Ringe“ den Ring nach Mordor?|Frodo|Bilbo|Sam|Pippin
 F|1|Wer spielte den „Terminator“?|Arnold Schwarzenegger|Sylvester Stallone|Bruce Willis|Jean-Claude Van Damme
 F|1|In welcher Stadt spielt die Serie „Friends“?|New York|Los Angeles|Chicago|Boston
-F|1|Wie heißt die Königin mit Eiskräften in „Die Eiskönigin“?|Elsa|Anna|Arielle|Rapunzel
 F|2|Wer führte Regie bei „Der weiße Hai“ und „Jurassic Park“?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott
 F|1|Wie heißt die gelbe Zeichentrickfamilie aus Springfield?|Die Simpsons|Die Flintstones|Family Guy|Die Griffins
 F|1|Wer spielte die Hauptrolle in „Forrest Gump“?|Tom Hanks|Kevin Costner|Robin Williams|Tom Cruise
 F|3|Seit welchem Jahr läuft die Krimireihe „Tatort“?|1970|1965|1980|1975
 F|1|Welche Codenummer hat James Bond?|007|001|069|700
 F|1|Wer spielte Captain Jack Sparrow?|Johnny Depp|Orlando Bloom|Keanu Reeves|Hugh Jackman
-F|2|Wie heißt Simbas böser Onkel in „Der König der Löwen“?|Scar|Mufasa|Timon|Rafiki
-F|1|Welche Sesamstraße-Figur liebt Kekse über alles?|Krümelmonster|Ernie|Grobi|Elmo
-F|2|Wie heißt der Erfinder der Zeitmaschine in „Zurück in die Zukunft“?|Doc Brown|Marty McFly|Biff Tannen|Doc Holliday
 F|2|In welcher Serie wird ein Chemielehrer namens Walter White zum Drogenkoch?|Breaking Bad|The Wire|Dexter|Mad Men
 F|3|Welcher deutsche Film gewann 2007 den Oscar als bester fremdsprachiger Film?|Das Leben der Anderen|Good Bye, Lenin!|Der Untergang|Lola rennt
-F|1|Wie heißt der Kater, der ständig die Maus Jerry jagt?|Tom|Garfield|Felix|Sylvester
 F|2|Welche Superheldin stammt von der Amazoneninsel Themyscira?|Wonder Woman|Catwoman|Black Widow|Supergirl
-F|2|Welche Pille schluckt Neo in „Matrix“?|Die rote|Die blaue|Die grüne|Die gelbe
-F|1|Wie heißt der Schneemann in „Die Eiskönigin“?|Olaf|Sven|Kristoff|Hans
 F|1|Zu welcher Filmreihe gehört Darth Vader?|Star Wars|Star Trek|Alien|Dune
 T|1|Wofür steht „WWW“?|World Wide Web|World Wireless Web|Wide World Window|Web World Wide
 T|1|Wer gründete Microsoft zusammen mit Paul Allen?|Bill Gates|Steve Jobs|Steve Wozniak|Larry Page
@@ -318,23 +307,16 @@ A|2|Wie viele Herzen hat ein Oktopus?|3|1|2|8
 A|2|Welcher Vogel kann auch rückwärts fliegen?|Kolibri|Spatz|Adler|Schwalbe
 A|1|Was frisst ein Großer Panda hauptsächlich?|Bambus|Eukalyptus|Fisch|Beeren
 A|2|Wie nennt man ein männliches Reh?|Rehbock|Hirsch|Keiler|Hengst
-A|1|Wie nennt man ein junges Pferd?|Fohlen|Kalb|Lamm|Ferkel
 A|1|Welches Tier ist das Wappentier Deutschlands?|Adler|Löwe|Bär|Hirsch
 A|1|Welcher ist der größte lebende Vogel?|Strauß|Emu|Kondor|Albatros
 A|2|Wie lange ist ein Elefant ungefähr trächtig?|Rund 22 Monate|Rund 9 Monate|Rund 12 Monate|Rund 36 Monate
 A|1|Zu welcher Tierklasse gehören Wale?|Säugetiere|Fische|Reptilien|Amphibien
-A|1|Welcher Baum trägt Eicheln?|Eiche|Buche|Ahorn|Kastanie
 A|2|Welcher ist der größte Fisch der Welt?|Walhai|Weißer Hai|Hammerhai|Mondfisch
-A|1|Wie nennt man Tiere, die nur Pflanzen fressen?|Pflanzenfresser|Fleischfresser|Allesfresser|Aasfresser
 A|2|Wie viele Flügel hat eine Honigbiene?|4|2|6|8
-A|1|Welches dieser Tiere hält Winterschlaf?|Igel|Fuchs|Reh|Wildschwein
 A|2|Auf welcher Erdhalbkugel leben Pinguine in freier Natur fast ausschließlich?|Südhalbkugel|Nordhalbkugel|Nur am Äquator|Auf beiden gleich
-A|1|Wie heißt die Zwischenstufe zwischen Raupe und Schmetterling?|Puppe|Larve|Nymphe|Made
 A|3|Was ist ein Axolotl?|Ein Schwanzlurch|Ein Fisch|Eine Echse|Ein Insekt
 A|1|Welches Säugetier kann aktiv fliegen?|Fledermaus|Flughörnchen|Gleitbeutler|Pinguin
 A|2|Wie alt können Riesenschildkröten werden?|Über 100 Jahre|Etwa 20 Jahre|Etwa 40 Jahre|Etwa 60 Jahre
-E|1|Aus welchem Land stammt die Pizza?|Italien|Griechenland|Spanien|Frankreich
-E|1|Was ist die Hauptzutat von Guacamole?|Avocado|Gurke|Erbsen|Paprika
 E|2|Aus welcher Pflanze wird Tequila hergestellt?|Agave|Kaktus|Zuckerrohr|Mais
 E|2|Welches ist nach Gewicht das teuerste Gewürz der Welt?|Safran|Vanille|Zimt|Kardamom
 E|2|Welche Zutat gehört zu jedem Sushi?|Gesäuerter Reis|Roher Fisch|Seetang|Wasabi
@@ -343,13 +325,10 @@ E|1|Welche Stadt ist besonders für Weißwürste bekannt?|München|Hamburg|Köln
 E|2|Aus welchem Getreide wird schottischer Malt Whisky gebrannt?|Gerste|Weizen|Mais|Roggen
 E|1|Aus welchem Land kommt der Käse Gouda?|Niederlande|Belgien|Schweiz|Frankreich
 E|2|Was ist Kimchi?|Fermentiertes Gemüse aus Korea|Eine japanische Nudelsuppe|Eine chinesische Teigtasche|Ein thailändisches Curry
-E|1|Welche Nuss steckt in Nutella?|Haselnuss|Walnuss|Mandel|Erdnuss
 E|2|Wie heißt die kalte spanische Gemüsesuppe?|Gazpacho|Paella|Tortilla|Churros
-E|1|Woraus wird Wein hergestellt?|Weintrauben|Äpfeln|Gerste|Reis
 E|1|Welches Vitamin steckt reichlich in Zitrusfrüchten?|Vitamin C|Vitamin D|Vitamin B12|Vitamin K
 E|1|Was ist die Hauptzutat von Hummus?|Kichererbsen|Linsen|Bohnen|Erbsen
 E|1|Aus welchem Land stammt die Paella?|Spanien|Italien|Portugal|Mexiko
-E|1|Aus welchem Gemüse wird Ketchup hauptsächlich gemacht?|Tomaten|Paprika|Kürbis|Rote Bete
 E|2|Was ist Pumpernickel?|Ein Roggenvollkornbrot|Ein Käse|Eine Wurst|Ein Kuchen
 E|2|Welches Land produziert am meisten Kaffee?|Brasilien|Kolumbien|Äthiopien|Vietnam
 E|2|Welcher Teil der Kakaopflanze wird zu Schokolade verarbeitet?|Die Bohnen|Die Blätter|Die Wurzeln|Die Rinde
@@ -389,7 +368,6 @@ G|1|An welchem Fluss liegt Köln?|Rhein|Main|Mosel|Elbe
 G|1|An welchem Fluss liegt Hamburg?|Elbe|Weser|Oder|Rhein
 G|2|An welchem Fluss liegt Frankfurt am Main?|Main|Rhein|Neckar|Lahn
 G|1|Welches ist die bevölkerungsreichste Stadt Deutschlands?|Berlin|Hamburg|München|Köln
-G|1|Welches Land hat die Form eines Stiefels?|Italien|Griechenland|Portugal|Chile
 G|2|Welches Gebirge trennt Europa und Asien in Russland?|Ural|Kaukasus|Altai|Karpaten
 G|2|In welchem Land liegt der Kilimandscharo?|Tansania|Kenia|Uganda|Äthiopien
 G|2|Welcher Fluss fließt durch Paris?|Seine|Loire|Rhône|Garonne
@@ -397,7 +375,6 @@ G|1|Auf welcher Insel liegt die Stadt Palma?|Mallorca|Ibiza|Teneriffa|Sizilien
 G|2|Welches Land hat die meisten Inseln, darunter Bali und Java?|Indonesien|Philippinen|Japan|Malaysia
 G|2|Wie heißt die größte Wüste Asiens?|Gobi|Kalahari|Atacama|Sahara
 G|3|Welcher Staat der USA ist flächenmäßig der größte?|Alaska|Texas|Kalifornien|Montana
-G|1|In welchem Land steht der Eiffelturm?|Frankreich|Belgien|Italien|Schweiz
 G|2|Welches Bundesland ist das flächengrößte Deutschlands?|Bayern|Niedersachsen|Baden-Württemberg|Nordrhein-Westfalen
 G|2|Welche deutsche Insel ist die größte?|Rügen|Usedom|Fehmarn|Sylt
 G|3|Welches Land grenzt an Deutschland?|Tschechien|Ungarn|Slowenien|Italien
@@ -405,7 +382,6 @@ G|3|An wie viele Länder grenzt Deutschland?|9|7|8|10
 G|2|Welcher Ozean liegt zwischen Europa und Amerika?|Atlantik|Pazifik|Indischer Ozean|Südpolarmeer
 H|2|Wer war Bundeskanzler zur Zeit der Wiedervereinigung?|Helmut Kohl|Helmut Schmidt|Gerhard Schröder|Willy Brandt
 H|2|Welcher Bundeskanzler kniete 1970 in Warschau nieder?|Willy Brandt|Konrad Adenauer|Helmut Kohl|Kurt Georg Kiesinger
-H|1|Welches Volk baute die Pyramiden von Gizeh?|Die alten Ägypter|Die Römer|Die Griechen|Die Maya
 H|2|Wie hieß die Kriegerin, die Frankreich im Hundertjährigen Krieg anführte?|Jeanne d’Arc|Marie Curie|Katharina die Große|Kleopatra
 H|2|Welcher Kaiser ließ angeblich Rom 64 n. Chr. brennen?|Nero|Augustus|Trajan|Hadrian
 H|1|Wie hieß die letzte Königin des alten Ägypten aus der Ptolemäer-Dynastie?|Kleopatra|Nofretete|Hatschepsut|Isis
@@ -413,7 +389,6 @@ H|2|In welchem Jahr begann der Zweite Weltkrieg?|1939|1938|1941|1933
 H|2|Welche Mauer ließ China gegen Angreifer aus dem Norden bauen?|Chinesische Mauer|Hadrianswall|Limes|Berliner Mauer
 H|3|Wie hieß der römische Grenzwall in Germanien?|Limes|Hadrianswall|Via Appia|Forum
 H|2|Welcher US-Präsident schaffte die Sklaverei ab?|Abraham Lincoln|George Washington|Thomas Jefferson|Theodore Roosevelt
-H|1|Wer war Napoleon Bonaparte?|Französischer Kaiser|Spanischer König|Römischer Kaiser|Englischer Admiral
 H|2|In welcher Stadt wurde 1963 John F. Kennedy erschossen?|Dallas|New York|Washington|Chicago
 H|3|Welche Stadt war Hauptstadt des Byzantinischen Reiches?|Konstantinopel|Rom|Athen|Alexandria
 H|2|Wie hießen die skandinavischen Seefahrer des frühen Mittelalters?|Wikinger|Kelten|Hunnen|Vandalen
@@ -424,18 +399,14 @@ H|2|Wie hieß der griechische Philosoph, der den Schierlingsbecher trinken musst
 H|2|Welcher Herrscher ließ Schloss Neuschwanstein bauen?|Ludwig II.|Friedrich der Große|Wilhelm II.|Maximilian I.
 H|2|Wie nannte man Friedrich II. von Preußen?|Der Große|Der Eiserne|Der Weise|Der Kühne
 H|3|In welchem Jahr wurde das Deutsche Kaiserreich gegründet?|1871|1848|1815|1890
-H|1|Welches Ereignis wird am 9. November 1989 erinnert?|Der Fall der Berliner Mauer|Die Gründung der EU|Das Ende des Krieges|Die erste Mondlandung
 H|2|Welche Pest-Epidemie wütete im 14. Jahrhundert in Europa?|Der Schwarze Tod|Die Spanische Grippe|Die Cholera|Die Pocken
 H|3|Wie hieß der erste Bundespräsident der Bundesrepublik?|Theodor Heuss|Heinrich Lübke|Richard von Weizsäcker|Walter Scheel
-N|1|Wie viele Tage braucht die Erde ungefähr für eine Runde um die Sonne?|365|30|180|500
 N|1|Wie heißt unser Nachbarplanet, der am hellsten am Himmel leuchtet?|Venus|Mars|Saturn|Merkur
 N|2|Welcher Planet hat die auffälligsten Ringe?|Saturn|Jupiter|Uranus|Neptun
-N|1|Was ist der Mond der Erde?|Ein natürlicher Satellit|Ein Stern|Ein Planet|Ein Komet
 N|2|Woraus besteht die Sonne hauptsächlich?|Wasserstoff und Helium|Eisen und Nickel|Sauerstoff und Stickstoff|Kohlenstoff
 N|2|Welches Organ reinigt das Blut und bildet Urin?|Niere|Leber|Milz|Bauchspeicheldrüse
 N|1|Wie viele Zähne hat ein erwachsener Mensch normalerweise (mit Weisheitszähnen)?|32|28|30|36
 N|2|Welches Organ produziert Insulin?|Bauchspeicheldrüse|Leber|Magen|Niere
-N|1|Bei wie viel Grad Celsius gefriert Wasser?|0 °C|-10 °C|4 °C|10 °C
 N|2|Was ist das chemische Symbol für Silber?|Ag|Si|Au|Sr
 N|2|Was ist das chemische Symbol für Natrium?|Na|N|So|Nt
 N|2|Welches Gas atmen Pflanzen bei der Fotosynthese ein?|Kohlendioxid|Sauerstoff|Stickstoff|Helium
@@ -445,7 +416,6 @@ N|2|Welcher Wissenschaftler erhielt als erste Person zwei Nobelpreise?|Marie Cur
 N|2|Wie heißt die Einheit der elektrischen Spannung?|Volt|Ampere|Ohm|Watt
 N|3|Wie nennt man den Übergang von fest direkt zu gasförmig?|Sublimation|Kondensation|Verdampfung|Schmelzen
 N|2|Wer stellte die Evolutionstheorie durch natürliche Auslese auf?|Charles Darwin|Gregor Mendel|Isaac Newton|Louis Pasteur
-N|1|Welche Farbe entsteht, wenn man Blau und Gelb mischt?|Grün|Lila|Orange|Braun
 N|2|Wie viele Farben werden üblicherweise im Regenbogen gezählt?|7|5|6|8
 N|3|Wie nennt man das Erbgut-Molekül in unseren Zellen abgekürzt?|DNA|ATP|PCR|BMI
 N|2|Wie heißt die Galaxie, in der wir leben?|Milchstraße|Andromeda|Sombrero|Orion
@@ -459,7 +429,6 @@ L|2|Wer schrieb „Der Räuber Hotzenplotz“?|Otfried Preußler|Michael Ende|Er
 L|2|Wer schrieb „Das Sams“?|Paul Maar|Otfried Preußler|Kirsten Boie|Ursula Wölfel
 L|2|Wer schrieb „Max und Moritz“?|Wilhelm Busch|Heinrich Hoffmann|Erich Kästner|Joachim Ringelnatz
 L|2|Wer schrieb den „Struwwelpeter“?|Heinrich Hoffmann|Wilhelm Busch|Ludwig Bechstein|Theodor Storm
-L|1|Welche Figur lebt in der Villa Kunterbunt?|Pippi Langstrumpf|Heidi|Momo|Ronja
 L|2|Wer schrieb „Heidi“?|Johanna Spyri|Astrid Lindgren|Selma Lagerlöf|Erich Kästner
 L|2|Wer schrieb „Die Schatzinsel“?|Robert Louis Stevenson|Mark Twain|Jules Verne|Daniel Defoe
 L|2|Wer schrieb „Robinson Crusoe“?|Daniel Defoe|Jonathan Swift|Robert Louis Stevenson|Herman Melville
@@ -472,12 +441,10 @@ L|3|Wer schrieb „Effi Briest“?|Theodor Fontane|Thomas Mann|Gottfried Keller|
 L|3|Wer schrieb „Der Steppenwolf“?|Hermann Hesse|Thomas Mann|Franz Kafka|Robert Musil
 L|2|Wer schrieb „Das Parfum“?|Patrick Süskind|Daniel Kehlmann|Günter Grass|Bernhard Schlink
 L|2|Was ist ein Synonym?|Ein Wort mit gleicher oder ähnlicher Bedeutung|Ein Wort mit gegenteiliger Bedeutung|Ein Reimwort|Eine Abkürzung
-L|1|Welcher Artikel gehört zu „Mädchen“?|das|die|der|den
 L|2|Wie nennt man ein Wort aus den Anfangsbuchstaben anderer Wörter, wie „NATO“?|Akronym|Palindrom|Anagramm|Synonym
 L|2|Wie viele Zeilen hat ein klassisches Sonett?|14|12|10|16
 L|3|Wie heißt die Liebesgeschichte von Goethe in Briefform von 1774?|Die Leiden des jungen Werthers|Wilhelm Meister|Kabale und Liebe|Egmont
 L|2|Was bedeutet „Veni, vidi, vici“?|Ich kam, sah und siegte|Nutze den Tag|Teile und herrsche|Der Würfel ist gefallen
-L|1|Wer ist der Freund von Winnie Puuh, ein kleines Schweinchen?|Ferkel|I-Aah|Tigger|Kaninchen
 K|2|Wer malte die „Seerosen“-Bilder?|Claude Monet|Édouard Manet|Paul Cézanne|Pierre-Auguste Renoir
 K|2|Wer malte „Guernica“?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco de Goya
 K|2|Wer malte Bilder mit schmelzenden Uhren?|Salvador Dalí|René Magritte|Pablo Picasso|Max Ernst
@@ -488,13 +455,11 @@ K|2|Wer schnitt sich angeblich ein Ohr ab?|Vincent van Gogh|Paul Gauguin|Pablo P
 K|1|Aus welchem Land kommt die Band Rammstein?|Deutschland|Österreich|Schweiz|Niederlande
 K|2|Welche Sängerin hatte den Hit „Atemlos durch die Nacht“?|Helene Fischer|Andrea Berg|Sarah Connor|Vanessa Mai
 K|2|Welches Instrument spielte Jimi Hendrix?|E-Gitarre|Schlagzeug|Klavier|Bass
-K|1|Wie viele Musiker hat ein Quartett?|4|3|5|6
 K|2|Welche Stimmlage ist die höchste Frauenstimme?|Sopran|Alt|Tenor|Bariton
 K|3|Wie viele Sinfonien komponierte Beethoven?|9|7|12|5
 K|2|Wie lautet der Vorname der Sängerin Swift?|Taylor|Ariana|Billie|Katy
 K|2|Aus welchem Land stammt der Tango?|Argentinien|Spanien|Brasilien|Kuba
 K|2|Welche Band sang „Bohemian Rhapsody“?|Queen|The Beatles|Pink Floyd|Led Zeppelin
-K|1|Welches Instrument hat schwarze und weiße Tasten?|Klavier|Geige|Harfe|Trompete
 K|2|Wer sang „Purple Rain“?|Prince|Michael Jackson|David Bowie|Whitney Houston
 K|3|Welcher Komponist schrieb „Für Elise“?|Ludwig van Beethoven|Frédéric Chopin|Franz Schubert|Robert Schumann
 K|2|Welches Museum in Paris zeigt die „Mona Lisa“?|Louvre|Musée d’Orsay|Centre Pompidou|Prado
@@ -502,48 +467,33 @@ K|3|In welcher Stadt steht das Guggenheim-Museum mit der Titanfassade von Frank 
 K|2|Welcher Komponist schrieb den „Hochzeitsmarsch“ aus dem „Sommernachtstraum“?|Felix Mendelssohn Bartholdy|Richard Wagner|Franz Liszt|Johannes Brahms
 S|2|Wie viele Spieler hat eine Mannschaft beim Eishockey auf dem Eis (mit Torwart)?|6|5|7|11
 S|2|Welches Land gewann die erste Fußball-WM 1930?|Uruguay|Brasilien|Italien|Argentinien
-S|1|Welche Farbe hat der Ball beim Tennis meistens?|Gelb|Weiß|Orange|Grün
 S|2|Wie heißt das berühmte Radrennen durch Frankreich?|Tour de France|Giro d’Italia|Vuelta|Paris–Roubaix
 S|2|Welche Farbe hat das Trikot des Führenden der Tour de France?|Gelb|Grün|Rot|Weiß
 S|2|Wie viele Löcher hat ein normaler Golfplatz?|18|9|12|24
-S|1|In welcher Sportart gibt es einen Elfmeter?|Fußball|Basketball|Tennis|Golf
 S|2|Wie viele Sätze muss man im Herren-Einzel bei Grand-Slam-Turnieren gewinnen?|3|2|4|5
 S|3|Wie lang ist ein olympisches Schwimmbecken?|50 m|25 m|100 m|60 m
 S|2|Welcher deutsche Fußballverein hat die meisten Meistertitel?|FC Bayern München|Borussia Dortmund|1. FC Nürnberg|Hamburger SV
 S|2|Welche Tennisspielerin gewann 1988 den „Golden Slam“?|Steffi Graf|Martina Navratilova|Monica Seles|Serena Williams
-S|1|Wie heißt die Sportart mit Schläger und Federball?|Badminton|Squash|Tischtennis|Hockey
 S|3|Welche Stadt richtete die ersten Olympischen Spiele der Neuzeit 1896 aus?|Athen|Paris|London|Olympia
 S|2|Wie oft finden die Olympischen Sommerspiele normalerweise statt?|Alle 4 Jahre|Jedes Jahr|Alle 2 Jahre|Alle 5 Jahre
 S|2|In welcher Sportart ist Dirk Nowitzki berühmt geworden?|Basketball|Handball|Tennis|Volleyball
 S|2|Wie nennt man im Fußball einen Treffer ins eigene Tor?|Eigentor|Abseits|Konter|Freistoß
 S|3|Wie viele Kegel stehen beim Bowling?|10|9|12|8
 S|2|Welche Kampfsportart kommt aus Korea?|Taekwondo|Judo|Karate|Kung-Fu
-S|1|Welches Tier wird beim Reitsport geritten?|Pferd|Kamel|Esel|Elefant
 S|2|Wie heißt die höchste Spielklasse im deutschen Männerfußball?|Bundesliga|Premier League|Serie A|Oberliga
 S|3|Welcher Rennfahrer gewann sieben Formel-1-Titel wie Michael Schumacher?|Lewis Hamilton|Max Verstappen|Fernando Alonso|Ayrton Senna
 S|2|Wie viele Spieler hat ein Rugby-Union-Team auf dem Feld?|15|11|13|12
-F|1|Wie heißt der Hund von Micky Maus?|Pluto|Goofy|Snoopy|Rex
-F|1|Welche Farbe haben die Schlümpfe?|Blau|Grün|Rot|Gelb
-F|1|Wie heißt die Biene in der Zeichentrickserie mit Willi?|Maja|Bella|Lisa|Mia
 F|2|Wer spielte Harry Potter in den Filmen?|Daniel Radcliffe|Rupert Grint|Tom Felton|Elijah Wood
-F|1|Wie heißt der grüne Oger in einem berühmten Animationsfilm?|Shrek|Hulk|Grinch|Yoda
 F|2|Wie heißt das Raumschiff in „Raumschiff Enterprise“?|Enterprise|Millennium Falcon|Galactica|Serenity
 F|2|Welcher Superheld ist eigentlich Bruce Wayne?|Batman|Superman|Spider-Man|Iron Man
 F|2|Welcher Superheld ist eigentlich Peter Parker?|Spider-Man|Batman|Ant-Man|Captain America
-F|1|Wie heißt der Spielzeug-Cowboy in „Toy Story“?|Woody|Buzz|Rex|Jessie
 F|2|In welchem Film sagt eine Figur „Ich bin dein Vater“?|Star Wars: Das Imperium schlägt zurück|Der Pate|Der König der Löwen|Matrix
 F|2|Wie heißt der Hai-Film von 1975?|Der weiße Hai|Deep Blue Sea|Meg|Open Water
 F|2|Welche Stadt ist Schauplatz von „Der Pate“?|New York|Chicago|Las Vegas|Boston
-F|1|Wie heißt der Elefant mit den großen Ohren von Disney?|Dumbo|Benjamin Blümchen|Babar|Elmar
-F|1|Wie heißt der sprechende Elefant aus dem deutschen Kinderfernsehen, der „Törööö“ ruft?|Benjamin Blümchen|Dumbo|Babar|Bibi
-F|2|Welche Hexe fliegt auf dem Besen Kartoffelbrei?|Bibi Blocksberg|Die kleine Hexe|Hermine|Lilli
 F|2|Welche Serie spielt in Westeros?|Game of Thrones|The Witcher|Vikings|Der Herr der Ringe: Die Ringe der Macht
 F|2|Welche Serie handelt von Kindern in Hawkins und dem „Upside Down“?|Stranger Things|Dark|Wednesday|The OA
 F|3|Welche deutsche Netflix-Serie spielt in der Kleinstadt Winden?|Dark|Babylon Berlin|How to Sell Drugs Online (Fast)|Biohackers
 F|2|Wer spielte Hermine Granger in „Harry Potter“?|Emma Watson|Emma Stone|Keira Knightley|Natalie Portman
-F|2|Wie heißt der Gegenspieler von Harry Potter?|Lord Voldemort|Saruman|Sauron|Darth Sidious
-F|2|In welchem Animationsfilm geht es um eine Ratte, die kocht?|Ratatouille|Cars|Oben|Coco
-F|1|Wie heißt der Clown-Fisch-Film von Pixar?|Findet Nemo|Arielle|Shark Tale|Vaiana
 F|2|Wer spielte Iron Man in den Marvel-Filmen?|Robert Downey Jr.|Chris Evans|Chris Hemsworth|Mark Ruffalo
 F|3|Wie heißt der Hammer von Thor?|Mjölnir|Excalibur|Gungnir|Stormbreaker
 T|1|Wofür steht „WLAN“ ungefähr?|Drahtloses lokales Netzwerk|Weltweites Langstreckennetz|Wählbare Leitungsanlage|Web-Lizenz-Anbieter
@@ -551,13 +501,10 @@ T|2|Wer gründete Apple zusammen mit Steve Wozniak?|Steve Jobs|Bill Gates|Jeff B
 T|2|Wer gründete Facebook?|Mark Zuckerberg|Elon Musk|Larry Page|Jack Dorsey
 T|2|Wer gründete Amazon?|Jeff Bezos|Elon Musk|Bill Gates|Larry Ellison
 T|2|In welchem Jahr wurde Google gegründet?|1998|1994|2001|2004
-T|1|Wie heißt das Gerät, das Bilder vom Inneren des Körpers mit Röntgenstrahlen macht?|Röntgengerät|Mikroskop|Teleskop|Thermometer
-T|1|Mit welchem Gerät beobachtet man Sterne?|Teleskop|Mikroskop|Periskop|Stethoskop
 T|2|Wofür steht „HTML“?|Hypertext Markup Language|High Tech Modern Language|Home Tool Markup Language|Hyperlink Text Machine Language
 T|3|Welcher Computerpionier gilt als Begründer der Informatik mit der „Turingmaschine“?|Alan Turing|John von Neumann|Charles Babbage|Ada Lovelace
 T|3|Wer gilt als erste Programmiererin der Geschichte?|Ada Lovelace|Grace Hopper|Margaret Hamilton|Hedy Lamarr
 T|2|Was ist die Hauptaufgabe eines Prozessors (CPU)?|Befehle berechnen und ausführen|Daten dauerhaft speichern|Bilder anzeigen|Strom liefern
-T|1|Was braucht ein Elektroauto zum Fahren?|Strom|Diesel|Benzin|Gas
 T|2|Welche Firma baut den VW Golf?|Volkswagen|BMW|Opel|Audi
 T|2|In welcher Stadt hat BMW seinen Hauptsitz?|München|Stuttgart|Wolfsburg|Ingolstadt
 T|2|In welcher Stadt hat Mercedes-Benz seinen Hauptsitz?|Stuttgart|München|Köln|Frankfurt
@@ -567,38 +514,25 @@ T|2|Welche Firma stellt die Spielkonsole PlayStation her?|Sony|Nintendo|Microsof
 T|2|Welche Firma stellt die Switch-Konsole her?|Nintendo|Sony|Microsoft|Valve
 T|3|Wie viele Byte sind ein Kilobyte nach SI-Standard?|1000|1024|100|512
 T|2|Welches Unternehmen baut die Xbox?|Microsoft|Sony|Nintendo|Apple
-T|1|Wie heißt die Suchmaschine mit dem bunten Logo aus Mountain View?|Google|Bing|Yahoo|Ecosia
-A|1|Wie viele Beine hat ein Insekt?|6|8|4|10
-A|1|Welches Tier gibt Milch und macht „Muh“?|Kuh|Ziege|Schaf|Pferd
 A|1|Welches ist das größte Landtier?|Afrikanischer Elefant|Nashorn|Giraffe|Flusspferd
 A|2|Welches Tier schläft oft kopfüber hängend?|Fledermaus|Faultier|Eule|Koala
 A|2|Was frisst ein Koala hauptsächlich?|Eukalyptusblätter|Bambus|Gras|Insekten
-A|1|In welchem Land leben Kängurus in freier Natur?|Australien|Afrika|Südamerika|Indien
 A|2|Wie nennt man ein Wildschwein-Männchen?|Keiler|Bache|Frischling|Eber
-A|2|Wie nennt man junge Wildschweine?|Frischlinge|Ferkel|Kitze|Welpen
-A|2|Welches Tier ist das schnellste im Sturzflug?|Wanderfalke|Steinadler|Mauersegler|Gepard
 A|2|Wie viele Arme hat ein Seestern meist?|5|4|6|8
 A|2|Welcher Vogel kann den Kopf fast ganz nach hinten drehen?|Eule|Papagei|Taube|Specht
 A|3|Wie nennt man Tiere, die ihre Körpertemperatur der Umgebung anpassen?|Wechselwarm|Gleichwarm|Winterschläfer|Warmblüter
-A|2|Welches Tier trägt sein Haus auf dem Rücken?|Schnecke|Igel|Käfer|Frosch
-A|1|Wie heißt das Junge vom Hund?|Welpe|Kitz|Fohlen|Kalb
 A|2|Welches Tier ändert seine Hautfarbe zur Tarnung besonders bekannt?|Chamäleon|Gecko|Leguan|Salamander
 A|2|Welcher Baum verliert im Winter seine Nadeln?|Lärche|Fichte|Tanne|Kiefer
 A|2|Welches Tier ist ein Beuteltier?|Känguru|Biber|Waschbär|Otter
 A|3|Welches Tier verursacht weltweit die meisten Todesfälle bei Menschen?|Mücke|Schlange|Hai|Skorpion
-A|1|Welches Tier ist bekannt für seine schwarz-weißen Streifen?|Zebra|Panda|Tiger|Dachs
-A|2|Wie heißt ein Frosch-Kind?|Kaulquappe|Larve|Raupe|Puppe
 A|2|Welche Blume dreht ihren Kopf als junge Pflanze der Sonne nach?|Sonnenblume|Rose|Tulpe|Lilie
 A|2|Wo speichert ein Kamel Energie-Reserven?|Im Höcker als Fett|Im Höcker als Wasser|Im Magen als Wasser|In den Beinen
 A|3|Welches Säugetier legt Eier?|Schnabeltier|Igel|Maulwurf|Gürteltier
 E|1|Aus welchem Land kommt der Döner Kebab in seiner Grundform?|Türkei|Griechenland|Libanon|Iran
-E|1|Was wird aus Milch gemacht?|Käse|Tofu|Marmelade|Senf
 E|2|Aus welchem Land kommt das Croissant in seiner heutigen Form?|Frankreich|Italien|Belgien|Schweiz
 E|2|Welches Gericht ist ein japanisches Nudelsuppen-Gericht?|Ramen|Paella|Gulasch|Risotto
-E|1|Welche Frucht ist außen grün und innen rot mit schwarzen Kernen?|Wassermelone|Kiwi|Mango|Papaya
 E|2|Aus welchem Land stammt Gulasch?|Ungarn|Österreich|Tschechien|Polen
 E|2|Woraus wird Popcorn gemacht?|Mais|Reis|Weizen|Hafer
-E|1|Was ist die Hauptzutat von Pommes frites?|Kartoffeln|Süßkartoffeln|Möhren|Mais
 E|2|Welches Getränk wird aus Hopfen und Malz gebraut?|Bier|Wein|Whisky|Sekt
 E|1|In welcher Stadt findet das Oktoberfest statt?|München|Stuttgart|Nürnberg|Augsburg
 E|2|Woraus wird Marzipan hauptsächlich gemacht?|Mandeln und Zucker|Haselnüssen und Honig|Erdnüssen|Kokos
@@ -611,14 +545,10 @@ E|2|Welches Gewürz macht Curry gelb?|Kurkuma|Paprika|Zimt|Pfeffer
 E|2|Wie heißt der italienische Nachtisch mit Löffelbiskuits und Mascarpone?|Tiramisu|Panna cotta|Cannoli|Zabaione
 E|2|Welches Land ist bekannt für Ahornsirup?|Kanada|Norwegen|Schweden|Neuseeland
 E|3|Woraus wird Sake gemacht?|Reis|Gerste|Kartoffeln|Pflaumen
-E|1|Welche Farbe hat eine reife Banane?|Gelb|Rot|Blau|Lila
 E|2|Welche Stadt ist für ihre Sachertorte berühmt?|Wien|Salzburg|Graz|München
-P|1|Wie viele Tage hat eine Woche?|7|5|6|8
 P|1|Wie viele Monate haben 31 Tage?|7|6|5|8
 P|2|Welcher Monat hat in einem normalen Jahr 28 Tage?|Februar|April|Juni|November
-P|1|An welchem Datum ist Heiligabend?|24. Dezember|25. Dezember|6. Dezember|31. Dezember
 P|2|Wie viele Sekunden hat eine Stunde?|3600|600|1200|6000
-P|1|Welche Farbe hat bei der Ampel die Bedeutung „Stopp“?|Rot|Gelb|Grün|Blau
 P|2|Welche Notrufnummer gilt für Feuerwehr und Rettungsdienst in Deutschland?|112|110|911|119
 P|2|Welche Notrufnummer hat die Polizei in Deutschland?|110|112|117|911
 P|2|Wie viele Bundestagsabgeordnete gibt es seit der Wahlrechtsreform (Wahl 2025)?|630|598|709|736
@@ -629,15 +559,171 @@ P|2|Welche Organisation kümmert sich als UN-Behörde um die Gesundheit?|WHO|WTO
 P|2|Wie viele Länder gibt es ungefähr auf der Welt (UN-Mitglieder)?|193|150|220|250
 P|1|Welche Währung hat Großbritannien?|Pfund|Euro|Dollar|Krone
 P|2|Welche Währung hat Japan?|Yen|Yuan|Won|Rupie
-P|1|Wie viele Zentimeter hat ein Meter?|100|10|1000|50
-P|2|Wie viele Gramm hat ein Kilogramm?|1000|100|10000|500
 P|2|Welche Zahl ist römisch geschrieben „MM“?|2000|1000|200|2002
-P|2|Wie viele Ecken hat ein Würfel?|8|6|12|4
 P|2|Was ist die Quadratwurzel aus 144?|12|14|11|16
-P|1|Wie viel ist 7 mal 8?|56|54|48|64
 P|3|Wie viele Nullen hat eine Milliarde?|9|6|12|8
-P|2|Wie viele Seiten hat ein Sechseck?|6|5|7|8
-P|2|In welcher Stadt steht das Brandenburger Tor?|Berlin|Potsdam|Brandenburg an der Havel|Leipzig`;
+P|2|In welcher Stadt steht das Brandenburger Tor?|Berlin|Potsdam|Brandenburg an der Havel|Leipzig
+G|2|Welches ist der längste Fluss der Welt (nach gängiger Angabe)?|Nil|Amazonas|Jangtsekiang|Mississippi
+G|2|Welcher ist der höchste Berg Afrikas?|Kilimandscharo|Mount Kenia|Mont Blanc|Atlas
+G|2|Welcher ist der höchste Berg Europas außerhalb des Kaukasus?|Mont Blanc|Matterhorn|Großglockner|Zugspitze
+G|2|Welcher Kontinent ist der flächenmäßig größte?|Asien|Afrika|Nordamerika|Europa
+G|2|Welcher Kontinent ist der kleinste?|Australien|Europa|Antarktika|Südamerika
+G|2|Durch welche Hauptstädte fließt die Donau?|Wien, Bratislava, Budapest und Belgrad|Berlin und Prag|Paris und Brüssel|Rom und Madrid
+G|3|Welche Stadt ist die bevölkerungsreichste der Welt (Großraum)?|Tokio|New York|Mexiko-Stadt|Shanghai
+G|2|In welchem Land liegt die Atacama-Wüste?|Chile|Peru|Mexiko|Australien
+G|2|Welches Meer liegt zwischen Europa und Afrika?|Mittelmeer|Rotes Meer|Schwarzes Meer|Nordsee
+G|2|Welcher Kanal verbindet das Mittelmeer mit dem Roten Meer?|Sueskanal|Panamakanal|Nord-Ostsee-Kanal|Korinth-Kanal
+G|2|Welcher Kanal verbindet Atlantik und Pazifik?|Panamakanal|Sueskanal|Beagle-Kanal|Magellanstraße
+G|3|Welches Land hat die längste Küstenlinie der Welt?|Kanada|Russland|Australien|Norwegen
+G|2|Was ist die Hauptstadt von Polen?|Warschau|Krakau|Danzig|Breslau
+G|2|Was ist die Hauptstadt von Portugal?|Lissabon|Porto|Madrid|Faro
+G|2|Was ist die Hauptstadt von Griechenland?|Athen|Thessaloniki|Sparta|Korinth
+G|2|Was ist die Hauptstadt von Indien?|Neu-Delhi|Mumbai|Kalkutta|Bangalore
+G|2|Was ist die Hauptstadt von China?|Peking|Shanghai|Hongkong|Kanton
+G|3|Was ist die Hauptstadt von Südafrika (Regierungssitz)?|Pretoria|Kapstadt|Johannesburg|Durban
+G|3|Was ist die Hauptstadt von Nigeria?|Abuja|Lagos|Accra|Kano
+G|2|Was ist die Hauptstadt der USA?|Washington, D.C.|New York|Los Angeles|Philadelphia
+G|2|Was ist die Landeshauptstadt von Bayern?|München|Nürnberg|Augsburg|Regensburg
+G|2|Was ist die Landeshauptstadt von Nordrhein-Westfalen?|Düsseldorf|Köln|Dortmund|Bonn
+G|2|Was ist die Landeshauptstadt von Niedersachsen?|Hannover|Braunschweig|Oldenburg|Göttingen
+G|3|Was ist die Landeshauptstadt von Rheinland-Pfalz?|Mainz|Koblenz|Trier|Ludwigshafen
+G|3|Was ist die Landeshauptstadt von Schleswig-Holstein?|Kiel|Lübeck|Flensburg|Neumünster
+G|2|Welche Linie teilt die Erde in Nord- und Südhalbkugel?|Äquator|Nullmeridian|Wendekreis des Krebses|Datumsgrenze
+G|3|Durch welche Stadt verläuft der Nullmeridian?|Greenwich (London)|Paris|Rom|Lissabon
+G|2|Wie heißt der größte Regenwald der Erde?|Amazonas-Regenwald|Kongo-Regenwald|Daintree|Borneo-Regenwald
+H|2|Wer war von 1933 bis 1945 Diktator in Deutschland?|Adolf Hitler|Paul von Hindenburg|Otto von Bismarck|Wilhelm II.
+H|2|Wie hieß die erste deutsche Demokratie nach dem Ersten Weltkrieg?|Weimarer Republik|Norddeutscher Bund|Deutscher Bund|Rheinbund
+H|2|Wer war der erste Reichskanzler des Deutschen Kaiserreichs?|Otto von Bismarck|Wilhelm I.|Friedrich Ebert|Leo von Caprivi
+H|2|In welchem Jahr wurde die DDR gegründet?|1949|1945|1953|1961
+H|2|In welchem Jahr wurde die Berliner Mauer gebaut?|1961|1949|1953|1968
+H|3|Wie hieß der Volksaufstand in der DDR 1953?|Aufstand vom 17. Juni|Prager Frühling|Montagsdemonstrationen|Ungarnaufstand
+H|2|Wie nannte man den Konflikt zwischen USA und Sowjetunion nach 1945?|Kalter Krieg|Hundertjähriger Krieg|Stellungskrieg|Erbfolgekrieg
+H|3|Welches Ereignis löste 1914 den Ersten Weltkrieg aus?|Das Attentat von Sarajevo|Der Untergang der Titanic|Die Russische Revolution|Der Sturm auf die Bastille
+H|2|Wer war Nelson Mandela?|Südafrikas erster schwarzer Präsident|Ein US-Bürgerrechtler|Ein indischer Freiheitskämpfer|Ein kenianischer Läufer
+H|2|Wer führte Indien mit gewaltlosem Widerstand in die Unabhängigkeit?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi|Dalai Lama
+H|2|Wer hielt 1963 die Rede „I have a dream“?|Martin Luther King|Malcolm X|John F. Kennedy|Barack Obama
+H|3|Wer war der letzte Staats- und Parteichef der Sowjetunion?|Michail Gorbatschow|Boris Jelzin|Leonid Breschnew|Josef Stalin
+H|2|In welchem Jahr zerfiel die Sowjetunion?|1991|1989|1993|1985
+H|2|Welche Bombe wurde 1945 auf Hiroshima abgeworfen?|Eine Atombombe|Eine Wasserstoffbombe|Eine Napalmbombe|Eine Streubombe
+H|2|Was geschah am 11. September 2001?|Terroranschläge in den USA|Fall der Berliner Mauer|Einführung des Euro|Ende des Golfkriegs
+H|3|Welches Reich wurde 1453 von den Osmanen erobert?|Das Byzantinische Reich|Das Römische Reich|Das Perserreich|Das Frankenreich
+H|2|Wie hieß der berühmte Feldherr aus Karthago, der mit Elefanten die Alpen überquerte?|Hannibal|Hamilkar|Scipio|Spartacus
+H|2|Welche Kaiserin regierte im 18. Jahrhundert Österreich?|Maria Theresia|Elisabeth|Katharina die Große|Victoria
+H|3|Welcher Vertrag beendete 1919 den Ersten Weltkrieg für Deutschland?|Versailler Vertrag|Vertrag von Maastricht|Westfälischer Friede|Wiener Kongress
+H|2|Wie nannte man die Zeit der Wiederentdeckung der Antike im 15. und 16. Jahrhundert?|Renaissance|Barock|Romantik|Aufklärung
+H|3|Wie heißt die Epoche, in der Kant und Voltaire wirkten?|Aufklärung|Renaissance|Romantik|Biedermeier
+H|2|Welche Revolution veränderte ab etwa 1760 von England aus die Arbeitswelt?|Industrielle Revolution|Französische Revolution|Digitale Revolution|Grüne Revolution
+H|3|Welcher Bundeskanzler führte die „neue Ostpolitik“ ein?|Willy Brandt|Helmut Schmidt|Konrad Adenauer|Helmut Kohl
+H|2|Wer war von 1998 bis 2005 Bundeskanzler?|Gerhard Schröder|Helmut Kohl|Angela Merkel|Olaf Scholz
+N|2|Was ist die Einheit der elektrischen Leistung?|Watt|Volt|Ampere|Joule
+N|2|Welches Organ pumpt das Blut durch den Körper?|Herz|Lunge|Leber|Niere
+N|2|In welchem Organ findet der Gasaustausch statt?|Lunge|Herz|Leber|Magen
+N|2|Welche Blutzellen transportieren Sauerstoff?|Rote Blutkörperchen|Weiße Blutkörperchen|Blutplättchen|Plasmazellen
+N|2|Wer entdeckte die Vererbungsregeln an Erbsen?|Gregor Mendel|Charles Darwin|Robert Koch|Louis Pasteur
+N|2|Wer entdeckte den Tuberkulose-Erreger?|Robert Koch|Rudolf Virchow|Paul Ehrlich|Louis Pasteur
+N|2|Woraus bestehen Atomkerne?|Protonen und Neutronen|Elektronen und Protonen|Nur Elektronen|Photonen
+N|2|Welche Ladung hat ein Elektron?|Negativ|Positiv|Neutral|Wechselnd
+N|2|Was beschreibt die Formel E = mc²?|Den Zusammenhang von Energie und Masse|Die Erdanziehung|Die Lichtbrechung|Den Luftdruck
+N|3|Wie viele Elemente hat das Periodensystem derzeit offiziell?|118|92|100|136
+N|2|Welches Gas ist für den Treibhauseffekt besonders wichtig?|Kohlendioxid|Helium|Neon|Wasserstoff
+N|2|Wie heißt die Schutzschicht in der Atmosphäre gegen UV-Strahlung?|Ozonschicht|Troposphäre|Ionosphäre|Magnetosphäre
+N|2|Was entsteht bei einem Blitz zuerst, bevor man den Donner hört?|Licht|Wind|Regen|Hagel
+N|2|Warum hört man den Donner nach dem Blitz?|Schall ist langsamer als Licht|Licht ist langsamer als Schall|Der Donner entsteht später|Die Wolken dämpfen ihn
+N|3|Wie hoch ist die Schallgeschwindigkeit in der Luft ungefähr?|343 m pro Sekunde|34 m pro Sekunde|3.430 m pro Sekunde|1.000 km pro Sekunde
+N|2|Was ist ein Lichtjahr?|Eine Entfernung|Eine Zeitspanne|Eine Helligkeit|Eine Geschwindigkeit
+N|2|Welcher Stern ist der Erde am nächsten?|Die Sonne|Proxima Centauri|Sirius|Polarstern
+N|3|Wie heißt der nächste Stern nach der Sonne?|Proxima Centauri|Sirius|Beteigeuze|Wega
+N|2|Was misst eine Richterskala?|Die Stärke von Erdbeben|Die Windstärke|Die Lautstärke|Die Wassertiefe
+N|2|Welches Vitamin bildet der Körper mit Hilfe von Sonnenlicht?|Vitamin D|Vitamin C|Vitamin A|Vitamin K
+N|3|Wie heißt das Pigment, das Pflanzen grün macht?|Chlorophyll|Melanin|Hämoglobin|Karotin
+N|2|Woraus besteht Glas hauptsächlich?|Quarzsand|Kalkstein|Ton|Salz
+L|2|Wer schrieb „Die Physiker“?|Friedrich Dürrenmatt|Max Frisch|Bertolt Brecht|Carl Zuckmayer
+L|2|Wer schrieb „Mutter Courage und ihre Kinder“?|Bertolt Brecht|Friedrich Dürrenmatt|Gerhart Hauptmann|Arthur Schnitzler
+L|2|Wer schrieb „Die Blechtrommel“?|Günter Grass|Heinrich Böll|Siegfried Lenz|Martin Walser
+L|3|Welcher deutsche Autor erhielt 1972 den Literaturnobelpreis?|Heinrich Böll|Günter Grass|Thomas Mann|Hermann Hesse
+L|2|Wer schrieb „Im Westen nichts Neues“?|Erich Maria Remarque|Ernst Jünger|Erich Kästner|Kurt Tucholsky
+L|2|Wer schrieb „Das Tagebuch der Anne Frank“?|Anne Frank|Otto Frank|Miep Gies|Margot Frank
+L|2|Wer schrieb „Wilhelm Tell“?|Friedrich Schiller|Johann Wolfgang von Goethe|Heinrich von Kleist|Gotthold Ephraim Lessing
+L|2|Wer schrieb „Die Göttliche Komödie“?|Dante Alighieri|Giovanni Boccaccio|Francesco Petrarca|Niccolò Machiavelli
+L|2|Wer schrieb „Hamlet“?|William Shakespeare|Christopher Marlowe|Ben Jonson|John Milton
+L|2|Wer schrieb „Oliver Twist“?|Charles Dickens|Mark Twain|Oscar Wilde|Jane Austen
+L|2|Wer schrieb „Stolz und Vorurteil“?|Jane Austen|Charlotte Brontë|Virginia Woolf|Mary Shelley
+L|2|Wer schrieb „Frankenstein“?|Mary Shelley|Bram Stoker|Edgar Allan Poe|Jane Austen
+L|2|Wer schrieb „Dracula“?|Bram Stoker|Mary Shelley|Oscar Wilde|H. P. Lovecraft
+L|3|Wer schrieb „Hundert Jahre Einsamkeit“?|Gabriel García Márquez|Mario Vargas Llosa|Jorge Luis Borges|Isabel Allende
+L|2|Wer schrieb „Der alte Mann und das Meer“?|Ernest Hemingway|John Steinbeck|William Faulkner|Herman Melville
+L|2|Wer schrieb „Moby Dick“?|Herman Melville|Jack London|Ernest Hemingway|Mark Twain
+L|2|Wer schrieb „Die Leiden des jungen Werthers“?|Johann Wolfgang von Goethe|Friedrich Schiller|Novalis|E. T. A. Hoffmann
+L|3|Wer übersetzte die Bibel ins Deutsche und prägte damit die Sprache?|Martin Luther|Johannes Gutenberg|Philipp Melanchthon|Erasmus von Rotterdam
+L|2|Woher stammt das Wort „Kindergarten“, das es auch im Englischen gibt?|Aus dem Deutschen|Aus dem Niederländischen|Aus dem Lateinischen|Aus dem Französischen
+L|2|Was ist eine Metapher?|Ein bildhafter Ausdruck|Ein Reim|Eine Übertreibung|Ein Fremdwort
+L|3|Was ist das Gegenteil von „Optimist“?|Pessimist|Realist|Idealist|Egoist
+K|2|Wer malte „Die Erschaffung Adams“?|Michelangelo|Raffael|Leonardo da Vinci|Tizian
+K|2|Wer malte „Die Nachtwache“?|Rembrandt|Jan Vermeer|Peter Paul Rubens|Pieter Bruegel
+K|2|Welcher Stil ist mit Monet und Renoir verbunden?|Impressionismus|Kubismus|Expressionismus|Surrealismus
+K|3|Welcher Kunstschule entstammte das moderne Design aus Weimar und Dessau?|Bauhaus|Jugendstil|Art déco|Die Brücke
+K|2|Welcher Maler ist berühmt für „Das Abendmahl“?|Leonardo da Vinci|Michelangelo|Giotto|Caravaggio
+K|2|Wer komponierte die „Kleine Nachtmusik“?|Wolfgang Amadeus Mozart|Joseph Haydn|Ludwig van Beethoven|Franz Schubert
+K|2|Wer komponierte „Die Brandenburgischen Konzerte“?|Johann Sebastian Bach|Georg Friedrich Händel|Antonio Vivaldi|Georg Philipp Telemann
+K|2|Wer komponierte „Schwanensee“?|Peter Tschaikowsky|Igor Strawinsky|Sergei Prokofjew|Nikolai Rimski-Korsakow
+K|2|Wer komponierte die Oper „Carmen“?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Jules Massenet
+K|3|Wer komponierte die Oper „La Traviata“?|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|Vincenzo Bellini
+K|2|Welcher Komponist schrieb den „Donauwalzer“?|Johann Strauss (Sohn)|Franz Schubert|Joseph Haydn|Anton Bruckner
+K|2|Wie heißt die Einheit für die Lautstärke?|Dezibel|Hertz|Watt|Newton
+K|2|Wo steht die Freiheitsstatue?|New York|Washington|Boston|Paris
+K|2|In welcher Stadt steht der Schiefe Turm?|Pisa|Rom|Florenz|Venedig
+K|2|In welcher Stadt steht das Kolosseum?|Rom|Athen|Neapel|Mailand
+K|2|In welchem Land steht das Taj Mahal?|Indien|Pakistan|Iran|Bangladesch
+K|3|Welcher Architekt entwarf die Sagrada Família in Barcelona?|Antoni Gaudí|Le Corbusier|Frank Gehry|Santiago Calatrava
+K|2|In welcher Stadt steht der Kölner Dom?|Köln|Aachen|Mainz|Trier
+S|2|Alle wie viele Jahre findet die Fußball-WM statt?|4|2|3|5
+S|2|In welchem Jahr fand das „Wunder von Bern“ statt?|1954|1958|1966|1974
+S|2|In welchem Land fanden die Olympischen Winterspiele 2026 statt?|Italien|Frankreich|Schweiz|Österreich
+S|2|Wo finden die Olympischen Sommerspiele 2028 statt?|Los Angeles|Brisbane|Paris|Madrid
+S|2|Welcher Boxer nannte sich „The Greatest“?|Muhammad Ali|Mike Tyson|George Foreman|Joe Frazier
+S|2|Welcher Schwimmer gewann die meisten olympischen Goldmedaillen?|Michael Phelps|Mark Spitz|Ian Thorpe|Ryan Lochte
+S|3|Wie heißt der Weltfußballverband?|FIFA|UEFA|DFB|IOC
+S|2|Wie viele Disziplinen hat ein Zehnkampf?|10|7|8|12
+S|2|In welcher Stadt steht das Wembley-Stadion?|London|Manchester|Liverpool|Birmingham
+H|2|Was war die Hanse?|Ein Bund von Handelsstädten|Ein Ritterorden|Ein Königreich|Eine Kirche
+P|2|Welches ist die Weltreligion mit den meisten Anhängern?|Christentum|Islam|Hinduismus|Buddhismus
+P|2|Wie heißt das heilige Buch des Islam?|Koran|Tora|Bibel|Veden
+P|2|Welche Religion hat ihren Ursprung bei Siddhartha Gautama?|Buddhismus|Hinduismus|Jainismus|Taoismus
+P|2|Wie heißt das Oberhaupt der katholischen Kirche?|Papst|Patriarch|Kardinal|Erzbischof
+P|2|Wie viele Gebote gibt es laut Bibel?|10|7|12|5
+P|3|Welcher Philosoph sagte „Ich denke, also bin ich“?|René Descartes|Immanuel Kant|Platon|Friedrich Nietzsche
+P|3|Wer schrieb „Das Kapital“?|Karl Marx|Friedrich Engels|Adam Smith|Max Weber
+P|2|Was bedeutet „Demokratie“ wörtlich?|Herrschaft des Volkes|Herrschaft der Besten|Herrschaft eines Einzelnen|Herrschaft der Reichen
+P|2|Was ist das Bruttoinlandsprodukt?|Der Wert aller Waren und Dienstleistungen eines Landes|Die Staatsschulden|Die Summe aller Steuern|Die Einwohnerzahl
+P|2|Was bedeutet Inflation?|Allgemeiner Anstieg der Preise|Sinken der Preise|Steigende Arbeitslosigkeit|Wachsende Wirtschaft
+P|2|Welche Institution entscheidet über den Leitzins im Euroraum?|Europäische Zentralbank|Bundesbank|EU-Kommission|Internationaler Währungsfonds
+P|2|Wofür steht die Abkürzung NATO?|Nordatlantisches Verteidigungsbündnis|Nationale Agentur für Technik|Vereinte Nationen|Nordeuropäische Handelszone
+P|2|Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?|5|7|10|15
+P|3|Welches Organ vertritt die Bundesländer auf Bundesebene?|Bundesrat|Bundestag|Bundesversammlung|Bundesverfassungsgericht
+P|2|Wie nennt man die Gewaltenteilung in Legislative, Exekutive und Judikative?|Gewaltenteilung|Föderalismus|Rechtsstaat|Sozialstaat
+P|2|Wie lautet die Nationalhymne Deutschlands am Anfang der heutigen Strophe?|Einigkeit und Recht und Freiheit|Deutschland, Deutschland über alles|Auferstanden aus Ruinen|Freude, schöner Götterfunken
+P|3|Seit wann gilt das Grundgesetz?|1949|1945|1956|1990
+P|2|Welche Sprache ist die meistgesprochene Amtssprache in der EU?|Deutsch|Französisch|Englisch|Italienisch
+T|2|Wer stellte 1876 den ersten Viertaktmotor vor?|Nikolaus August Otto|Rudolf Diesel|Carl Benz|Wilhelm Maybach
+T|2|Wofür steht „CPU“?|Central Processing Unit|Computer Power Unit|Central Program Utility|Control Processing User
+T|2|Welche Raumfahrtmission brachte die ersten Menschen auf den Mond?|Apollo 11|Gemini 4|Sputnik 2|Artemis 1
+T|2|Wie heißt die Internationale Raumstation abgekürzt?|ISS|NASA|ESA|ESO
+T|2|Was ist ein Algorithmus?|Eine eindeutige Handlungsanleitung zur Lösung eines Problems|Ein Computervirus|Ein Bauteil des Computers|Eine Programmiersprache
+T|3|Welches Unternehmen entwickelte das Betriebssystem Windows?|Microsoft|IBM|Apple|Intel
+T|2|Was wandelt eine Solarzelle in Strom um?|Sonnenlicht|Wind|Wärme aus der Erde|Wasserkraft
+T|2|Welche Energieform nutzt ein Windrad?|Bewegungsenergie der Luft|Wärmeenergie|Chemische Energie|Kernenergie
+A|2|Welches Tier ist das größte Raubtier an Land unter den Bären?|Eisbär|Braunbär|Schwarzbär|Pandabär
+A|2|Wie nennt man Tiere, die sowohl Pflanzen als auch Fleisch fressen?|Allesfresser|Pflanzenfresser|Fleischfresser|Aasfresser
+A|2|Zu welcher Tiergruppe gehört der Wal-Verwandte Delfin?|Säugetiere|Fische|Reptilien|Amphibien
+A|2|Zu welcher Tiergruppe gehören Spinnen?|Spinnentiere|Insekten|Krebstiere|Weichtiere
+A|3|Welches ist der größte Primat?|Gorilla|Orang-Utan|Schimpanse|Bonobo
+A|2|Welcher Baum ist der häufigste in deutschen Wäldern?|Fichte|Eiche|Buche|Kiefer
+A|3|Welcher Vogel legt seine Eier in fremde Nester?|Kuckuck|Elster|Amsel|Specht
+E|2|Aus welchem Land stammt der Sekt-Klassiker Champagner?|Frankreich|Italien|Spanien|Deutschland
+E|2|Aus welcher Pflanze wird Zucker in Europa hauptsächlich gewonnen?|Zuckerrübe|Zuckerrohr|Mais|Kartoffel
+E|2|Aus welchem Land stammt der Tee-Klassiker Darjeeling?|Indien|China|Sri Lanka|Japan
+E|3|Welches Land ist der größte Kakaoproduzent der Welt?|Elfenbeinküste|Ghana|Brasilien|Ecuador
+E|2|Was ist Espresso?|Stark konzentrierter Kaffee|Schwarzer Tee|Ein Likör|Eine Milchspeise`;
 const Q=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');return{id:i,c:p[0],d:+p[1],q:p[2],a:p.slice(3)}});
 const ICON={G:'<circle cx="22" cy="22" r="18" fill="C"/><path d="M8 18c6 2 8-4 14-2s4 8 10 6 6-6 6-6M10 30c5-3 9 1 13-1s6-4 11-1" stroke="#fff" stroke-width="3" fill="none"/>',
 H:'<path d="M6 38h32v-4H6zM9 34V16h4v18zm11 0V16h4v18zm11 0V16h4v18zM4 14 22 4l18 10z" fill="C"/>',
@@ -670,13 +756,10 @@ function setup(){
   <span class="lbl">Wer spielt mit?</span>
   <div id="pls">${S.names.map((n,i)=>`<div class="pl"><input id="p${i}" value="${esc(n)}" maxlength="20" aria-label="Name von Spieler ${i+1}">${S.names.length>1?`<button class="x" data-del="${i}" aria-label="Spieler entfernen">×</button>`:''}</div>`).join('')}</div>
   ${S.names.length<8?'<button class="sec" id="add">+ Spieler hinzufügen</button>':''}
-  <span class="lbl">Kategorien</span>
-  <div class="row">${catChips(S.cats)}</div>
   <span class="lbl">Fragen pro Spieler</span>
   <div class="row">${[3,5,10,15].map(n=>`<button class="chip" data-per="${n}" aria-pressed="${S.per==n}">${n}</button>`).join('')}</div>
   <span class="lbl">Spielweise</span>
   <div class="row">
-   <button class="chip" id="opick" aria-pressed="${S.pick}">Spieler wählt Kategorie</button>
    <button class="chip" id="otime" aria-pressed="${S.timer}">20 Sekunden Zeitlimit</button>
   </div>
   <div class="bar"><span class="note">${Q.length} Fragen · leicht 1, mittel 2, schwer 3 Punkte · ein 50:50-Joker pro Spieler</span><button class="go" id="start">Spiel starten</button></div>`;
@@ -708,7 +791,6 @@ function setup(){
     const add=document.getElementById('add');if(add)add.onclick=()=>{S.names.push('Spieler '+(S.names.length+1));save();render();const l=app.querySelectorAll('.pl input');l[l.length-1].select()};
     bindCats(S);
     app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;render()});
-    document.getElementById('opick').onclick=()=>{S.pick=!S.pick;render()};
     document.getElementById('otime').onclick=()=>{S.timer=!S.timer;render()};
     document.getElementById('start').onclick=()=>{
       const names=S.names.map(n=>n.trim()).filter(Boolean);
@@ -758,7 +840,6 @@ const soloHash=o=>`s-${o.full}`;
 const fmt=f=>f.toUpperCase();
 function qrSetup(){
   return `<p>Jeder scannt den QR-Code mit der Handy-Kamera und bekommt <strong>dieselben Fragen</strong> in derselben Reihenfolge. Niemand braucht ein Konto. Ihr spielt gleichzeitig, am Ende tragt ihr hier eure Punkte ein.</p>
-  <span class="lbl">Kategorien</span><div class="row">${catChips(S.cats)}</div>
   <span class="lbl">Anzahl Fragen</span><div class="row">${[10,15,20,30].map(n=>`<button class="chip" data-qn="${n}" aria-pressed="${(S.qn||10)==n}">${n}</button>`).join('')}</div>
   <div class="bar"><span class="note" style="margin:0">Leicht 1, mittel 2, schwer 3 Punkte</span><button class="go" id="qg">QR-Code zeigen</button></div>`;
 }
@@ -924,7 +1005,7 @@ function hostView(){
       <div class="qrgrid"><div>${qrBox(BASE+'#j-'+h.code.toLowerCase(),'Scannen, Namen eingeben, fertig. Oder auf dem Handy „Live: Mitspielen“ tippen und den Code eingeben.')}</div><div>
       <span class="lbl">Dabei (${plist.length}) <span class="note" style="font-weight:700">${stat()}</span></span>
       <div class="row">${plist.length?plist.map(p=>`<span class="pill${h.on.includes(p.id)?'':' off'}">${esc(p.n)}</span>`).join(''):'<span class="note" style="margin:0">Noch niemand. Warte auf Mitspieler …</span>'}</div>
-      <span class="lbl">Kategorien</span><div class="row">${catChips(h.cats)}</div></div></div>
+</div></div>
       <span class="lbl">Fragen</span><div class="row"><button class="chip" data-md="same" aria-pressed="${h.md!=='diff'}">Alle bekommen dieselbe Frage</button><button class="chip" data-md="diff" aria-pressed="${h.md==='diff'}">Jeder bekommt eigene Fragen</button></div>
       <span class="lbl">Anzahl Runden</span><div class="row">${[5,10,15,20,30].map(n=>`<button class="chip" data-tot="${n}" aria-pressed="${h.tot==n}">${n}</button>`).join('')}</div>
       <span class="lbl">Zeit pro Frage</span><div class="row">${[10,20,30,45].map(n=>`<button class="chip" data-sec="${n}" aria-pressed="${h.sec==n}">${n} Sekunden</button>`).join('')}</div>
@@ -1099,7 +1180,7 @@ function render(){
   if(qb)qb.onclick=()=>{if(qb.dataset.sure){S.ph='end';render()}else{qb.dataset.sure=1;qb.textContent='Wirklich beenden?'}};
 }
 window.claude?.hot?.snapshot?.(()=>S);
-const start=d=>{S=d&&d.ph?d:fresh();if(S.ph==='qrhost'&&!S.qh)S.ph='setup';if(S.ph==='solo'&&!S.so)S.ph='setup';readHash();addEventListener('hashchange',()=>{if(readHash())render()});if(S.ph==='host'&&!S.h)S.ph='setup';if(S.ph==='player'&&!S.j)S.ph='setup';if(S.ph==='host'&&S.h.ph==='q')runTick();render();
+const start=d=>{S=d&&d.ph?d:fresh();S.cats=Object.keys(CATS);S.pick=false;if(S.h)S.h.cats=Object.keys(CATS);if(S.ph==='qrhost'&&!S.qh)S.ph='setup';if(S.ph==='solo'&&!S.so)S.ph='setup';readHash();addEventListener('hashchange',()=>{if(readHash())render()});if(S.ph==='host'&&!S.h)S.ph='setup';if(S.ph==='player'&&!S.j)S.ph='setup';if(S.ph==='host'&&S.h.ph==='q')runTick();render();
   if(typeof mqtt==='undefined'){RS='no';if(S.ph!=='q')render();return}
   R=makeRoom();RS='ok';R.onPeers(ch=>{PE=ch.peers;onRoom()});sync();if(S.ph!=='q')render();
 };
